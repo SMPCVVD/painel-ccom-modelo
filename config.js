@@ -22,7 +22,7 @@ window.MUNICIPIO={
       -8.3807
     ]
   },
-  "servidor": "",
+  "servidor": "https://script.google.com/macros/s/AKfycbwVK5AmRa0pc5ZgSXnk0j6UuSLxH2lIaau1BOz2WVCuLrzseMGE7LPFHngk6FKRSNuC/exec",
   "ccomTel": "",
   "rodape": "Município de Vila Verde · Praça do Município · 4730-733 · Tel. 253 310 500 · geral@cm-vilaverde.pt",
   "assinatura": "Serviço Municipal de Proteção Civil\nCâmara Municipal de Vila Verde",
