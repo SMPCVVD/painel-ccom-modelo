@@ -492,6 +492,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     <div class="hbtns">
     <button class="btnRel" id="btnAn" data-mod="briefing" title="Anexar o briefing do CCOSR/ANEPC (PDF ou texto) e mostrar o estado de prontidão determinado" style="background:#b45309;">Briefing ANEPC</button>
     <button class="btnRel" id="btnCt" data-mod="contratada" title="Anexar previsão meteorológica dedicada contratada pelo Município (texto/PDF) e incluí-la nos cálculos" style="background:#7c3aed">Previsão contratada</button>
+    <button class="btnRel" id="btnCAT" data-mod="previsao" title="Previsão territorial CAT Weather: consulta local, independente do motor de risco" style="background:#7c3aed">Previsão CAT Weather</button>
     <button class="btnRel" id="btnRel" data-mod="relatorio" title="Gerar relatório de apoio à decisão (PDF e email)">Relatório</button>
     <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
     <button class="btnRel semAcesso" id="btnVp" data-mod="relatorio" title="Relatório semanal de atividade do SMPC para o executivo municipal, com fotos (só CorMPC e SMPC)" style="background:#7c2d12">Relatório executivo</button>
@@ -531,11 +532,11 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 <div id="faixaAvisos" data-mod="avisos" role="region" aria-label="Avisos IPMA em vigor e previstos"></div>
 
 <main>
-  <div style="padding:8px 12px;margin:6px 0;background:#172e43;border:1px solid #41627a;border-radius:8px;color:#e2e8f0;font-size:12px"><b>VERSÃO DE DEMONSTRAÇÃO · I10.03E</b> — PROCIV em consulta direta. Previsão CAT Weather: consulta externa ou importação local; cálculos de prontidão mantêm os modelos existentes. Relatórios/edições reservados à versão original. <a href="./index.html" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Abrir versão original</a> · <button type="button" onclick="sessionStorage.removeItem('ccom_demo_servidor');location.reload()">Trocar servidor demo</button></div>
-  <style>#btnPos,#btnRel,#btnPer,#btnVp,#btnBf,#btnCt,#btnProg,#btnSi,#btnEq,#btnBR,#btnMsg,#btnCon,#btnAn,#geEdita,#gjAbre,#cardPrev{display:none!important}.demo-cat{margin:8px 0}.demo-cat table{width:100%;border-collapse:collapse;font-size:12px}.demo-cat td,.demo-cat th{padding:5px 8px;text-align:right;border-bottom:1px solid #294058;white-space:nowrap}.demo-cat td:first-child,.demo-cat th:first-child{text-align:left}.demo-cat .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}</style>
-  <section class="card demo-cat" data-mod="previsao" id="catDemo"><h2>Previsão territorial · iClimateAdviser / CAT Weather <span class="nota">Consulta de apoio · não altera o motor de risco</span></h2>
+  <div id="demoBar" style="padding:4px 9px;margin:3px 0;background:#172e43;border:1px solid #41627a;border-radius:6px;color:#e2e8f0;font-size:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>DEMONSTRAÇÃO · I10.03E.2</b><span>PROCIV em direto · CAT Weather em consulta · prontidão: modelos existentes</span><a href="./index.html" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Versão original</a><button type="button" onclick="sessionStorage.removeItem('ccom_demo_servidor');location.reload()">Trocar servidor</button></div>
+  <style>#btnPos,#btnPer,#btnVp,#btnBf,#btnCt,#btnProg,#btnSi,#btnEq,#btnBR,#btnMsg,#btnCon,#btnAn,#geEdita,#gjAbre,#cardPrev{display:none!important}.demo-cat{margin:0}.demo-cat table{width:100%;border-collapse:collapse;font-size:12px}.demo-cat td,.demo-cat th{padding:5px 8px;text-align:right;border-bottom:1px solid #294058;white-space:nowrap}.demo-cat td:first-child,.demo-cat th:first-child{text-align:left}.demo-cat .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#catDialog{background:#101a2b;color:#e2e8f0;border:1px solid #41627a;border-radius:10px;width:min(1100px,94vw);max-height:88vh;overflow:auto;padding:12px}#catDialog::backdrop{background:#020617cc}#catDialog .catHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#relEmlBtn,#relOutlook,#relImprimir,#relNumProx,#relNumInfo,#relPdfBtn,#relCopia,#relAbrir,.relNumL{display:none!important}.pcGroups{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.pcGroups button{font-size:11px;cursor:pointer;background:#142238;color:#e2e8f0;border:1px solid #40516b;border-radius:5px;padding:4px 7px}.pcGroups button[aria-pressed="true"]{outline:2px solid #93c5fd}</style>
+  <dialog id="catDialog" aria-label="Previsão territorial CAT Weather"><div class="catHead"><b>Previsão contratada · consulta</b><button type="button" id="catFecha">Fechar ×</button></div><section class="card demo-cat" id="catDemo"><h2>Previsão territorial · iClimateAdviser / CAT Weather <span class="nota">Consulta de apoio · não altera o motor de risco</span></h2>
   <div class="ctl"><a href="https://pinpoint.iclimateadviser.com/previsao?latitude=41.65&amp;longitude=-8.43" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600">Abrir CAT Weather (autenticação na plataforma)</a><label>Carregar previsão local: <input type="file" id="catDemoFile" accept=".json,application/json"></label><button type="button" id="catDemoClear">Limpar</button></div>
-  <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Não existe ainda API integrada.</div><div id="catDemoTable" style="overflow-x:auto"></div></section>
+  <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Não existe ainda API integrada.</div><div id="catDemoTable" style="overflow-x:auto"></div></section></dialog>
   <div id="siAvisos" style="display:none"></div>
   <section class="kpis" id="kpis" data-mod="kpis"></section>
   <section class="palco" id="palco">
@@ -594,7 +595,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
           <input type="file" id="fileGj" accept=".json,.geojson"></label>
         <button id="btnLimpaGj" style="display:none">Remover</button>
       </div>
-      <p class="aviso-geral">O risco por freguesia é um <b>indicador relativo</b>: mostra a pior situação prevista no horizonte escolhido (24, 48 ou 72 h, ou só o bloco selecionado) e combina o nível de precipitação previsto com a suscetibilidade da freguesia. Esta sobe para <b>alta</b> quando a freguesia tem um troço ARPSI ou uma cheia histórica da APA (dados oficiais, snapshot de 18/11/2026); nas restantes usa a densidade de linhas de água (OpenStreetMap). Soma-se o <b>histórico de inundações</b> registado no Ifprotec pelo SMPC e pelos Bombeiros Sapadores e Voluntários (2021-26): freguesias com 30 ou mais dias de inundação passam a suscetibilidade alta e, quando a chuva prevista em 24 h atinge o valor a partir do qual cada freguesia costuma ter ocorrências, o risco não fica abaixo de Vigilância (nunca se baixa o risco por este critério; cerca de um quarto dos registos não tem localização utilizável, pelo que as contagens são mínimos). Não substitui a cartografia oficial de zonas inundáveis (PMEPCB, PGRI). Os níveis Monitorização, Vigilância, Alerta e Prontidão são propostas a validar pelo CorMPC.</p>
+      <p class="aviso-geral">O risco por freguesia é um <b>indicador relativo</b>: mostra a pior situação prevista no horizonte escolhido (24, 48 ou 72 h, ou só o bloco selecionado) e combina o nível de precipitação previsto com a suscetibilidade da freguesia. Esta sobe para <b>alta</b> quando a freguesia tem um troço ARPSI ou uma cheia histórica da APA (dados oficiais, snapshot de 18/11/2026); nas restantes usa a densidade de linhas de água (OpenStreetMap). O Histórico Municipal de Vila Verde está em construção; as ocorrências PROCIV ainda não alimentam este cálculo de risco. Não substitui a cartografia oficial de zonas inundáveis (PMEPCB, PGRI). Os níveis Monitorização, Vigilância, Alerta e Prontidão são propostas a validar pelo CorMPC.</p>
     </div>
     <div class="card" id="cardBarr" data-mod="previsao">
         <h2>Barragens do Cávado <span class="nota">SVARH (APA) · leituras horárias · de montante para jusante</span></h2>
@@ -615,7 +616,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     <div class="parOc">
     <div class="card" id="cardIfp" data-mod="ifprotec">
         <h2>Ocorrências observadas · PROCIV / ANEPC <span class="nota">Fonte pública · consulta em curso, não arquivo integral</span></h2>
-        <div id="ifpVista" class="ctl"><label>Âmbito <select id="pcAmbito"><option value="concelho">Vila Verde</option><option value="cavado">Sub-região do Cávado</option></select></label><button type="button" id="pcAtualizar">Atualizar</button><button type="button" id="pcMapa">Ver no mapa</button></div>
+        <div id="ifpVista" class="ctl"><label>Âmbito <select id="pcAmbito"><option value="concelho">Vila Verde</option><option value="cavado">Sub-região do Cávado</option></select></label><label>Categoria <select id="pcCategoriaFiltro"><option value="all">Todas</option></select></label><label>Estado <select id="pcEstadoFiltro"><option value="all">Todos</option></select></label><button type="button" id="pcAtualizar">Atualizar</button><button type="button" id="pcMapa">Ver no mapa</button></div>
         <div id="ifpResumo" class="aviso-geral" style="margin-bottom:6px"></div>
         <div id="ifpLista"><div class="vazio">A carregar…</div></div>
       </div>
@@ -803,10 +804,10 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   </div>
 </div></div>
 <div id="relOv" role="dialog" aria-modal="true" aria-labelledby="relTit"><div id="relBox">
-  <div class="rh"><h3 id="relTit">Relatório de apoio à decisão</h3><button id="relFecha" title="Fechar (Esc)">×</button></div>
+  <div class="rh"><h3 id="relTit">Relatório de apoio à decisão · pré-visualização</h3><button id="relFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
-      <p class="rn">Proposta gerada com os dados do painel. <b>Reveja o nível, o texto e o PDF antes de enviar.</b> Nada é enviado a partir daqui: o envio faz-se no seu Outlook.</p>
+      <p class="rn"><b>Rascunho de demonstração — não distribuir.</b> Modelos atuais e avisos IPMA, com consulta municipal PROCIV. A previsão CAT Weather local não alimenta os cálculos. Histórico de 7 dias e emissão oficial pendentes.</p>
       <label>Nível a comunicar
         <select id="relNivel"><option value="-1">Automático</option><option value="0">Monitorização</option><option value="1">Vigilância</option><option value="2">Alerta</option><option value="3">Prontidão</option></select>
         <span class="mono" id="relNivelAuto"></span></label>
@@ -1135,7 +1136,7 @@ async function authPost(o){
   if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
 }
 function loginMostra(msg){$('loginOv').classList.add('on');$('lgMsg').textContent=msg||'';setTimeout(()=>{try{$('lgU').focus()}catch(e){}},50)}
-function sessaoExpirada(){AUTH.s=null;try{pcLimpar();catDemoLimpar()}catch(e){}try{localStorage.removeItem('ccom_demo17_sessao');localStorage.removeItem('ccom_demo17_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
+function sessaoExpirada(){AUTH.s=null;try{pcLimpar();catDemoLimpar();if($('catDialog').open)$('catDialog').close();demoRelLimpar()}catch(e){}try{localStorage.removeItem('ccom_demo17_sessao');localStorage.removeItem('ccom_demo17_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
 $('loginBox').onsubmit=async ev=>{
   ev.preventDefault();const b=$('lgOk');b.disabled=true;b.textContent='A entrar…';$('lgMsg').textContent='';
   try{
@@ -2210,7 +2211,7 @@ function freguesiaDe(o){ // usa a da plataforma; se vier vazia, deduz pelas coor
 }
 /* I10.03E: interface de demonstração. O servidor já incorpora o adaptador Cávado.
    Mantém as ocorrências fora do motor de risco antigo até validação integrada. */
-const PC={ambito:'concelho',mun:null,reg:null,munEstado:'aguardar',regEstado:'aguardar',seq:0};
+const PC={ambito:'concelho',mun:null,reg:null,munEstado:'aguardar',regEstado:'aguardar',seq:0,categoria:'all',estado:'all'};
 const PC_CONCELHOS=['amares','barcelos','braga','esposende','terras de bouro','vila verde'];
 function pcPode(){return !!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('ifprotec'));}
 function pcLimpar(){PC.seq++;PC.mun=null;PC.reg=null;PC.munEstado='aguardar';PC.regEstado='aguardar';try{desenharIfp();desenharKpis()}catch(e){}}
@@ -2266,10 +2267,22 @@ async function h7Carregar(O,todas,forcar,depois){
 const ifp7Carregar=forcar=>h7Carregar(IFP7,false,forcar,desenharIfp);
 const PC_CATEGORIAS=[['road','Acidentes rodoviários','#e0a13a',/rodovi|colis|despiste|atropel/],['rural','Incêndios rurais','#dc4444',/incendio.*(rural|florest|mato|agric)|fogo.*(rural|florest)/],['urban','Incêndios urbanos','#dc7444',/incendio.*(urban|habit|edific|industrial|estrutura)/],['flood','Cheias e inundações','#3989df',/inunda|cheia/],['mass','Movimentos de massa','#a58259',/desliz|derroc|movimento.*massa|desmoron/],['weather','Fenómenos meteorológicos','#a78bfa',/meteorolog|vento|tempestade|queda.*arvore|neve/],['assist','Assistência e socorro','#16a085',/assistencia|socorro|emergencia medica/],['tech','Riscos tecnológicos','#d97706',/tecnolog|materia.*perig|derrame|explos/],['infra','Infraestruturas','#64748b',/infraestrutur|via.*obstru|queda.*estrutura/],['other','Outras / não classificadas','#9ca3af',/.*/]];
 function pcCategoria(n){return PC_CATEGORIAS.find(c=>c[3].test(norm(String(n||''))));}
+// Adaptado de filteredIncidents / incidentMarkup / mapIncidents (Cávado Operacional V0.3.3.1).
+function pcFiltradas(d,categoria=PC.categoria,estado=PC.estado){return (d?.ocorrencias||[]).filter(o=>(categoria==='all'||pcCategoria(o.natureza)[0]===categoria)&&(estado==='all'||String(o.estado||'Não identificado')===estado));}
+function pcFiltros(d){
+ const cat=$('pcCategoriaFiltro'),est=$('pcEstadoFiltro'),rows=d?.ocorrencias||[];
+ const estados=[...new Set(rows.map(o=>String(o.estado||'Não identificado')))].sort((a,b)=>a.localeCompare(b,'pt'));
+ if(PC.estado!=='all'&&!estados.includes(PC.estado))PC.estado='all';
+ cat.replaceChildren(new Option('Todas','all'),...PC_CATEGORIAS.map(c=>new Option(c[1],c[0])));cat.value=PC.categoria;
+ est.replaceChildren(new Option('Todos','all'),...estados.map(e=>new Option(e,e)));est.value=PC.estado;
+}
+function pcVerMapa(d){if(!pcPode()||!d)return;const pts=pcFiltradas(d).filter(o=>Number.isFinite(o.lat)&&Number.isFinite(o.lon)).map(o=>[o.lat,o.lon]);if(!pts.length){alert('Nenhuma ocorrência filtrada dispõe de coordenadas válidas.');return;}$('chkOc').checked=true;gIfp.addTo(mapa);if(pts.length>1)mapa.fitBounds(pts,{padding:[35,35],maxZoom:13});else mapa.flyTo(pts[0],13);mapa.getContainer().scrollIntoView({behavior:'smooth',block:'center'});}
 function ifpVistaIni(){
- $('pcAmbito').onchange=()=>{PC.ambito=$('pcAmbito').value;PC.reg=null;PC.regEstado='aguardar';desenharIfp();carregarIfp();};
+ $('pcCategoriaFiltro').onchange=()=>{PC.categoria=$('pcCategoriaFiltro').value;desenharIfp();};
+ $('pcEstadoFiltro').onchange=()=>{PC.estado=$('pcEstadoFiltro').value;desenharIfp();};
+ $('pcAmbito').onchange=()=>{PC.ambito=$('pcAmbito').value;PC.categoria='all';PC.estado='all';PC.reg=null;PC.regEstado='aguardar';desenharIfp();carregarIfp();};
  $('pcAtualizar').onclick=()=>carregarIfp();
- $('pcMapa').onclick=()=>{if(!pcPode())return;const d=PC.ambito==='cavado'?PC.reg:PC.mun;if(!d)return;$('chkOc').checked=true;gIfp.addTo(mapa);const pts=d.ocorrencias.filter(o=>Number.isFinite(o.lat)&&Number.isFinite(o.lon)).map(o=>[o.lat,o.lon]);if(pts.length>1)mapa.fitBounds(pts,{padding:[35,35],maxZoom:13});else if(pts.length===1)mapa.flyTo(pts[0],13);else if(PC.ambito==='concelho')mapa.setView(MUN.centro,11);};
+ $('pcMapa').onclick=()=>pcVerMapa(PC.ambito==='cavado'?PC.reg:PC.mun);
 }
 function desenharIfp(){
  const l=$('ifpLista'),r=$('ifpResumo');if(!l||!r)return;gIfp.clearLayers();
@@ -2278,15 +2291,17 @@ function desenharIfp(){
  if(!d){r.textContent='';l.textContent=st==='erro'?'Fonte indisponível ou resposta não validada — não interpretar como zero.':'A consultar PROCIV…';return;}
  const hora=new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,dateStyle:'short',timeStyle:'short'}).format(new Date(d.atualizado));
  r.textContent=`${regional?'Cávado':'Vila Verde'} · ${d.total} registos observados · ${d.emCurso} em curso · ${d.encerradas} encerrados na fonte · consulta ${hora}. ${d.outras?d.outras+' sem detalhe por reserva de informação.':''}`;
- const lista=d.ocorrencias.slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
- if(!lista.length){l.textContent=d.emCurso?'Existem ocorrências sem detalhe disponível.':'Sem ocorrências em curso na fonte consultada.';return;}
- const grupos=new Map();lista.forEach(o=>{const c=pcCategoria(o.natureza);grupos.set(c[1],(grupos.get(c[1])||0)+1)});
- l.innerHTML='<div style="font-size:11px;color:#b9c9df;margin:8px 0">'+[...grupos].sort((a,b)=>b[1]-a[1]).map(([k,n])=>esc(k)+' ('+n+')').join(' · ')+' · agrupamento indicativo dos registos com detalhe</div>'+lista.map((o,i)=>{
+ pcFiltros(d);
+ const lista=pcFiltradas(d).slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+ const grupos=new Map();d.ocorrencias.forEach(o=>{const c=pcCategoria(o.natureza);grupos.set(c[0],(grupos.get(c[0])||0)+1)});
+ const resumo='<div class="pcGroups"><button type="button" data-pc-cat="all" aria-pressed="'+(PC.categoria==='all')+'">Todas ('+d.ocorrencias.length+')</button>'+[...grupos].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const c=PC_CATEGORIAS.find(x=>x[0]===k);return '<button type="button" data-pc-cat="'+k+'" aria-pressed="'+(PC.categoria===k)+'" style="border-left:4px solid '+c[2]+'">'+esc(c[1])+' ('+n+')</button>'}).join('')+'</div><div class="aviso-geral">'+lista.length+' com detalhe após filtros · categorias indicativas, não validam a causa meteorológica.</div>';
+ l.innerHTML=resumo+(!lista.length?'<div class="vazio">'+(d.ocorrencias.length?'Nenhuma ocorrência corresponde aos filtros.':d.emCurso?'Existem ocorrências sem detalhe disponível.':'Sem ocorrências em curso na fonte consultada.')+'</div>':'')+lista.map((o,i)=>{
  const c=pcCategoria(o.natureza),v=x=>x==null?'—':String(x);
  return `<div class="oc" data-i="${i}" style="cursor:pointer"><div class="hr mono">${o.data&&Number.isFinite(Date.parse(o.data))?fmtHM(new Date(o.data)):'--:--'}</div><div><span class="nt" style="color:${c[2]}">${esc(o.natureza||'Natureza não indicada')}</span><div class="es">${esc(o.concelho||'')} · ${esc(o.freguesia||'freguesia n/d')} · ${esc(o.estado||'estado n/d')} · ${esc(v(o.operacionais))} operacionais · ${esc(v(o.veiculos))} meios terrestres · ${esc(v(o.aereos))} aéreos</div></div></div>`;
  }).join('');
+ l.querySelectorAll('[data-pc-cat]').forEach(e=>e.onclick=()=>{if(!pcPode())return;PC.categoria=e.dataset.pcCat;desenharIfp();pcVerMapa(d)});
  l.querySelectorAll('.oc').forEach(e=>e.onclick=()=>{const o=lista[+e.dataset.i];if(!pcPode()||!o||!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;$('chkOc').checked=true;gIfp.addTo(mapa);mapa.flyTo([o.lat,o.lon],14)});
- lista.forEach(o=>{if(!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;const c=pcCategoria(o.natureza);L.circleMarker([o.lat,o.lon],{radius:7,color:'#0b1220',weight:2,fillColor:c[2],fillOpacity:.95,pane:'agua'}).bindTooltip(`<b>${esc(o.natureza||'')}</b><br>${esc(o.concelho||'')} · ${esc(o.freguesia||'')}<br>${esc(o.estado||'')}`).addTo(gIfp)});
+ lista.forEach(o=>{if(!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;const c=pcCategoria(o.natureza);L.circleMarker([o.lat,o.lon],{radius:9,color:'#fff',weight:2,fillColor:c[2],fillOpacity:.95,pane:'agua'}).bindTooltip(`<b>${esc(o.natureza||'')}</b><br>${esc(o.concelho||'')} · ${esc(o.freguesia||'')}<br>${esc(o.estado||'')}`).addTo(gIfp)});
  if($('chkOc').checked&&!mapa.hasLayer(gIfp))gIfp.addTo(mapa);
 }
 /* ============ Barragens do Cávado (SVARH, APA), lidas pelo Apps Script (Svarh.gs) ============ */
@@ -2392,7 +2407,7 @@ function desenharKpis(){
   if(C){const X=C.blocos,a24=sum(X.slice(0,4).map(valChuva)),rmax=Math.max(...X.slice(0,8).map(x=>x.raj90));
     let cau='';if(S.rio&&S.rio.daily){const r=S.rio.daily.river_discharge;cau=` · caudal pico <b>${Math.max(...r).toFixed(1)}</b> m³/s`}
     const T4=X.slice(0,4),tmn=Math.min(...T4.map(x=>x.tmin).filter(v=>v!=null)),tmx=Math.max(...T4.map(x=>x.tmax).filter(v=>v!=null)),tOk=isFinite(tmn)&&isFinite(tmx);
-    h+=cel('Precipitação, Vento e Vaga de Frio',`${a24.toFixed(0)} mm <span style="font-size:13px">em 24 h</span>`,`${tOk?`T mín. <b${tmn<=0?' style="color:#60a5fa"':''}>${tmn.toFixed(0)}</b> °C · T máx. <b>${tmx.toFixed(0)}</b> °C (24 h) · `:''}rajada máx. <b>${rmax.toFixed(0)}</b> km/h (48 h) · chuva 48 h <b>${(S.cen==='p90'?C.total48.p90:C.total48.cons).toFixed(0)}</b> mm${cau} · avisos chuva/vento/trovoada: <b>${avT.length}</b>`,'','cheias',N.cheias,true);
+    h+=cel('Precipitação, Vento e Vaga de Frio',`${a24.toFixed(0)} mm <span style="font-size:13px">em 24 h</span>`,`${tOk?`T mín. <b${tmn<=0?' style="color:#60a5fa"':''}>${tmn.toFixed(0)}</b> °C · T máx. <b>${tmx.toFixed(0)}</b> °C (24 h) · `:''}rajada máx. <b>${rmax.toFixed(0)}</b> km/h (48 h) · chuva 48 h <b>${(S.cen==='p90'?C.total48.p90:C.total48.cons).toFixed(0)}</b> mm${cau} · avisos chuva/vento/trovoada: <b>${avT.length}</b> · <span style="color:#c4b5fd">Modelos existentes · CAT Weather: consulta no cabeçalho</span>`,'','cheias',N.cheias,true);
   } else h+=cel('Precipitação, Vento e Vaga de Frio','…','a carregar modelos','', 'cheias');
   {const r=IR.rcm||[],nm=v=>RCM_NIV[v]?RCM_NIV[v][0]:'–',x=IR.r24;
    h+=cel('Incêndios Rurais e Onda de Calor',`<span style="font-size:17px">${r[0]?'Risco '+nm(r[0]):'Risco …'}</span>`,
@@ -2456,7 +2471,7 @@ function verificarAvisosIpma(){
   const k=a=>`${a.tipo}|${a.inicio.slice(0,16)}|${a.fim.slice(0,16)}`;
   const novos=avisosOrd().filter(a=>!(reg[k(a)]>=NIV_IPMA[a.nivel]));
   novos.forEach(a=>{reg[k(a)]=NIV_IPMA[a.nivel];
-    mostrarAlerta('Aviso IPMA',`<b>Aviso IPMA ${NOME_IPMA[a.nivel]}: ${esc(a.tipo)}</b><br>${a.inicio.slice(8,10)}/${a.inicio.slice(5,7)} ${a.inicio.slice(11,16)} a ${a.fim.slice(8,10)}/${a.fim.slice(5,7)} ${a.fim.slice(11,16)}${a.texto?'<br>'+esc(String(a.texto).slice(0,220)):''}`)});
+    mostrarAlerta('Aviso IPMA',`<b>Aviso IPMA ${NOME_IPMA[a.nivel]}: ${esc(a.tipo)}</b><br>${a.inicio.slice(8,10)}/${a.inicio.slice(5,7)} ${a.inicio.slice(11,16)} a ${a.fim.slice(8,10)}/${a.fim.slice(5,7)} ${a.fim.slice(11,16)}${a.texto?'<br>'+esc(String(a.texto).slice(0,220)):''}${demoRelPode()?' <button type="button" onclick="abrirRelatorio()">Preparar relatório</button>':''}`)});
   for(const q in reg){const fim=q.split('|')[2];if(fim&&fim<agora.slice(0,16))delete reg[q]}
   try{localStorage.setItem('ccom_demo17_alerta_ipma',JSON.stringify(reg))}catch(e){}}
 function desenharAvisos(){
@@ -2726,7 +2741,7 @@ function relDados(){
     // freguesias a vigiar nas próximas 48 h (consenso), sem alterar o que o utilizador vê
     S.hor='48';desenharRisco();const fregTodas=(S.risco||[]).map(x=>({nome:x.nome,r:x.r})),freg=fregTodas.filter(x=>x.r>=1);
     S.hor=hor0;S.cen=cen0;desenharRisco();
-    let oc=null;if(S.ifpRes){const m={};(S.ifp||[]).forEach(o=>{const n=o.natureza||'Outras';m[n]=(m[n]||0)+1});oc={total:S.ifpRes.emCurso!=null?S.ifpRes.emCurso:(S.ifp||[]).length,por:Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6)}}
+    const oc=pcOcRel(pcPode()?PC.mun:null);
     return{agora,emitido:`${new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric'}).format(agora)} às ${fmtHM(agora)}`,
       janela:`${dm(S.blocos[0].ini)} ${hh(S.blocos[0].ini)}h a ${dm(S.blocos[X.length-1].fim)} ${hh(S.blocos[X.length-1].fim)}h`,
       nivAuto,blocos,periodos,av,freg,fregTodas,oc,anepc:(S.anepc&&(S.anepc.est||S.anepc.disp))?{est:S.anepc.est,disp:S.anepc.disp||null,orig:S.anepc.orig}:null,contr:(S.contr&&S.contr.usar)?{nome:S.contr.nome,emitida:S.contr.emitida,peso:S.contr.peso,div:S.contr.div,texto:S.contr.texto||''}:null,rio:(S.rio&&S.rio.daily&&S.rio.daily.time)?{t:S.rio.daily.time.slice(0,5),q:S.rio.daily.river_discharge.slice(0,5),mx:(S.rio.daily.river_discharge_max||[]).slice(0,5)}:null,total48:C.total48,max24:C.max24,rajMax48:Math.max(...X.slice(0,8).map(x=>x.raj90)),horas:X.length*CFG.BLOCO}
@@ -2734,7 +2749,8 @@ function relDados(){
 }
 function relResumo(d){
   const L=[];
-  if(!d.av.length)L.push('Neste momento não há avisos do IPMA em vigor nem previstos para '+NM+'.');
+  if(!S.avisosOK&&d.av.length)L.push('Avisos IPMA: última consulta não validada; os avisos abaixo podem estar desatualizados.');
+  if(!d.av.length)L.push(S.avisosOK?'Neste momento não há avisos do IPMA em vigor nem previstos para '+NM+'.':'Avisos IPMA: fonte indisponível ou ainda não validada; não interpretar como ausência de avisos.');
   else d.av.slice(0,5).forEach(a=>L.push(`Aviso IPMA ${NOME_IPMA[a.n]} (${a.vig?'em vigor':'previsto'}): ${a.tipo}, de ${dm(a.ini)} ${a.ini.slice(11,16)} a ${dm(a.fim)} ${a.fim.slice(11,16)}.`));
   if(!d.periodos.length)L.push(`Nas próximas ${d.horas} h não se prevê nenhum período que atinja o nível de Vigilância.`);
   d.periodos.forEach(p=>{const dn=t=>{const x=DIAS_EXT[new Date(t+':00Z').getUTCDay()];return x[0].toUpperCase()+x.slice(1)};
@@ -2777,13 +2793,13 @@ function relOc7Lin(){const D=REL7.dados;if(!D)return[];
     rel.length?`Relevantes (${regra}): ${rel.length}.`:`Sem ocorrências relevantes (${regra}).`];
   rel.forEach(o=>L.push('- '+rpLinhaSig(o)));return L}
 function relOc7Rel(){const D=REL7.dados||[],temEnt=D.some(o=>ocEnts(o)!=null);return D.filter(o=>ocRelev(o,temEnt)).sort((a,b)=>String(a.data).localeCompare(String(b.data)))}
-function relOcLin(d){if(!d.oc)return[];
-  if(!d.oc.total)return['Sem ocorrências significativas em curso no momento da emissão.'];
-  const L=[`${d.oc.total} ocorrência(s) em curso no momento da emissão.`];if(d.oc.por.length)L.push(d.oc.por.map(([k,v])=>`${k} (${v})`).join('; ')+'.');return L}
+function pcOcRel(d){if(!d)return {disponivel:false};const m=new Map();d.ocorrencias.forEach(o=>{const k=pcCategoria(o.natureza)[1];m.set(k,(m.get(k)||0)+1)});return {disponivel:true,total:d.emCurso,detalhe:d.ocorrencias.length,por:[...m].sort((a,b)=>b[1]-a[1]),atualizado:d.atualizado};}
+function relOcLin(d){if(!d.oc||!d.oc.disponivel)return ['PROCIV municipal: informação indisponível ou sem acesso. Não interpretar como zero.'];
+  const L=[`${d.oc.total} ocorrência(s) em curso em Vila Verde na consulta de ${fmtDH(new Date(d.oc.atualizado))}. Fonte pública PROCIV / ANEPC; não constitui histórico integral.`];if(d.oc.por.length)L.push('Categorias dos registos com detalhe: '+d.oc.por.map(([k,v])=>`${k} (${v})`).join('; ')+'.');if(d.oc.total>d.oc.detalhe)L.push(`${d.oc.total-d.oc.detalhe} em curso sem detalhe por reserva de informação.`);return L;}
 function relAtualiza(d,o){
   const t=new Date(d.agora.getTime()+o.at*3600e3),f=new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(t).replace(',','');
   return`Previsão de atualização desta informação: dentro de ${o.at} horas (até ${f.replace(' ',', às ')}), ou antes, se a situação o justificar.`}
-const REL_SECS=[['prev7','Gráfico: previsão para os próximos 7 dias'],['nivel','Caixa do nível recomendado'],['gsem','Gráfico: semáforo por blocos'],['gchuva','Gráfico: chuva por bloco'],['graj','Gráfico: rajada máxima'],['grio','Gráfico: caudal modelado'],['resumo','Mensagem-chave',1],['ccom','Informação CCOM',1],['atual','Previsão de atualização da informação'],['anepc','Estados de prontidão ANEPC / CCOSR'],['contr','Previsão dedicada contratada'],['blocos','Tabela de previsão por blocos'],['critP','Nota dos critérios (por baixo da tabela)'],['avisos','Avisos IPMA'],['freg','Mapa e freguesias a vigiar'],['oc','Ocorrências em curso',1],['oc7','Ocorrências dos últimos 7 dias e relevantes',1],['oc7s','Ocorrências do SMPC nos últimos 7 dias (por dia e tipologia)'],['barr','Barragens do Cávado (SVARH)'],['sis','Sismos dos últimos 7 dias (mapa e quadro)'],['sit','Situações em acompanhamento (ficha-resumo)'],['efeitos','Efeitos expectáveis',1],['medG','Medidas recomendadas',1],['medE','Mobilização de meios e recursos (entidades)',1],['fontes','Rodapé: linha de fontes'],['contacto','Rodapé: morada e contacto']];
+const REL_SECS=[['prev7','Gráfico: previsão para os próximos 7 dias'],['nivel','Caixa do nível recomendado'],['gsem','Gráfico: semáforo por blocos'],['gchuva','Gráfico: chuva por bloco'],['graj','Gráfico: rajada máxima'],['grio','Gráfico: caudal modelado'],['resumo','Mensagem-chave',1],['ccom','Informação CCOM',1],['atual','Previsão de atualização da informação'],['anepc','Estados de prontidão ANEPC / CCOSR'],['contr','Previsão dedicada contratada'],['blocos','Tabela de previsão por blocos'],['critP','Nota dos critérios (por baixo da tabela)'],['avisos','Avisos IPMA'],['freg','Mapa e freguesias a vigiar'],['oc','Ocorrências em curso',1],['oc7','Ocorrências dos últimos 7 dias e relevantes',1],['oc7s','Ocorrências do SMPC nos últimos 7 dias (por dia e tipologia)'],['barr','Barragens do Cávado (SVARH)'],['sis','Sismos dos últimos 7 dias (mapa e quadro)'],['sit','Situações em acompanhamento (ficha-resumo)'],['efeitos','Efeitos expectáveis',1],['medG','Medidas recomendadas',1],['medE','Mobilização de meios e recursos (entidades)',1],['fontes','Rodapé: linha de fontes'],['contacto','Rodapé: morada e contacto']].filter(x=>!['oc7','oc7s','sit','barr','contr'].includes(x[0]));
 const REL_LST={sel:{},ex:new Set(),ed:{},si:{}};
 try{const j=JSON.parse(localStorage.getItem('ccom_demo17_rel_sel')||'null');if(j){REL_LST.sel=j.sel||{};REL_LST.ex=new Set(j.ex||[]);REL_LST.si=j.si||{}}}catch(e){}
 const sx=(o,k)=>!o.s||o.s[k]!==false;
@@ -2801,7 +2817,7 @@ function relItens(d,n,o){const m={resumo:relResumo(d),ccom:relCcomRaw(d,o),efeit
   Object.entries(m).forEach(([k,arr])=>{const c=document.querySelector(`#relSecs .ritems[data-k="${k}"]`);if(!c)return;
     const h=arr.map(t=>`<div class="ri"><input type="checkbox" data-item="${k}" data-t="${esc(t)}" ${REL_LST.ex.has(k+'|'+t)?'':'checked'}><textarea class="rt" data-ed="${k}" data-t="${esc(t)}" rows="${Math.max(2,Math.ceil(t.length/46))}" spellcheck="true">${esc(REL_LST.ed[k+'|'+t]!=null?REL_LST.ed[k+'|'+t]:t)}</textarea></div>`).join('');
     if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}})}
-function relOpc(){return{s:Object.assign({},REL_LST.sel),ex:REL_LST.ex,ed:REL_LST.ed,n:+$('relNivel').value<0?null:+$('relNivel').value,ccom:$('relCcom').value,per:$('relCcomPer').value.trim(),nota:$('relNota').value.trim(),at:+$('relAtual').value,g:$('relGrupo').value,si:REL_LST.si,num:null}}
+function relOpc(){return{s:Object.assign({},REL_LST.sel,{oc7:false,oc7s:false,sit:false,barr:false,contr:false}),ex:REL_LST.ex,ed:REL_LST.ed,n:+$('relNivel').value<0?null:+$('relNivel').value,ccom:$('relCcom').value,per:$('relCcomPer').value.trim(),nota:$('relNota').value.trim(),at:+$('relAtual').value,g:$('relGrupo').value,si:REL_LST.si,num:null}}
 function relNivel(d,o){return o.n==null?d.nivAuto:o.n}
 function relAssunto(d,n){
   const p=d.periodos.find(q=>q.n===d.nivAuto)||d.periodos[0];let dest='sem períodos de atenção previstos';
@@ -2951,7 +2967,7 @@ function relPdf(d,o){
     doc.setFontSize(9.5);const wd=(w,bd)=>{doc.setFont('helvetica',bd?'bold':'normal');return doc.getTextWidth(san(w))};
     const ind=bul?wd('- ',0):0,lines=[[]];let x=0;tk.forEach(([w,bd])=>{const ww=wd(w,bd);if(x+ww>CW-(lines.length>1?ind:0)&&lines[lines.length-1].length){lines.push([]);x=0}lines[lines.length-1].push([w,bd,ww]);x+=ww});
     falta(lines.length*4.6+1);lines.forEach((ln,i)=>{let xx=M+(i>0?ind:0);ln.forEach(([w,bd,ww])=>{doc.setFont('helvetica',bd?'bold':'normal');T(w.replace(/ $/,''),xx,y);xx+=ww});y+=4.6});y+=.8};
-  pdfCabecalho(doc,{agora:d.agora,linha:'Concelho '+MUN.de+' '+NM+' · Janela: '+d.janela,num:o.num});
+  pdfCabecalho(doc,{agora:d.agora,linha:'Concelho '+MUN.de+' '+NM+' · Janela: '+d.janela,titulo2:'Apoio à Decisão · RASCUNHO',semNum:true});
   y=72;if(sx(o,'prev7')&&PG.dias&&PG.dias.length){doc.setFont('helvetica','bold').setFontSize(11).setTextColor(...AZ);T('Previsão para os próximos 7 dias',M,y);doc.setDrawColor(...AZ).setLineWidth(.3).line(M,y+1.5,W-M,y+1.5);y+=4;y+=pdfPrevGraf(doc,pgGrafDias(PG.dias),M,y,CW,false)+2}
   if(sx(o,'nivel')){doc.setTextColor(100,116,139).setFontSize(8);T('Nível recomendado, a validar pelo CorMPC · não substitui os avisos do IPMA nem da ANEPC',M,y);y+=5;
   doc.setFillColor(...COR[n]).roundedRect(M,y,CW,9,1.5,1.5,'F');doc.setTextColor(...(n===1?[59,47,0]:[255,255,255])).setFont('helvetica','bold').setFontSize(11);T('NÍVEL RECOMENDADO: '+NOMEN[n].toUpperCase()+(o.n!=null?' (definido pelo CorMPC)':''),M+4,y+6.1);y+=14}doc.setTextColor(30,41,59);
@@ -2977,8 +2993,8 @@ function relPdf(d,o){
   // o mapa encolhe para caber no resto da página (até 90 mm de altura); só muda de página se nem isso couber
   if(sx(o,'freg')){if(278-y-36<90){doc.addPage();y=16}sec('Freguesias a vigiar (próximas 48 h)');
     const h=relMapa(doc,d,M,y,CW,Math.min(150,278-y-30),falta);y+=h+1;
-    par('Nível de risco por freguesia: combina a precipitação prevista, a suscetibilidade da freguesia e o histórico de inundações registado no Ifprotec (2021-2026). Indicador relativo; não substitui a cartografia oficial de risco.')}
-  if(sx(o,'oc')&&d.oc){const l=ft(o,'oc',relOcLin(d));if(l.length){sec('Ocorrências em curso (Ifprotec)');l.forEach((t,i)=>par(t,i>0))}}
+    par('Nível de risco por freguesia: precipitação prevista e suscetibilidade. Histórico municipal em construção; não substitui cartografia oficial de risco.')}
+  if(sx(o,'oc')&&d.oc){const l=ft(o,'oc',relOcLin(d));if(l.length){sec('Ocorrências em curso (PROCIV / ANEPC)');l.forEach((t,i)=>par(t,i>0))}}
   if(sx(o,'barr')&&BARR.d&&(BARR.d.estacoes||[]).length){falta(60);sec('Barragens do Cávado (SVARH, APA)');par(barrResumoTxt(),false);y=pdfBarr(doc,M,y+1,CW,false,AZ)+2;
     doc.setFont('helvetica','normal').setFontSize(6.8).setTextColor(100,116,139);T(san('Efluente = caudal que sai da barragem para jusante (turbinado e descarregado). Barragens de montante para jusante. Fonte: SVARH (APA).'),M,y+2);y+=6;doc.setTextColor(30,41,59)}
   if(sx(o,'sis')&&SIS.dados){const D=sis7().slice().reverse();if(D.length)falta(98);sec(`Sismos dos últimos 7 dias (até ${CFG.SIS.raio} km de ${NM})`);
@@ -3044,7 +3060,8 @@ function relPdf(d,o){
   if(sx(o,'efeitos')){const l=ft(o,'efeitos',relEfeitos(d,n));if(l.length){sec('Efeitos expectáveis');l.forEach(m=>par(m,true))}}
   if(sx(o,'medG')){const l=ft(o,'medG',relMedGerais(n));if(l.length){sec('Medidas recomendadas');l.forEach(m=>par(m,true))}}
   if(sx(o,'medE')){const l=ft(o,'medE',relMedEnt(n));if(l.length){sec('Mobilização de meios e recursos (entidades)');l.forEach(m=>par(m,true))}}
-  pdfRodape(doc,{num:o.num,fontes:sx(o,'fontes')?'Fontes: Open-Meteo (ensembles ECMWF, GFS, ICON-EPS, UKMO, GEM; CC BY 4.0); IPMA (avisos); Ifprotec. Grelha de cerca de 25 km; sem observações nem caudais.':'',contacto:sx(o,'contacto')});
+  pdfRodape(doc,{fontes:'Fontes: modelos existentes / Open-Meteo; IPMA (avisos); PROCIV (consulta). CAT Weather não integrado no cálculo.',contacto:sx(o,'contacto')});
+  for(let pg=1;pg<=doc.getNumberOfPages();pg++){doc.setPage(pg);doc.setFont('helvetica','bold').setFontSize(8).setTextColor(180,30,30);T('DEMONSTRAÇÃO · NÃO DISTRIBUIR',M,282);}
   return doc}
 
 
@@ -3165,22 +3182,26 @@ function relMapa(doc,d,x0,y0,W,Hmax,falta){
 function relRefrescar(manterTexto){
   clearTimeout(REL.t);REL.t=setTimeout(()=>{try{relRefrescar0(manterTexto)}catch(e){console.error(e);$('relAviso').textContent='Erro ao atualizar o relatório: '+e.message}},250)}
 function relRefrescar0(manterTexto){{
+    if(!demoRelPode()||!$('relOv').classList.contains('on'))return;
     const d=relDados(),av=$('relAviso');if(!d){av.textContent='Os dados da previsão ainda estão a carregar. Tente daqui a pouco.';return}
     REL.d=d;const o=relOpc(),n=relNivel(d,o);
     $('relNivelAuto').textContent=`automático: ${NOMEN[d.nivAuto]}`;numMostrar();relItens(d,n,o);relSitOpc();
     $('relAssunto').value=relAssunto(d,n);
     if(!REL.editado||!manterTexto)$('relCorpo').value=relEmail(d,o);
-    try{const doc=relPdf(d,o);REL.pdf=doc.output('blob');if(REL.url)URL.revokeObjectURL(REL.url);REL.url=URL.createObjectURL(REL.pdf);$('relPdf').src=REL.url;av.textContent='';$('relAbrir').href=REL.url}
+    try{const doc=relPdf(d,o);REL.pdf=doc.output('blob');if(REL.url)URL.revokeObjectURL(REL.url);REL.url=URL.createObjectURL(REL.pdf);$('relPdf').src=REL.url+'#toolbar=0';av.textContent='Rascunho de demonstração. Botões de emissão e envio desativados; validar PDF antes da utilização operacional.';$('relAbrir').href=REL.url}
     catch(e){REL.pdf=null;av.textContent='Não foi possível gerar o PDF: '+e.message}
   }}
-function abrirRelatorio(){if(true){alert('Relatórios em adaptação nesta demonstração. Utilize a versão original.');return;}
+function demoRelPode(){return !!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('relatorio'));}
+function abrirRelatorio(){if(!demoRelPode()){alert('Perfil sem acesso ao relatório.');return;}
+  if(!S.calc||!S.calc[PP]||!S.blocos.length){alert('Previsão ainda indisponível.');return;}
+  demoRelLimpar();
   try{$('relAssin').value=localStorage.getItem('ccom_demo17_assin')||'Com os melhores cumprimentos,\n\n'+MUN.assinatura}catch(e){}
   $('relMsg').textContent='';REL.editado=false;$('relPerL').style.display=$('relCcom').value==='ativo'?'grid':'none';
   relSecsInit();$('relOv').classList.add('on');relRefrescar(false);
   pgDias(7).then(D=>{if(D&&$('relOv').classList.contains('on'))relRefrescar(true)});
   sisCarregar().then(()=>{if(SIS.dados&&$('relOv').classList.contains('on'))relRefrescar(true)});
-  if(temAcesso('previsao')&&(!BARR.d||Date.now()-BARR.lido>10*60e3))barrCarregar().then(()=>{if(BARR.d&&$('relOv').classList.contains('on'))relRefrescar(true)});
-  if(temAcesso('ifprotec'))h7Carregar(REL7,true).then(()=>{if(REL7.dados&&$('relOv').classList.contains('on'))relRefrescar(true)})}
+  /* Sem consulta do histórico antigo ou SVARH para este rascunho. */
+}
 function nomePdf(){const a=REL.d?REL.d.agora:new Date();const p=localNaive(a).replace(/[-:T]/g,'');return`Apoio_Decisao_Meteo_${FNM}_${p.slice(0,8)}_${p.slice(8,12)}.pdf`}
 function blobB64(b){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(b)})}
 
@@ -3283,7 +3304,7 @@ setInterval(anCarrega,300000);
 
 /* ============ Previsão meteorológica contratada (texto/PDF, só neste navegador) ============ */
 const CT={draft:{},notas:[]};
-try{S.contr=JSON.parse(localStorage.getItem('ccom_demo17_contratada')||'null')}catch(e){S.contr=null}
+S.contr=null; // Demonstração: previsão CAT local não altera o motor de risco.
 const ctChave=h=>h.slice(0,13)+':00';
 function ctHoras(k){const b=S.blocos[k];return[...Array(CFG.BLOCO)].map((_,j)=>ctChave(addH(b.ini,j)))}
 function ctBloco(k,H){H=H||(S.contr&&S.contr.H);if(!H)return null;const v=ctHoras(k).map(h=>H[h]).filter(x=>x&&x[0]!=null);if(v.length<3)return null;const g=v.map(x=>x[1]).filter(x=>x!=null);return{mm:v.reduce((a,x)=>a+x[0],0),raj:g.length?Math.max(...g):null}}
@@ -3461,7 +3482,7 @@ $('msgTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{MSG.tab=b.data
 $('msgTxt').oninput=()=>{MSG.edit=true;msgConta()};$('msgRegen').onclick=msgGerar;
 $('msgCopia').onclick=async()=>{const m=$('msgMsg');try{await navigator.clipboard.writeText($('msgTxt').value)}catch(e){$('msgTxt').select();document.execCommand('copy')}m.style.color='#6ee7b7';m.textContent='Texto copiado. Cole-o no canal ou no grupo.'};
 $('msgWa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent($('msgTxt').value),'_blank','noopener');$('msgMsg').style.color='#6ee7b7';$('msgMsg').textContent='Escolha no WhatsApp o grupo ou o canal de destino e confirme o envio.'};
-$('btnRel').onclick=abrirRelatorio;$('relFecha').onclick=()=>$('relOv').classList.remove('on');
+$('btnRel').onclick=abrirRelatorio;$('relFecha').onclick=()=>demoRelLimpar();
 $('relNivel').onchange=()=>relRefrescar(false);
 $('relNota').oninput=()=>relRefrescar(true);
 $('relCorpo').oninput=()=>{REL.editado=true};$('relRegen').onclick=()=>{REL.editado=false;relRefrescar(false)};
@@ -4469,7 +4490,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('anOv').classList
 </script>
 <script>
 /* CAT local: nenhuma previsão é enviada ao servidor, guardada em cache ou usada nos cálculos. */
-function catDemoLimpar(){document.getElementById('catDemoFile').value='';document.getElementById('catDemoInfo').textContent='Sem previsão local carregada. A API ainda não está integrada.';document.getElementById('catDemoTable').replaceChildren();}
+function catDemoLimpar(){document.getElementById('btnCAT').textContent='Previsão CAT Weather';document.getElementById('catDemoFile').value='';document.getElementById('catDemoInfo').textContent='Sem previsão local carregada. A API ainda não está integrada.';document.getElementById('catDemoTable').replaceChildren();}
 function catDemoValidar(d){
  if(!d||d.formato!=='CAT_PREVISAO_6H_V1'||d.fonte!=='iClimateAdviser / CAT Weather'||d.latitude!==41.65||d.longitude!==-8.43||d.altitude!==108||d.resolucaoHoras!==6||!Number.isFinite(Date.parse(d.atualizado))||!Array.isArray(d.blocos)||!d.blocos.length||d.blocos.length>100)return false;
  const lim={tmin:[-60,60],tmax:[-60,65],hum:[0,100],raj:[0,400],chuva:[0,1000],pico:[0,500],prob:[0,100]},ok=(x,k)=>x===null||Number.isFinite(x)&&x>=lim[k][0]&&x<=lim[k][1];
@@ -4480,10 +4501,16 @@ function catDemoMostrar(d){
  const f=new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',dateStyle:'short',timeStyle:'short'}),idade=Date.now()-Date.parse(d.atualizado),fim=Date.parse(d.blocos[d.blocos.length-1].hora);
  info.textContent=`Importação manual CAT Weather · atualizada ${f.format(new Date(d.atualizado))} · ponto 41,65 N / 8,43 O, 108 m · blocos de 6 h (rótulos do PDF; intervalo exato não confirmado). ${idade>12*3600e3||fim<Date.now()?'ATENÇÃO: previsão desatualizada ou fora do horizonte. ':''}Não alimenta os cálculos de prontidão.`;
  const table=document.createElement('table'),head=table.insertRow();['Data/hora indicada','Temp. mín. °C','Temp. máx. °C','Humidade %','Rajada km/h','Chuva mm/6h','Pico provável P90 mm/h','Prob. chuva %'].forEach(x=>{const th=document.createElement('th');th.textContent=x;head.appendChild(th)});
- const num=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1});d.blocos.forEach(b=>{const row=table.insertRow();[f.format(new Date(b.hora)),b.tmin,b.tmax,b.hum,b.raj,b.chuva,b.pico,b.prob].forEach((v,i)=>{const td=row.insertCell();td.textContent=v===null?'—':typeof v==='number'?num.format(v):v;if(i===5&&typeof v==='number'&&v>=20)td.style.background='#164e63';})});tab.appendChild(table);
+ const num=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1});d.blocos.forEach(b=>{const row=table.insertRow();[f.format(new Date(b.hora)),b.tmin,b.tmax,b.hum,b.raj,b.chuva,b.pico,b.prob].forEach((v,i)=>{const td=row.insertCell();td.textContent=v===null?'—':typeof v==='number'?num.format(v):v;if(i===5&&typeof v==='number'&&v>=20)td.style.background='#164e63';})});tab.appendChild(table);document.getElementById('btnCAT').textContent='Previsão CAT Weather ✓ (local)';
 }
 document.getElementById('catDemoClear').onclick=catDemoLimpar;
-setInterval(()=>{if(!AUTH.s||!(AUTH.s.exp>Date.now())){if(document.getElementById('catDemoTable').childNodes.length)catDemoLimpar();if(PC.mun||PC.reg)pcLimpar();}},5000);
+$('btnCAT').onclick=()=>{if(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('previsao'))$('catDialog').showModal();};
+$('catFecha').onclick=()=>$('catDialog').close();
+function demoRelLimpar(){clearTimeout(REL.t);if(REL.url)URL.revokeObjectURL(REL.url);REL.url=null;REL.pdf=null;REL.d=null;$('relPdf').removeAttribute('src');$('relAbrir').removeAttribute('href');$('relOv').classList.remove('on');$('relCorpo').value='';$('relAssunto').value='';}
+// A pré-visualização não atribui número, exporta ou cria email nesta versão.
+for(const id of ['relImprimir','relPdfBtn','relEmlBtn','relOutlook','relCopia','relNumProx']){const el=$(id);el.disabled=true;el.onclick=null;el.onchange=null;}
+
+setInterval(()=>{if(!AUTH.s||!(AUTH.s.exp>Date.now())||!temAcesso('previsao')){if($('catDialog').open)$('catDialog').close();if($('catDemoTable').childNodes.length)catDemoLimpar();}if(!pcPode()&&(PC.mun||PC.reg))pcLimpar();if(!demoRelPode()&&(REL.url||$('relOv').classList.contains('on')))demoRelLimpar();},2000);
 document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!AUTH.s||!temAcesso('previsao')||f.size>100000)throw Error('Não autorizado ou ficheiro demasiado grande');const t=AUTH.s.t,d=JSON.parse(await f.text());if(!AUTH.s||AUTH.s.t!==t||!temAcesso('previsao')||!catDemoValidar(d))throw Error('Formato inválido');catDemoMostrar(d);}catch(e){catDemoLimpar();document.getElementById('catDemoInfo').textContent='Previsão não carregada: ficheiro inválido ou acesso indisponível.';}};
 </script>
 </body>
