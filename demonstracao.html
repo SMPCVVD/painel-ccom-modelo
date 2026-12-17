@@ -532,8 +532,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 <div id="faixaAvisos" data-mod="avisos" role="region" aria-label="Avisos IPMA em vigor e previstos"></div>
 
 <main>
-  <div id="demoBar" style="padding:4px 9px;margin:3px 0;background:#172e43;border:1px solid #41627a;border-radius:6px;color:#e2e8f0;font-size:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>DEMONSTRAÇÃO · I10.03E.2</b><span>PROCIV em direto · CAT Weather em consulta · prontidão: modelos existentes</span><a href="./index.html" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Versão original</a><button type="button" onclick="sessionStorage.removeItem('ccom_demo_servidor');location.reload()">Trocar servidor</button></div>
-  <style>#btnPos,#btnPer,#btnVp,#btnBf,#btnCt,#btnProg,#btnSi,#btnEq,#btnBR,#btnMsg,#btnCon,#btnAn,#geEdita,#gjAbre,#cardPrev{display:none!important}.demo-cat{margin:0}.demo-cat table{width:100%;border-collapse:collapse;font-size:12px}.demo-cat td,.demo-cat th{padding:5px 8px;text-align:right;border-bottom:1px solid #294058;white-space:nowrap}.demo-cat td:first-child,.demo-cat th:first-child{text-align:left}.demo-cat .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#catDialog{background:#101a2b;color:#e2e8f0;border:1px solid #41627a;border-radius:10px;width:min(1100px,94vw);max-height:88vh;overflow:auto;padding:12px}#catDialog::backdrop{background:#020617cc}#catDialog .catHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#relEmlBtn,#relOutlook,#relImprimir,#relNumProx,#relNumInfo,#relPdfBtn,#relCopia,#relAbrir,.relNumL{display:none!important}.pcGroups{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.pcGroups button{font-size:11px;cursor:pointer;background:#142238;color:#e2e8f0;border:1px solid #40516b;border-radius:5px;padding:4px 7px}.pcGroups button[aria-pressed="true"]{outline:2px solid #93c5fd}</style>
+  <div id="demoBar" style="padding:4px 9px;margin:3px 0;background:#172e43;border:1px solid #41627a;border-radius:6px;color:#e2e8f0;font-size:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b>DEMONSTRAÇÃO · I10.03E.3</b><span>PROCIV em direto · CAT Weather em consulta · gestão em modo de ensaio (sem escrita) · prontidão: modelos existentes</span><a href="./index.html" style="color:#93c5fd" target="_blank" rel="noopener noreferrer">Versão original</a><button type="button" onclick="sessionStorage.removeItem('ccom_demo_servidor');location.reload()">Trocar servidor</button></div>
+  <style>#btnCt,#btnEq,#geEdita,#gjAbre,#cardPrev,#pgGrava,#pgApaga,#pgNova,#bfPartMais,#bfGrava,#bfFechar,#bfPrev,#bfApresenta,#bfEml,#bfPdfBtn,#bfAssunto,#bfCorpo,#msgWa,#msgCopia,#conEdita,#usrAdm{display:none!important}.pcTotals{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}.pcTotals>div{flex:1;min-width:120px;padding:8px 12px;border:1px solid #40516b;border-radius:6px;background:#142238}.pcTotals b{font-size:20px;display:block}.pcTotals small{color:#cbd5e1}.e3note{font-size:12px;color:#fbbf24;padding:6px 0}.e3note[hidden]{display:none}.e3pending{opacity:.75}.demo-cat{margin:0}.demo-cat table{width:100%;border-collapse:collapse;font-size:12px}.demo-cat td,.demo-cat th{padding:5px 8px;text-align:right;border-bottom:1px solid #294058;white-space:nowrap}.demo-cat td:first-child,.demo-cat th:first-child{text-align:left}.demo-cat .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#catDialog{background:#101a2b;color:#e2e8f0;border:1px solid #41627a;border-radius:10px;width:min(1100px,94vw);max-height:88vh;overflow:auto;padding:12px}#catDialog::backdrop{background:#020617cc}#catDialog .catHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#relEmlBtn,#relOutlook,#relImprimir,#relNumProx,#relNumInfo,#relPdfBtn,#relCopia,#relAbrir,.relNumL{display:none!important}.pcGroups{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}.pcGroups button{font-size:11px;cursor:pointer;background:#142238;color:#e2e8f0;border:1px solid #40516b;border-radius:5px;padding:4px 7px}.pcGroups button[aria-pressed="true"]{outline:2px solid #93c5fd}</style>
   <dialog id="catDialog" aria-label="Previsão territorial CAT Weather"><div class="catHead"><b>Previsão contratada · consulta</b><button type="button" id="catFecha">Fechar ×</button></div><section class="card demo-cat" id="catDemo"><h2>Previsão territorial · iClimateAdviser / CAT Weather <span class="nota">Consulta de apoio · não altera o motor de risco</span></h2>
   <div class="ctl"><a href="https://pinpoint.iclimateadviser.com/previsao?latitude=41.65&amp;longitude=-8.43" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600">Abrir CAT Weather (autenticação na plataforma)</a><label>Carregar previsão local: <input type="file" id="catDemoFile" accept=".json,application/json"></label><button type="button" id="catDemoClear">Limpar</button></div>
   <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Não existe ainda API integrada.</div><div id="catDemoTable" style="overflow-x:auto"></div></section></dialog>
@@ -860,10 +860,10 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   </div>
 </div></div>
 <div id="pgOv" role="dialog" aria-modal="true" aria-labelledby="pgTit"><div id="pgBox">
-  <div class="rh"><h3 id="pgTit">Planeamento de atividades do SMPC</h3><button id="pgFecha" title="Fechar (Esc)">×</button></div>
+  <div class="rh"><h3 id="pgTit">Planeamento de atividades do SMPC · consulta</h3><button id="pgFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
-      <fieldset><legend id="pgLeg">Nova atividade</legend>
+      <p class="e3note">Consulta de atividades registadas. A gravação permanece na versão original até à contraprova.</p><fieldset disabled><legend id="pgLeg">Ficha da atividade</legend>
         <div class="g3"><label>Data<input type="date" id="pgData"></label><label>Início<input type="time" id="pgHi"></label><label>Fim<input type="time" id="pgHf"></label></div>
         <label>Atividade<input id="pgAtiv" maxlength="200" placeholder="Ex.: Biotrituração de sobrantes"></label>
         <div class="g2"><label>Local<input id="pgLocal" maxlength="150" placeholder="Rua, lugar, edifício"></label><label>Freguesia<select id="pgFreg"></select></label></div>
@@ -917,7 +917,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </fieldset></div>
   </div></div></div>
 <div id="siOv" role="dialog" aria-modal="true" aria-labelledby="siTit"><div id="siBox">
-  <div class="rh"><h3 id="siTit">Situações em acompanhamento</h3><button id="siFecha" title="Fechar (Esc)">×</button></div>
+  <div class="rh"><h3 id="siTit">Situações em acompanhamento · consulta</h3><button id="siFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
       <div class="rb"><button id="siNova">+ Nova situação</button><label class="siChk"><input type="checkbox" id="siVerEnc"> Mostrar encerradas</label></div>
@@ -963,11 +963,11 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   </div>
 </div></div>
 <div id="bfOv" role="dialog" aria-modal="true" aria-labelledby="bfTit"><div id="bfBox">
-  <div class="rh"><h3 id="bfTit">Briefing semanal SMPC</h3><button id="bfFecha" title="Fechar (Esc)">×</button></div>
+  <div class="rh"><h3 id="bfTit">Briefing semanal SMPC · consulta</h3><button id="bfFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
       <div class="dt"><label>Segunda-feira do briefing<input type="date" id="bfSeg"></label><div class="rb" style="align-self:end"><button id="bfCarrega">Abrir</button><button id="bfApresenta" class="sec">Modo apresentação</button></div></div>
-      <div id="bfEstado" class="rn" role="status"></div>
+      <p class="e3note">Consulta de notas, medidas e necessidades guardadas. Histórico PROCIV e relatório semanal ainda não validados; sem gravação ou emissão.</p><div id="bfEstado" class="rn" role="status"></div>
       <fieldset><legend>Participantes</legend><div id="bfPart"></div><div class="rb"><button id="bfPartMais" class="sec" type="button">+ Outro participante</button></div></fieldset>
       <fieldset><legend>1. Semana anterior</legend><div class="bfAuto" id="bfA_sem"></div><div class="bfAuto" id="bfFotos"></div><textarea id="bfN_sem" rows="3" placeholder="Notas"></textarea></fieldset>
       <fieldset><legend>2. Pendentes de briefings anteriores</legend><div id="bfPend" style="display:grid;gap:4px"></div></fieldset>
@@ -1130,13 +1130,17 @@ function aplicarPerfil(){
   $('pilUserV').textContent=AUTH.s?AUTH.s.nome:'–';
   try{setTimeout(()=>{try{mapa.invalidateSize()}catch(e){}},50)}catch(e){}
 }
+const E3_POST_LEITURA=new Set(['login','sessao','an_get','ct_lista','pg_lista','bf_get','si_lista','si_anexo','cam_lista','cam_get','gelo_lista']);
+function e3PedidoPermitido(o){return !!(o&&E3_POST_LEITURA.has(o.acao));}
 async function authPost(o){
+  if(!e3PedidoPermitido(o))return {ok:false,erro:'Operação desativada nesta demonstração (só consulta).'};
+  if(o.acao!=='login'&&(!AUTH.s||AUTH.s.exp<=Date.now()||o.t!==AUTH.s.t))return {ok:false,erro:'sessao'};
   if(!CFG.IFPROTEC)throw new Error('Ligação ao servidor por configurar.');
   const r=await fetch(CFG.IFPROTEC,{method:'POST',body:JSON.stringify(o),redirect:'follow'});
   if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
 }
 function loginMostra(msg){$('loginOv').classList.add('on');$('lgMsg').textContent=msg||'';setTimeout(()=>{try{$('lgU').focus()}catch(e){}},50)}
-function sessaoExpirada(){AUTH.s=null;try{pcLimpar();catDemoLimpar();if($('catDialog').open)$('catDialog').close();demoRelLimpar()}catch(e){}try{localStorage.removeItem('ccom_demo17_sessao');localStorage.removeItem('ccom_demo17_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
+function sessaoExpirada(){AUTH.s=null;try{e3LimparReservado()}catch(e){};try{pcLimpar();catDemoLimpar();if($('catDialog').open)$('catDialog').close();demoRelLimpar()}catch(e){}try{localStorage.removeItem('ccom_demo17_sessao');localStorage.removeItem('ccom_demo17_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
 $('loginBox').onsubmit=async ev=>{
   ev.preventDefault();const b=$('lgOk');b.disabled=true;b.textContent='A entrar…';$('lgMsg').textContent='';
   try{
@@ -1196,12 +1200,12 @@ const conTelHref=t=>{let d=String(t).replace(/[^\d+]/g,'');if(d.startsWith('00')
 function conMostraBotoes(){const v=!!(AUTH.s&&CON.g&&CON.g.length);$('btnCon').classList.toggle('semAcesso',!v||EQ_TERRENO0);$('eqConBtn').style.display=v?'':'none'}
 async function conCarrega(){
   if(!AUTH.s){CON.g=null;conMostraBotoes();return}
-  try{const c=JSON.parse(localStorage.getItem(CON.KEY)||'null');if(c&&c.u===AUTH.s.id){CON.g=c.grupos;CON.lido=c.lido;CON.cache=true}}catch(e){}
+  CON.g=null;CON.url='';CON.cache=false;try{localStorage.removeItem(CON.KEY)}catch(e){}
   conMostraBotoes();
-  try{const j=await authPost({acao:'ct_lista',t:AUTH.s.t});
+  try{const t=AUTH.s.t,j=await authPost({acao:'ct_lista',t});if(!AUTH.s||AUTH.s.t!==t)return;
     if(j&&j.erro==='sessao'){sessaoExpirada();return}
     if(j&&j.ok){CON.g=j.grupos||[];CON.lido=j.lido||'';CON.url=j.url||'';CON.cache=false;
-      try{localStorage.setItem(CON.KEY,JSON.stringify({u:AUTH.s.id,grupos:CON.g,lido:CON.lido}))}catch(e){}}
+      /* I10.03E.3: contactos apenas em memória. */}
   }catch(e){}
   conMostraBotoes();if($('conOv').classList.contains('on'))conDesenha();
 }
@@ -1763,7 +1767,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('psOv').classList.
    Escreve o ficheiro avisos.json do repositório da app (config.js: app.repo) através da API do GitHub. A chave fica só no navegador do administrador. */
 const BR={REPO:MUN.app.repo,FICH:MUN.app.ficheiro||'avisos.json',KEY:'br_token',avisos:[],sha:null,ocupado:false};
 const BR_NV={info:['Informação','#60a5fa'],amarelo:['Amarelo','#fbbf24'],laranja:['Laranja','#fb923c'],vermelho:['Vermelho','#f87171']};
-const brTok=()=>{try{return localStorage.getItem(BR.KEY)||''}catch(e){return ''}};
+const brTok=()=>''; // Publicação externa desativada neste ensaio.
 const brHdr=()=>{const h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const t=brTok();if(t)h.Authorization='Bearer '+t;return h};
 const brB64=t=>{const b=new TextEncoder().encode(t);let x='';b.forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
 const brUnB64=t=>new TextDecoder().decode(Uint8Array.from(atob(String(t).replace(/\s/g,'')),c=>c.charCodeAt(0)));
@@ -2217,7 +2221,7 @@ function pcPode(){return !!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('ifprotec')
 function pcLimpar(){PC.seq++;PC.mun=null;PC.reg=null;PC.munEstado='aguardar';PC.regEstado='aguardar';try{desenharIfp();desenharKpis()}catch(e){}}
 function pcValidar(j,ambito){
  const i=x=>Number.isSafeInteger(x)&&x>=0;
- if(!j||j.erro||j.fonte!=='PROCIV / ANEPC'||j.ambito!==ambito||!Number.isFinite(Date.parse(j.atualizado))||!i(j.total)||!i(j.outras)||!i(j.emCurso)||!i(j.encerradas)||!Array.isArray(j.ocorrencias)||!Array.isArray(j.hist)||j.total!==j.ocorrencias.length+j.hist.length+j.outras||j.emCurso+j.encerradas!==j.total)return false;
+ if(!j||j.erro||j.fonte!=='PROCIV / ANEPC'||j.ambito!==ambito||!Number.isFinite(Date.parse(j.atualizado))||!i(j.total)||!i(j.outras)||!i(j.emCurso)||!i(j.encerradas)||!Array.isArray(j.ocorrencias)||!Array.isArray(j.hist)||j.total!==j.ocorrencias.length+j.hist.length+j.outras||j.emCurso+j.encerradas!==j.total||j.emCurso<j.ocorrencias.length||j.encerradas<j.hist.length)return false;
  const allowed=ambito==='concelho'?['vila verde']:PC_CONCELHOS;
  return [...j.ocorrencias,...j.hist].every(o=>o&&typeof o.id==='string'&&allowed.includes(norm(String(o.concelho||'')).trim())&&(o.lat==null&&o.lon==null||Number.isFinite(o.lat)&&Number.isFinite(o.lon)&&Math.abs(o.lat)<=90&&Math.abs(o.lon)<=180));
 }
@@ -2284,6 +2288,10 @@ function ifpVistaIni(){
  $('pcAtualizar').onclick=()=>carregarIfp();
  $('pcMapa').onclick=()=>pcVerMapa(PC.ambito==='cavado'?PC.reg:PC.mun);
 }
+function pcResumoAtivas(d){
+ const detalhe=d.ocorrencias.length, reservadas=d.emCurso-detalhe;
+ return {total:d.emCurso,detalhe,reservadas};
+}
 function desenharIfp(){
  const l=$('ifpLista'),r=$('ifpResumo');if(!l||!r)return;gIfp.clearLayers();
  if(!pcPode()){r.textContent='';l.textContent='Consulta reservada ao perfil autorizado.';return;}
@@ -2294,12 +2302,13 @@ function desenharIfp(){
  pcFiltros(d);
  const lista=pcFiltradas(d).slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
  const grupos=new Map();d.ocorrencias.forEach(o=>{const c=pcCategoria(o.natureza);grupos.set(c[0],(grupos.get(c[0])||0)+1)});
- const resumo='<div class="pcGroups"><button type="button" data-pc-cat="all" aria-pressed="'+(PC.categoria==='all')+'">Todas ('+d.ocorrencias.length+')</button>'+[...grupos].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const c=PC_CATEGORIAS.find(x=>x[0]===k);return '<button type="button" data-pc-cat="'+k+'" aria-pressed="'+(PC.categoria===k)+'" style="border-left:4px solid '+c[2]+'">'+esc(c[1])+' ('+n+')</button>'}).join('')+'</div><div class="aviso-geral">'+lista.length+' com detalhe após filtros · categorias indicativas, não validam a causa meteorológica.</div>';
+ const a=pcResumoAtivas(d); const totais='<div class="pcTotals"><div><b>'+a.total+'</b><small>Total em curso</small></div><div><b>'+a.detalhe+'</b><small>Em curso com detalhe</small></div><div><b style="color:#fbbf24">'+a.reservadas+'</b><small>Em curso sem detalhe (reserva)</small></div></div>'+(a.reservadas?'<p class="rn">Os registos sem detalhe não são classificados nem localizados no mapa.</p>':'');
+ const resumo=totais+'<div class="pcGroups"><button type="button" data-pc-cat="all" aria-pressed="'+(PC.categoria==='all')+'">Com detalhe ('+d.ocorrencias.length+')</button>'+[...grupos].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const c=PC_CATEGORIAS.find(x=>x[0]===k);return '<button type="button" data-pc-cat="'+k+'" aria-pressed="'+(PC.categoria===k)+'" style="border-left:4px solid '+c[2]+'">'+esc(c[1])+' ('+n+')</button>'}).join('')+'</div><div class="aviso-geral">'+lista.length+' com detalhe após filtros · categorias indicativas, não validam a causa meteorológica.</div>';
  l.innerHTML=resumo+(!lista.length?'<div class="vazio">'+(d.ocorrencias.length?'Nenhuma ocorrência corresponde aos filtros.':d.emCurso?'Existem ocorrências sem detalhe disponível.':'Sem ocorrências em curso na fonte consultada.')+'</div>':'')+lista.map((o,i)=>{
  const c=pcCategoria(o.natureza),v=x=>x==null?'—':String(x);
  return `<div class="oc" data-i="${i}" style="cursor:pointer"><div class="hr mono">${o.data&&Number.isFinite(Date.parse(o.data))?fmtHM(new Date(o.data)):'--:--'}</div><div><span class="nt" style="color:${c[2]}">${esc(o.natureza||'Natureza não indicada')}</span><div class="es">${esc(o.concelho||'')} · ${esc(o.freguesia||'freguesia n/d')} · ${esc(o.estado||'estado n/d')} · ${esc(v(o.operacionais))} operacionais · ${esc(v(o.veiculos))} meios terrestres · ${esc(v(o.aereos))} aéreos</div></div></div>`;
  }).join('');
- l.querySelectorAll('[data-pc-cat]').forEach(e=>e.onclick=()=>{if(!pcPode())return;PC.categoria=e.dataset.pcCat;desenharIfp();pcVerMapa(d)});
+ l.querySelectorAll('[data-pc-cat]').forEach(e=>e.onclick=()=>{if(!pcPode())return;PC.categoria=e.dataset.pcCat;desenharIfp();if(pcFiltradas(d).some(o=>Number.isFinite(o.lat)&&Number.isFinite(o.lon)))pcVerMapa(d)});
  l.querySelectorAll('.oc').forEach(e=>e.onclick=()=>{const o=lista[+e.dataset.i];if(!pcPode()||!o||!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;$('chkOc').checked=true;gIfp.addTo(mapa);mapa.flyTo([o.lat,o.lon],14)});
  lista.forEach(o=>{if(!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;const c=pcCategoria(o.natureza);L.circleMarker([o.lat,o.lon],{radius:9,color:'#fff',weight:2,fillColor:c[2],fillOpacity:.95,pane:'agua'}).bindTooltip(`<b>${esc(o.natureza||'')}</b><br>${esc(o.concelho||'')} · ${esc(o.freguesia||'')}<br>${esc(o.estado||'')}`).addTo(gIfp)});
  if($('chkOc').checked&&!mapa.hasLayer(gIfp))gIfp.addTo(mapa);
@@ -3209,7 +3218,7 @@ function blobB64(b){return new Promise((ok,ko)=>{const r=new FileReader();r.onlo
 
 /* ============ Briefing CCOSR / ANEPC: estados de prontidão por dispositivo (só neste navegador) ============ */
 const AN={pdfUrl:null,pdfNome:''}; // os estados (não o texto) são partilhados pelo Apps Script, ver anCarrega
-try{S.anepc=JSON.parse(localStorage.getItem('ccom_demo17_anepc')||'null')}catch(e){S.anepc=null}
+S.anepc=null;try{localStorage.removeItem('ccom_demo17_anepc')}catch(e){}
 const AN_DISP=[['DIOPS','Dispositivo Integrado de Operações de Proteção e Socorro'],['DECIR','Dispositivo Especial de Combate a Incêndios Rurais'],['DIONRBQ','Dispositivo Integrado de Operações Nucleares, Radiológicas, Biológicas e Químicas'],['DIRACAERO','Dispositivo Integrado de Resposta a Acidentes com Aeronaves'],['DCDFCI-PNPG','Dispositivo Conjunto de Defesa da Floresta Contra Incêndios no Parque Nacional da Peneda-Gerês']];
 const AN_CURTO={N:'Normal',I:'Nível I',II:'Nível II',III:'Nível III',IV:'Nível IV',X:'não ativado'};
 const AN_LONGO={N:'Prontidão Normal',I:'Prontidão Nível I',II:'Prontidão Nível II',III:'Prontidão Nível III',IV:'Prontidão Nível IV',X:'Não ativado / Não aplicável'};
@@ -3256,7 +3265,7 @@ function anMarca(){
   if(!a||(!a.est&&!a.disp)){e.style.setProperty('--anc','#64748b');e.className='on';e.innerHTML=`<span>Estados de prontidão ANEPC/CCOSR:</span> <span class="anE" style="color:#94a3b8">sem briefing carregado neste navegador</span>${podeEditar('briefing')?' <span class="ex" style="font-size:12px">(botão Briefing ANEPC)</span>':''}`;return}
   const exp=a.ate&&localNaive(new Date())>a.ate.slice(0,16),d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);
   e.style.setProperty('--anc',AN_COR_BORDA(a));e.className='on';
-  e.innerHTML=`<span>Estados de prontidão ANEPC/CCOSR:</span> ${en.length?en.map(([k])=>anChip(k,d[k])).join(' '):`<span class="anE">${esc(a.est)}</span>`}${exp?' <span class="ex">(expirado)</span>':''}${a.orig?` <span class="ex" style="font-size:12px">${esc(a.orig)}</span>`:''}`}
+  e.innerHTML=`<span>Estados de prontidão ANEPC/CCOSR:</span> ${en.length?en.map(([k])=>anChip(k,d[k])).join(' '):`<span class="anE">${esc(a.est)}</span>`}${exp?' <span class="ex">(expirado)</span>':''}${a.ensaioLocal?' <span class="ex" style="color:#fbbf24">(ensaio local — não partilhado)</span>':''}${a.orig?` <span class="ex" style="font-size:12px">${esc(a.orig)}</span>`:''}`}
 function anLerSel(){const d={};AN_DISP.forEach(([k],i)=>{const v=$('anD'+i).value;if(v)d[k]=v});return d}
 function anPoeSel(d){AN_DISP.forEach(([k],i)=>$('anD'+i).value=(d&&d[k])||'')}
 function anPreencher(r){if(r.orig&&!$('anOrig').value)$('anOrig').value=r.orig}
@@ -3274,8 +3283,8 @@ $('anTxt').oninput=()=>{};
 $('anAbrePdf').onclick=()=>{if(AN.pdfUrl)window.open(AN.pdfUrl,'_blank','noopener')};
 $('anGuarda').onclick=()=>{
   const disp=anLerSel(),tem=Object.keys(disp).length>0;
-  S.anepc=tem?{disp,est:anTexto({disp},true),orig:$('anOrig').value.trim(),ate:$('anAte').value,texto:$('anTxt').value,pdf:AN.pdfNome,guardado:new Date().toISOString()}:null;
-  try{if(S.anepc)localStorage.setItem('ccom_demo17_anepc',JSON.stringify(S.anepc));else localStorage.removeItem('ccom_demo17_anepc')}catch(e){}
+  S.anepc=tem?{disp,est:anTexto({disp},true),orig:$('anOrig').value.trim(),ate:$('anAte').value,texto:$('anTxt').value,pdf:AN.pdfNome,guardado:new Date().toISOString(),ensaioLocal:true}:null;
+  /* Briefing de ensaio guardado apenas em memória. */
   anPartilha(S.anepc);
   anMarca();$('anMsg').style.color='#6ee7b7';$('anMsg').textContent=tem?'Estados guardados e mostrados no painel. Passam também para o relatório e para as mensagens.':'Sem estados: a faixa foi retirada.'};
 $('anRemove').onclick=()=>{S.anepc=null;anPartilha(null);try{localStorage.removeItem('ccom_demo17_anepc')}catch(e){}['anOrig','anAte','anTxt'].forEach(i=>$(i).value='');anPoeSel(null);$('anOrig').dataset.on='';anMarca();$('anMsg').style.color='#6ee7b7';$('anMsg').textContent='Removido.'};
@@ -3283,17 +3292,13 @@ $('anRemove').onclick=()=>{S.anepc=null;anPartilha(null);try{localStorage.remove
 
 /* Estados partilhados com todos os perfis através do Apps Script (Estados.gs): só os níveis, origem e validade;
    o texto e o PDF do briefing ficam neste navegador. */
-async function anPartilha(a){
-  if(!AUTH.s||!podeEditar('briefing'))return;
-  try{const j=await authPost(a?{acao:'an_set',t:AUTH.s.t,estados:{disp:a.disp,est:a.est,orig:a.orig,ate:a.ate}}:{acao:'an_del',t:AUTH.s.t});
-    $('anMsg').textContent+=j.ok?' Partilhados com todos os perfis do painel.':' Não foi possível partilhar: '+(j.erro||'erro')+'.';
-    if(j.ok&&j.estados){S.anepc.guardado=j.estados.guardado;try{localStorage.setItem('ccom_demo17_anepc',JSON.stringify(S.anepc))}catch(e){}}
-  }catch(e){$('anMsg').textContent+=' Sem ligação ao servidor: os estados ficaram só neste navegador.'}
+async function anPartilha(a){ /* I10.03E.3: só local, sem alterar estados partilhados. */
+  setTimeout(()=>{$('anMsg').textContent+=' · Ensaio local: não partilhado com outros perfis.';},0);
 }
 async function anCarrega(){
   if(!AUTH.s||!temAcesso('prontidao')||EQ_TERRENO0)return;
-  try{const j=await authPost({acao:'an_get',t:AUTH.s.t});if(!j||!j.ok)return;
-    const g=j.estados,l=S.anepc;
+  try{const t=AUTH.s.t,j=await authPost({acao:'an_get',t});if(!AUTH.s||AUTH.s.t!==t||!j||!j.ok)return;
+    const g=j.estados,l=S.anepc;if(l&&l.ensaioLocal)return;
     if(!g){if(l&&l.guardado&&!podeEditar('briefing')){S.anepc=null}}
     else if(!l||String(g.guardado)>String(l.guardado||'')||l.guardado===g.guardado)
       S.anepc=Object.assign({},g,l&&l.guardado===g.guardado?{texto:l.texto,pdf:l.pdf}:{});
@@ -3428,7 +3433,7 @@ function msgPrevPop(d){ // previsão sempre incluída, haja ou não situação q
   const qual=mm=>mm<.5?'sem chuva significativa':mm<2?'chuva fraca':mm<10?'chuva moderada':'chuva forte';
   return['',`*Previsão para as próximas 24 h (concelho ${MUN.de} ${NM}):*`,...B.map(b=>`• ${b.rot.replace(' · ',' ')}: ${qual(b.mm)}${b.mm>=.5?` (cerca de ${Math.round(b.mm)} mm)`:''}, rajadas até ${Math.round(b.raj)} km/h`)]}
 function msgPop(d,o){
-  const f=msgFatos(d,o),E=['🟢','🟡','🟠','🔴'][f.n],L=[`${E} *PROTEÇÃO CIVIL DE BRAGA | AVISO À POPULAÇÃO*`,''];
+  const f=msgFatos(d,o),E=['🟢','🟡','🟠','🔴'][f.n],L=[`${E} *PROTEÇÃO CIVIL DE ${NM.toUpperCase()} | AVISO À POPULAÇÃO*`,''];
   if(f.n===0||!f.p){L.push('Nas próximas horas não se prevê nenhuma situação meteorológica que exija cuidados especiais no concelho '+MUN.de+' '+NM+'. Mantemos a monitorização.',...msgPrevPop(d))}
   else{L.push(`Prevê-se chuva${f.forte?' persistente, por vezes forte,':''} ${f.per}${f.m24?`, com acumulados até cerca de ${f.m24} mm em 24 h`:''}${f.vento?` e rajadas de vento até ${f.raj} km/h`:''}.`);
     f.ipma.forEach(x=>L.push(x));L.push(...msgPrevPop(d));L.push('','Podem ocorrer inundações em zonas baixas e arruamentos, queda de árvores e outras estruturas e constrangimentos de trânsito.','','*O que deve fazer:*',
@@ -3450,7 +3455,7 @@ function msgSms(d,o){
 function msgBlocos(d,k){return d.blocos.slice(0,k||4).map(b=>`• ${b.rot.replace(' · ',' ')}: ${Math.round(b.mm)} mm, rajada ${Math.round(b.raj)} km/h, ${NOMEN[b.n]}`)}
 function msgEnt(d,o,tipo){
   const f=msgFatos(d,o),E=['🟢','🟡','🟠','🔴'][f.n],cc=relCcom(d,{ccom:o.ccom,per:o.per,nota:''});
-  const L=[`${E} *${tipo==='ccom'?'CCOM BRAGA':'PROTEÇÃO CIVIL BRAGA'} | PREVISÃO METEOROLÓGICA*`,(f.n>=1?`*Nível recomendado: ${NOMEN[f.n].toUpperCase()}*`:`Nível recomendado: ${NOMEN[f.n]}`)+` · ${d.emitido.replace(' às ',', ')}`,''];
+  const L=[`${E} *${tipo==='ccom'?'CCOM '+NM.toUpperCase():'PROTEÇÃO CIVIL '+NM.toUpperCase()} | PREVISÃO METEOROLÓGICA*`,(f.n>=1?`*Nível recomendado: ${NOMEN[f.n].toUpperCase()}*`:`Nível recomendado: ${NOMEN[f.n]}`)+` · ${d.emitido.replace(' às ',', ')}`,''];
   if(!f.p)L.push('Sem períodos de Vigilância, Alerta ou Prontidão previstos nas próximas '+d.horas+' h. Mantém-se a monitorização.');
   else{L.push(`📍 *Período:* ${f.per}`,`🌧️ *Chuva:* pico de cerca de ${f.pico} mm em 6 h (${Math.round(f.p.pico.min)} a ${Math.round(f.p.pico.max)} mm entre modelos); até ${f.m24} mm em 24 h`,`💨 *Rajada P90:* até ${f.raj} km/h`);
     f.ipma.forEach(x=>L.push('⚠️ '+x));
@@ -3468,7 +3473,7 @@ function msgEnt(d,o,tipo){
 function msgGerar(){
   const d=relDados(),t=$('msgTxt');if(!d){t.value='Os dados da previsão ainda estão a carregar. Tente daqui a pouco.';return}
   const o=msgOpc();$('msgNivelAuto').textContent='automático: '+NOMEN[d.nivAuto];
-  t.value=MSG.tab==='pop'?msgPop(d,o):MSG.tab==='sms'?msgSms(d,o):msgEnt(d,o,MSG.tab);MSG.edit=false;msgConta()}
+  t.value='RASCUNHO DE DEMONSTRAÇÃO — NÃO DISTRIBUIR\n'+(MSG.tab==='pop'?msgPop(d,o):MSG.tab==='sms'?msgSms(d,o):msgEnt(d,o,MSG.tab));MSG.edit=false;msgConta()}
 function msgConta(){
   const t=$('msgTxt').value,c=$('msgCont');$('msgWa').style.display=MSG.tab==='sms'?'none':'';
   if(MSG.tab==='sms'){const gsm=/^[\x20-\x7e\n\r€£¥èéùìòÇØøÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ¤¡ÄÖÑÜ§¿äöñüà]*$/.test(t),n=t.length,lim=gsm?(n<=160?160:153):(n<=70?70:67),seg=Math.max(1,Math.ceil(n/lim));
@@ -3565,10 +3570,10 @@ const siTam=b=>!b?'':+b>1048576?(+b/1048576).toFixed(1).replace('.',',')+' MB':M
 function siNorm(L,dias,horas){const f=(v,h)=>{if(!v||/^\d{4}-\d{2}-\d{2}/.test(v))return v;const d=new Date(v);if(isNaN(d))return v;const x=localNaive(d);return h?x.slice(0,16):x.slice(0,10)};
   return (L||[]).map(o=>{dias.forEach(k=>{if(k in o)o[k]=f(o[k],0)});horas.forEach(k=>{if(k in o)o[k]=f(o[k],1)});return o})}
 async function siCarregar(){if(!siPode())return;
-  try{const j=await authPost({acao:'si_lista',t:AUTH.s.t});
+  try{const t=AUTH.s.t,j=await authPost({acao:'si_lista',t});if(!AUTH.s||AUTH.s.t!==t)return;
     if(!j||!j.ok){SI.erro=j&&j.erro==='sem_acesso'?'Esta conta não tem acesso às situações.':j&&j.erro==='sessao'?'Sessão terminada.':'O Situacoes.gs ainda não está instalado no Apps Script.'}
-    else Object.assign(SI,{L:siNorm(j.situacoes,['inicio','proxima_revisao'],[]),A:siNorm(j.acoes,['prazo'],[]),D:siNorm(j.diario,[],['data']),X:siNorm(j.anexos,['data_doc'],['criado_em']),cfg:j.cfg,edita:!!j.edita,apaga:!!j.apaga,ok:true,erro:''})}
-  catch(e){SI.erro='Sem ligação ao servidor.'}
+    else Object.assign(SI,{L:siNorm(j.situacoes,['inicio','proxima_revisao'],[]),A:siNorm(j.acoes,['prazo'],[]),D:siNorm(j.diario,[],['data']),X:siNorm(j.anexos,['data_doc'],['criado_em']),cfg:j.cfg,edita:false,apaga:false,ok:true,erro:''})}
+  catch(e){SI.erro='Sem ligação ao servidor.'}if(SI.erro){SI.L=[];SI.A=[];SI.D=[];SI.X=[];SI.ok=false;SI.sel=null;SI.edita=false;SI.apaga=false;}
   siBotao();siMapaPrincipal();siFaixa();if($('siOv').classList.contains('on'))siDesenha()}
 function siBotao(){const b=$('btnSi');if(!b)return;b.classList.toggle('semAcesso',!siPode());const L=siAtivas(),al=L.some(s=>{const a=siAlertas(s);return a.atras||a.rev})||siAvisosAtivos().length>0;
   b.innerHTML=`Situações${L.length?` <span class="siBdg${al?' al':''}">${L.length}</span>`:''}`;
@@ -3668,7 +3673,7 @@ async function siAnCarrega(files){if(!SI.sel||!SI.edita)return;const max=((SI.cf
       if(r)try{await authPost({acao:'si_diario',t:AUTH.s.t,r:{sit:SI.sel,texto:(`[Email${mail.de?' de '+mail.de:''}${mail.data?', '+rpDM(mail.data)+(mail.hora?' '+mail.hora:''):''}] ${mail.assunto||''}\n${r}`).slice(0,2000)}})}catch(e){}}}
   $('siAnDesc').value='';$('siAnData').value='';$('siFich').value='';await siCarregar();if(!/não carregou|MB\./.test($('siAnMsg').textContent))$('siAnMsg').textContent=`${L.length} ficheiro(s) carregado(s).`}
 async function siAnAbre(id){const x=SI.X.find(a=>a.id===id);if(!x)return;$('siAnMsg').textContent=`A abrir ${x.nome}…`;
-  try{const j=await authPost({acao:'si_anexo',t:AUTH.s.t,id});if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');
+  try{const t=AUTH.s.t,j=await authPost({acao:'si_anexo',t,id});if(!AUTH.s||AUTH.s.t!==t)return;if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');
     const bin=atob(j.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:j.mime||'application/octet-stream'}));
     if(/pdf|image\//.test(j.mime||''))window.open(url,'_blank');else descarrega(url,j.nome||x.nome);$('siAnMsg').textContent='';setTimeout(()=>URL.revokeObjectURL(url),120000)}catch(e){$('siAnMsg').textContent='Não abriu: '+e.message}}
 function siAnApaga(id){const x=SI.X.find(a=>a.id===id);if(x&&confirm(`Apagar o anexo "${x.nome}"? O ficheiro vai para o lixo do Drive.`))siPost({acao:'si_anexo_apagar',id},'siAnMsg')}
@@ -4047,7 +4052,7 @@ function rpPdfUma(o){if(o.tipo!=='per')return rpPdf(o);let d;for(let c=0;c<=5;c+
 /* ============ Programação de atividades do SMPC (Programacao.gs) ============ */
 const PG_ORIG=MUN.origensPlaneamento||['Executivo','CORMPC','SMPC','Junta de Freguesia','Munícipe'],PG_EST=['Programada','Realizada','Adiada','Cancelada'];
 const PGM={seg:'',L:[],ed:null};
-async function pgLista(de,ate){const j=await authPost({acao:'pg_lista',t:AUTH.s.t,de,ate});if(!j||!j.ok)throw new Error(j&&j.erro==='sem_acesso'?'sem acesso':(j&&j.erro)||'sem resposta');return j.atividades||[]}
+async function pgLista(de,ate){const t=AUTH.s.t,j=await authPost({acao:'pg_lista',t,de,ate});if(!AUTH.s||AUTH.s.t!==t)throw Error('sessão terminada');if(!j||!j.ok)throw new Error(j&&j.erro==='sem_acesso'?'sem acesso':(j&&j.erro)||'sem resposta');return j.atividades||[]}
 function pgAbrir(){if(!pgPode()){alert('Só o CorMPC, o SMPC e os dirigentes registam o planeamento.');return}
   const opt=(L,v0)=>(v0!=null?`<option value="">${v0}</option>`:'')+L.map(x=>`<option>${esc(x)}</option>`).join('');
   $('pgFreg').innerHTML=opt((S.freg||[]).map(f=>f.nome).sort((a,b)=>a.localeCompare(b,'pt')),'—');$('pgEq').innerHTML=opt(EQ_EQUIPAS,'—');$('pgOrig').innerHTML=opt(PG_ORIG,'—');$('pgEst').innerHTML=opt(PG_EST);
@@ -4081,25 +4086,36 @@ function pgPode(){return !!AUTH.s&&(rpPode()||bfId()==='DIRIGENTES'||podeEditar(
 function bfSegAtual(){const d=new Date(localNaive(new Date()).slice(0,10)+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toISOString().slice(0,10)}
 // fechar o Planeamento: se o briefing estiver aberto por baixo, atualiza os quadros do planeamento
 function pgFechar(){$('pgOv').classList.remove('on');bfPlanRefresca()}
-async function bfPlanRefresca(){if(!$('bfOv').classList.contains('on')||!BFP.seg)return;try{const P=await pgLista(rpAddD(BFP.seg,-7),rpAddD(BFP.seg,6));if(!P)return;BFP.planAnt=P.filter(x=>x.data<BFP.seg);BFP.plan=P.filter(x=>x.data>=BFP.seg);bfAuto();bfGerar()}catch(e){}}
+async function bfPlanRefresca(){/* I10.03E.3: não gerar relatório histórico nesta demonstração. */}
 function bfAbrir(){if(!bfPode()){alert('Só o CorMPC e os dirigentes acedem ao briefing semanal.');return}if(!$('bfSeg').value)$('bfSeg').value=bfSegAtual();$('bfOv').classList.add('on');bfCarregar()}
+let e3BfSeq=0;
 async function bfCarregar(){
-  BFP.seg=$('bfSeg').value;if(!BFP.seg)return;const seg=BFP.seg,segA=rpAddD(seg,-7);
-  $('bfEstado').textContent='A carregar o briefing, a semana anterior e o planeamento…';
-  const [j,H,P]=await Promise.all([authPost({acao:'bf_get',t:AUTH.s.t,seg}),rpHistGet(segA+'T00:00',rpAddD(seg,-1)+'T23:59',true,false),pgLista(segA,rpAddD(seg,6)).catch(()=>null),pgDias(7).catch(()=>null)]);
-  if(!j||!j.ok){$('bfEstado').textContent='Não foi possível abrir o briefing: '+((j&&j.erro)==='sem_acesso'?'sem acesso':(j&&j.erro)||'sem resposta')+'. Confirme que o Briefing.gs está instalado no Apps Script.';return}
-  BFP.b=j.briefing;BFP.M=j.medidas||[];BFP.N=j.necessidades||[];BFP.L=j.listas;BFP.ant=j.anterior;
-  BFP.sem=H.erro?null:rpJuntar(H,segA+'T00:00',rpAddD(seg,-1)+'T23:59').L.filter(x=>entChaveG(String(x.entidadeNome||''))==='SMPC'&&String(x.data)>=segA&&String(x.data)<seg);
-  BFP.planAnt=P?P.filter(x=>x.data<seg):[];BFP.plan=P?P.filter(x=>x.data>=seg):[];
-  let notas={};try{notas=JSON.parse((BFP.b&&BFP.b.notas)||'{}')}catch(e){}
-  BF_NOTAS.forEach(k=>$('bfN_'+k).value=notas[k]||'');
-  const part=String((BFP.b&&BFP.b.participantes)||'').split(';').map(x=>x.trim()).filter(Boolean);
-  bfPartDesenha(part,!BFP.b);
-  $('bfAssunto').value=`Briefing semanal SMPC · ${rpDM(seg)}/${seg.slice(0,4)}`;
-  $('bfCorpo').value=`Caros colegas,\n\nEnvio em anexo o relatório do briefing semanal do SMPC de ${rpDiaNome({dia:seg})}/${seg.slice(0,4)}, com as medidas decididas, os responsáveis e os prazos.\n\nCom os melhores cumprimentos,`;
-  BFP.ed=false;bfAuto();bfMedDesenha();bfNecDesenha();
-  $('bfEstado').textContent=(BFP.b&&BFP.b.numero?`Briefing n.º ${BFP.b.numero} (fechado). As alterações continuam a ficar gravadas.`:BFP.b?'Briefing em preparação.':'Briefing novo.')+(BFP.ant?` Anterior: ${rpDM(BFP.ant.seg)}${BFP.ant.numero?' (n.º '+BFP.ant.numero+')':''}.`:'');
-  bfGerar();bfFotosCarregar()}
+ if(!bfPode()||!AUTH.s||AUTH.s.exp<=Date.now())return;
+ const seg=$('bfSeg').value;if(!seg)return;const t=AUTH.s.t,seq=++e3BfSeq;
+ BFP.seg=seg;BFP.sem=null;BFP.b=null;BFP.M=[];BFP.N=[];BFP.plan=[];BFP.planAnt=[];
+ for(const k of BF_NOTAS)$('bfN_'+k).value='';
+ for(const id of ['bfPart','bfPend','bfMed','bfNec','bfA_sem','bfA_met','bfA_pront','bfA_plan','bfFotos'])$(id).replaceChildren();
+ $('bfPdf').removeAttribute('src');$('bfAviso').textContent='Relatório semanal e fotografias aguardam adaptação ao Histórico PROCIV.';
+ $('bfEstado').textContent='A consultar briefing…';
+ try{
+  const j=await authPost({acao:'bf_get',t,seg});
+  if(seq!==e3BfSeq||!AUTH.s||AUTH.s.t!==t)return;
+  if(!j||!j.ok||!Array.isArray(j.medidas)||!Array.isArray(j.necessidades))throw Error(j?.erro||'Resposta não validada');
+  BFP.b=j.briefing;BFP.M=j.medidas;BFP.N=j.necessidades;BFP.ant=j.anterior;BFP.L=j.listas;
+  let notas={};try{notas=JSON.parse(BFP.b?.notas||'{}')}catch(e){}
+  for(const k of BF_NOTAS){$('bfN_'+k).value=String(notas[k]||'');$('bfN_'+k).readOnly=true;}
+  const part=String(BFP.b?.participantes||'').split(';').map(x=>x.trim()).filter(Boolean);
+  $('bfPart').textContent=part.join(' · ')||'Sem participantes registados.';
+  const render=(id,rows,keys)=>{const box=$(id);box.replaceChildren();if(!rows.length){box.textContent='Sem registos.';return;}rows.forEach(x=>{const el=document.createElement('p');el.className='rn';el.textContent=keys.map(k=>x[k]).filter(v=>v!=null&&v!=='').join(' · ');box.appendChild(el);});};
+  render('bfPend',BFP.M.filter(m=>m.seg<seg),['seg','descricao','responsavel','prazo','estado']);
+  render('bfMed',BFP.M.filter(m=>m.seg===seg),['descricao','responsavel','prazo','estado']);
+  render('bfNec',BFP.N,['seg','tipo','descricao','responsavel','prazo','prioridade','estado']);
+  $('bfA_sem').textContent='Histórico operacional ainda sem cobertura validada. Não interpretar como zero ocorrências.';
+  $('bfA_met').textContent='Consultar painel meteorológico.';$('bfA_pront').textContent='Consultar estados no painel principal.';
+  $('bfA_plan').textContent='Consultar Planeamento para esta semana.';
+  $('bfEstado').textContent=BFP.b?'Briefing guardado · '+(BFP.b.numero||'sem número')+' · '+(BFP.b.estado||''):'Sem briefing guardado nesta data.';
+ }catch(e){if(seq===e3BfSeq&&AUTH.s&&AUTH.s.t===t)$('bfEstado').textContent='Briefing indisponível: '+e.message;}
+}
 // ---- registo fotográfico da semana anterior: mesma pasta do Relatório VP; usa as escolhas feitas no Relatório VP (neste navegador) e, para as restantes, a atribuição automática
 const BFF={fotos:[],atr:{},inc:{},img:{},dim:{},erro:'',max:3};
 async function bfFotosCarregar(){const seg=BFP.seg,segA=rpAddD(seg,-7);Object.assign(BFF,{fotos:[],atr:{},inc:{},erro:''});bfFotosMostra('A procurar fotos da semana anterior…');
@@ -4512,6 +4528,37 @@ for(const id of ['relImprimir','relPdfBtn','relEmlBtn','relOutlook','relCopia','
 
 setInterval(()=>{if(!AUTH.s||!(AUTH.s.exp>Date.now())||!temAcesso('previsao')){if($('catDialog').open)$('catDialog').close();if($('catDemoTable').childNodes.length)catDemoLimpar();}if(!pcPode()&&(PC.mun||PC.reg))pcLimpar();if(!demoRelPode()&&(REL.url||$('relOv').classList.contains('on')))demoRelLimpar();},2000);
 document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!AUTH.s||!temAcesso('previsao')||f.size>100000)throw Error('Não autorizado ou ficheiro demasiado grande');const t=AUTH.s.t,d=JSON.parse(await f.text());if(!AUTH.s||AUTH.s.t!==t||!temAcesso('previsao')||!catDemoValidar(d))throw Error('Formato inválido');catDemoMostrar(d);}catch(e){catDemoLimpar();document.getElementById('catDemoInfo').textContent='Previsão não carregada: ficheiro inválido ou acesso indisponível.';}};
+/* I10.03E.3: recupera acessos originais sem publicar, enviar ou escrever no servidor. */
+function e3Ativo(){return !!(AUTH.s&&AUTH.s.exp>Date.now());}
+function e3Pendente(texto){if(e3Ativo())alert(texto+' A versão original continua disponível.');}
+function e3LimparReservado(){
+ e3BfSeq++;clearTimeout(BFP.t);BFP.b=null;BFP.M=[];BFP.N=[];BFP.sem=null;BFP.plan=[];BFP.planAnt=[];
+ clearInterval(SI.t);SI.para='';SI.L=[];SI.A=[];SI.D=[];SI.X=[];SI.sel=null;SI.ok=false;SI.edita=false;SI.apaga=false;try{siMapaPrincipal()}catch(e){};
+ CON.g=null;CON.url='';PGM.L=[];PGM.ed=null;
+ for(const id of ['anOv','pgOv','siOv','bfOv','msgOv','conOv','brOv','usrOv'])$(id).classList.remove('on');
+ for(const id of ['pgLista','siLista','siAcoes','siDiario','siAnexos','bfPart','bfPend','bfMed','bfNec','conCorpo'])$(id).replaceChildren();
+ for(const k of BF_NOTAS)$('bfN_'+k).value='';
+ try{pgLimpa();siFormDe(null);$('msgTxt').value='';$('anTxt').value='';$('anOrig').value='';S.anepc=null;localStorage.removeItem('ccom_demo17_anepc');if(AN.pdfUrl)URL.revokeObjectURL(AN.pdfUrl);AN.pdfUrl=null;anMarca()}catch(e){}
+}
+for(const [id,teste] of [['btnAn',()=>temAcesso('briefing')],['btnProg',pgPode],['btnSi',siPode],['btnBf',bfPode],['btnMsg',()=>temAcesso('mensagens')],['btnCon',()=>!!CON.g]]){
+ const el=$(id),fn=el.onclick;el.onclick=(ev)=>{if(e3Ativo()&&teste()&&fn)fn.call(el,ev);};
+}
+$('btnPos').onclick=()=>{if(temAcesso('ifprotec'))e3Pendente('POSIT: a contabilização por período aguarda cobertura do Histórico PROCIV.');};
+$('btnPer').onclick=()=>{if(rpPode()&&temAcesso('relatorio'))e3Pendente('Relatório de período: adaptação do Histórico e critérios de contabilização pendentes.');};
+$('btnVp').onclick=()=>{if(rpPode()&&temAcesso('relatorio'))e3Pendente('Relatório executivo: histórico da atividade municipal e associação de fotografias ainda por validar.');};
+for(const id of ['btnPos','btnPer','btnVp'])$(id).classList.add('e3pending');
+$('btnBR').onclick=()=>{if(e3Ativo()&&AUTH.s.admin)e3Pendente('Vila Verde Resiliente: endereço público e ligação autorizada por configurar; publicação desativada nesta demonstração.');};
+$('btnBR').title='Vila Verde Resiliente · publicação desativada nesta demonstração';$('btnBR').classList.add('e3pending');
+$('btnMsg').title='Pré-visualizar mensagens de teste · envio desativado';
+const e3msg=$('msgOv').querySelector('.rh');if(e3msg){const n=document.createElement('p');n.className='e3note';n.textContent='Rascunho de demonstração — não distribuir. Modelos existentes, avisos IPMA; CAT Weather não alimenta os cálculos.';e3msg.after(n);}
+$('pgGrava').disabled=true;$('pgApaga').disabled=true;
+$('msgWa').disabled=true;$('msgWa').onclick=null;$('msgCopia').disabled=true;$('msgCopia').onclick=null;
+// Não reutilizar o token GitHub antigo nem acionar a publicação direta.
+for(const id of ['brPub','brLimpa','brTokSave','brTokDel','brRecarrega']){const el=$(id);if(el){el.disabled=true;el.onclick=null;}}
+for(const id of ['bfGrava','bfFechar','bfPrev','bfApresenta','bfEml','bfPdfBtn','bfPartMais']){const el=$(id);el.disabled=true;el.onclick=null;}
+for(const k of BF_NOTAS)$('bfN_'+k).readOnly=true;
+setInterval(()=>{if(AUTH.s&&AUTH.s.exp<=Date.now())sessaoExpirada();},2000);
+
 </script>
 </body>
 </html>
