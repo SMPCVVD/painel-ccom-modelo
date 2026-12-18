@@ -443,6 +443,9 @@ body.terreno #conBox{width:100vw;height:100dvh;max-height:none;border-radius:0;b
 body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100dvh;max-height:none;border-radius:0;border:0}
 @media(max-width:560px){.eq2{grid-template-columns:1fr}}
 </style>
+<style>
+#catDialog,#ccCatalogDialog{background:#0f172a;color:#e2e8f0;border:1px solid #405475;border-radius:10px;width:min(960px,94vw);max-height:85vh;overflow:auto;padding:16px;box-shadow:0 12px 40px #0009}#catDialog::backdrop,#ccCatalogDialog::backdrop{background:#0008}.catHead{display:flex;justify-content:space-between;align-items:center;gap:12px}.pcTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.pcTotals>div{border:1px solid var(--linha);border-radius:6px;padding:8px}.pcTotals b,.pcTotals small{display:block}.pcTotals b{font-size:20px}.pcGroups{display:flex;gap:5px;flex-wrap:wrap}.pcGroups button[aria-pressed=true]{background:#1e3a5f}.catalogRow{border-bottom:1px solid #405475;padding:10px 0}.catalogRow p{margin:4px 0;color:#aabbd2}.catalogRow select{max-width:100%}#ccCatalogDialog button,#ccCatalogLayers button,#catDialog button{color:#e2e8f0;background:#1e3150;border:1px solid #405475;border-radius:5px;padding:5px 8px;cursor:pointer}#ccCatalogDialog select,#ccCatalogDialog input{background:#111c30;color:#e2e8f0;border:1px solid #405475;padding:5px}#ccCatalogLayers .layerrow{padding:7px 0;border-bottom:1px solid var(--linha);overflow-wrap:anywhere}#ccCatalogLayers .layerrow small{display:block;color:#aabbd2}#ccCatalogLayers .ccTools{display:flex;flex-wrap:wrap;gap:4px}#ccCatalogMsg{display:block;margin:4px 0;color:#fbbf24}#catDemoTable td,#catDemoTable th{padding:5px;text-align:right;white-space:nowrap}#catDemoTable table{width:100%;border-collapse:collapse}
+</style>
 </head>
 <body>
 <div id="loginOv" role="dialog" aria-modal="true" aria-labelledby="lgTit"><form id="loginBox" autocomplete="on">
@@ -481,7 +484,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       <div id="eqPer" class="rn">Período: <select id="eqDias" style="width:auto"><option value="1">24 horas</option><option value="7" selected>7 dias</option><option value="31">31 dias</option></select></div>
       <div id="eqFim" class="eqLst"></div></fieldset>
     <div class="rn"><span id="eqAtual"></span> <button class="sec" id="eqAtualiza" type="button">Atualizar</button></div>
-    <p class="rn" style="margin:0">Em emergência, ligue 112. Este registo não substitui o Ifprotec nem a comunicação à sala de operações.</p>
+    <p class="rn" style="margin:0">Em emergência, ligue 112. Este registo não substitui o sistema de despacho nem a comunicação à sala de operações.</p>
   </div></div></div>
 <header>
   <div class="hleft">
@@ -491,7 +494,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </div>
     <div class="hbtns">
     <button class="btnRel" id="btnAn" data-mod="briefing" title="Anexar o briefing do CCOSR/ANEPC (PDF ou texto) e mostrar o estado de prontidão determinado" style="background:#b45309;">Briefing ANEPC</button>
-    <button class="btnRel" id="btnCt" data-mod="contratada" title="Anexar previsão meteorológica dedicada contratada pelo Município (texto/PDF) e incluí-la nos cálculos" style="background:#7c3aed">Previsão contratada</button>
+    <button class="btnRel" id="btnCt" data-mod="contratada" title="Consultar previsão territorial iClimateAdviser / CAT Weather" style="background:#7c3aed">Previsão contratada</button>
     <button class="btnRel" id="btnRel" data-mod="relatorio" title="Gerar relatório de apoio à decisão (PDF e email)">Relatório</button>
     <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
     <button class="btnRel semAcesso" id="btnVp" data-mod="relatorio" title="Relatório semanal de atividade do SMPC para o executivo municipal, com fotos (só CorMPC e SMPC)" style="background:#7c2d12">Relatório executivo</button>
@@ -517,7 +520,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </div>
   </div>
   <div class="estados">
-    <span data-mod="ifprotec"><i class="dot load" id="e-ifp"></i>Ifprotec <b id="t-ifp">…</b></span>
+    <span data-mod="ifprotec"><i class="dot load" id="e-ifp"></i>PROCIV / ANEPC <b id="t-ifp">…</b></span>
     <span><i class="dot load" id="e-av"></i>Avisos IPMA <b id="t-av">…</b></span>
     <span><i class="dot load" id="e-mod"></i>Modelos <b id="t-mod">…</b></span>
     <span><i class="dot load" id="e-sat"></i>Satélite <b id="t-sat">…</b></span>
@@ -539,7 +542,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       <button type="button" data-tema="geral">Geral<small>avisos IPMA · fontes</small></button>
       <button type="button" data-tema="cheias">Precipitação, Vento e Vaga de Frio<small>semáforo · previsão · temperaturas · caudal · inundações</small></button>
       <button type="button" data-tema="incendios">Incêndios Rurais e Onda de Calor<small>vento · humidade · temperatura · risco IPMA</small></button>
-      <button type="button" data-tema="ocorrencias">Ocorrências<small>Ifprotec · equipas SMPC</small></button>
+      <button type="button" data-tema="ocorrencias">Ocorrências<small>PROCIV / ANEPC · concelho e Cávado</small></button>
     </nav>
     <aside id="temaPainel" hidden aria-labelledby="tpTit">
       <div class="tpH"><b id="tpTit"></b><button type="button" id="tpFecha" title="Fechar (Esc)">×</button></div>
@@ -555,8 +558,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       <div id="mapaWrap">
       <div id="mapa"></div>
       <div id="mapaBtns"><button type="button" id="btnCam" title="Mostrar ou esconder a lista de camadas" aria-expanded="false">☰ Camadas</button><button type="button" id="btnFull" title="Mapa em ecrã inteiro (Esc para sair)">⛶ Ecrã inteiro</button></div>
-      <div id="camPainel" hidden><div class="camT"><b>Camadas</b><button type="button" id="camFecha" title="Fechar">×</button></div>
-      <div class="camG"><h4>Ocorrências e equipas</h4><div class="ctl"><label data-mod="ifprotec"><input type="checkbox" id="chkOc"> Ocorrências (Ifprotec)</label><label data-mod="equipas"><input type="checkbox" id="chkEq" checked> Equipas SMPC no terreno</label><label id="chkSiL" class="semAcesso"><input type="checkbox" id="chkSi" checked> Situações em acompanhamento</label><label data-mod="prevencao"><input type="checkbox" id="chkPrevMapa"> Prevenção de inundações</label><label data-mod="avisos"><input type="checkbox" id="chkSis"> Sismos (IPMA, 30 dias)</label></div></div>
+      <div id="camPainel" hidden><div class="camT"><b>Camadas</b><button type="button" id="camFecha" title="Fechar">×</button></div><div class="camG" data-mod="mapa"><button id="ccCatalogOpen" type="button" class="btnRel">Catálogo cartográfico</button><div id="ccCatalogLayers"></div><small id="ccCatalogMsg" role="status"></small></div>
+      <div class="camG"><h4>Ocorrências e equipas</h4><div class="ctl"><label data-mod="ifprotec"><input type="checkbox" id="chkOc"> Ocorrências (PROCIV)</label><label data-mod="equipas"><input type="checkbox" id="chkEq" checked> Equipas SMPC no terreno</label><label id="chkSiL" class="semAcesso"><input type="checkbox" id="chkSi" checked> Situações em acompanhamento</label><label data-mod="prevencao"><input type="checkbox" id="chkPrevMapa"> Prevenção de inundações</label><label data-mod="avisos"><input type="checkbox" id="chkSis"> Sismos (IPMA, 30 dias)</label></div></div>
       <div class="camG"><h4>Risco das freguesias</h4><div class="ctl"><label><input type="checkbox" id="chkFreg" checked> Risco por freguesia</label><label title="Locais onde o SMPC já espalhou sal; cor = pior nível de gelo nas próximas três noites"><input type="checkbox" id="chkGelo" checked> Pontos críticos de gelo</label><label>Cenário:
           <select id="selCen"><option value="cons">Consenso dos modelos</option><option value="p90">Cenário elevado (P90)</option></select></label><label title="Risco das freguesias: pior situação prevista dentro do horizonte escolhido">Risco das freguesias:
           <select id="selHor"><option value="24">Próximas 24 h</option><option value="48">Próximas 48 h</option><option value="72">Próximas 72 h</option><option value="b">Só o bloco selecionado</option></select></label></div></div>
@@ -581,7 +584,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
         <span><i style="background:#ef4444bb"></i>Prontidão</span>
         <span><i style="background:#a78bfa;height:4px;vertical-align:3px"></i>Troço ARPSI (APA)</span>
         <span><i style="background:#0b1220;border:2px solid #a78bfa;border-radius:50%"></i>Cheia histórica (APA)</span>
-        <span data-mod="ifprotec">Ocorrências Ifprotec: <i style="background:#38bdf8;border-radius:50%"></i>SMPC <i style="background:#f59e0b;border-radius:50%"></i>Sapadores <i style="background:#f87171;border-radius:50%"></i>Voluntários</span>
+        <span data-mod="ifprotec">Ocorrências PROCIV: pontos por categoria (ver painel)</span>
         <span data-mod="equipas">Equipas SMPC: <i style="background:#ea580c;border-radius:4px"></i>EPC <i style="background:#16a34a;border-radius:4px"></i>EMIF <i style="background:#2563eb;border-radius:4px"></i>ERAS</span>
       </div>
       <div class="ctl" style="margin-top:8px">
@@ -609,13 +612,13 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       </div>
     <div class="parOc">
     <div class="card" id="cardIfp" data-mod="ifprotec">
-        <h2>Ocorrências SMPC e bombeiros <span class="nota">Ifprotec · SMPC 24 h · bombeiros ativas, exceto doença súbita e trauma</span></h2>
-        <div id="ifpVista"><button type="button" data-v="24" class="on">Últimas 24 h</button><button type="button" data-v="7d">Últimos 7 dias</button><label><input type="checkbox" id="ifpSoRel"> só relevantes</label></div>
+        <h2>Ocorrências observadas · PROCIV / ANEPC <span class="nota">Fonte pública · consulta em curso, não arquivo integral</span></h2>
+        <div id="ifpVista" class="ctl"><label>Âmbito <select id="pcAmbito"><option value="concelho">Vila Verde</option><option value="cavado">Sub-região do Cávado</option></select></label><label>Categoria <select id="pcCategoriaFiltro"><option value="all">Todas</option></select></label><label>Estado <select id="pcEstadoFiltro"><option value="all">Todos</option></select></label><button type="button" id="pcAtualizar">Atualizar</button><button type="button" id="pcMapa">Ver no mapa</button></div>
         <div id="ifpResumo" class="aviso-geral" style="margin-bottom:6px"></div>
         <div id="ifpLista"><div class="vazio">A carregar…</div></div>
       </div>
     <div class="card" id="cardEq" data-mod="equipas">
-        <h2>Ocorrências SMPC <span class="nota">Ifprotec e equipas no terreno · em curso e concluídas nas últimas 24 h</span></h2>
+        <h2>Ocorrências SMPC <span class="nota">Registos das equipas no terreno · em curso e concluídas</span></h2>
         <div id="eqResumo" class="aviso-geral" style="margin-bottom:6px"></div>
         <div id="eqQuadro"><div class="vazio">A carregar…</div></div>
       </div>
@@ -682,7 +685,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       <b>Avisos:</b> IPMA (api.ipma.pt), área BRG.
       <b>Radar:</b> composição de radares (RainViewer), estimativa da precipitação, não substitui o radar do IPMA nem mede a chuva no local; fora do limite de zoom 7 a imagem é ampliada.<br>
       <b>Satélite:</b> EUMETSAT View (Meteosat Terceira Geração, FCI e LI), imagem real, não é previsão.
-      <b>Ocorrências:</b> plataforma Ifprotec (leitura), através de intermediário próprio; apoio à consciência situacional, não substitui o sistema de despacho.
+      <b>Ocorrências:</b> PROCIV / ANEPC (consulta pública, exclusivamente leitura). Não constitui histórico integral nem substitui o sistema de despacho.
       <b>ARPSI e cheias históricas:</b> APA, Diretiva 2007/60/CE (3.º ciclo, proposta em consulta pública), incorporados como cópia de 18/11/2026. <b>Linhas de água:</b> OpenStreetMap (Overpass). <b>Freguesias:</b> geoapi.pt.
       <b>Limitações:</b> a grelha dos modelos é de cerca de 25 km, pelo que os vales do concelho não se distinguem bem; o satélite não mede a precipitação à superfície; os caudais são modelados e não substituem as estações hidrométricas (SNIRH); não há observações de pluviómetros neste painel.
     </p>
@@ -714,6 +717,10 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </div>
   </div>
 </div></div>
+<dialog id="catDialog" aria-label="Previsão territorial CAT Weather"><div class="catHead"><b>Previsão contratada · CAT Weather</b><button type="button" id="catFecha">Fechar ×</button></div><section class="card demo-cat" id="catDemo"><h2>Previsão territorial · iClimateAdviser / CAT Weather <span class="nota">Consulta de apoio · não altera o motor de risco</span></h2>
+  <div class="ctl"><a href="https://pinpoint.iclimateadviser.com/previsao?latitude=41.65&amp;longitude=-8.43" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600">Abrir CAT Weather (autenticação na plataforma)</a><label>Carregar previsão local: <input type="file" id="catDemoFile" accept=".json,application/json"></label><button type="button" id="catDemoClear">Limpar</button></div>
+  <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Integração automática por confirmar. Ponderação prevista: 75% CAT Weather / 25% modelos, ainda não aplicada. Avisos IPMA independentes.</div><p class="aviso-geral">Configuração prevista após validação: 75% CAT Weather / 25% consenso. Avisos oficiais IPMA independentes. Modelo Meteo-France = AROME (identificador a confirmar com fornecedor).</p><div id="catDemoTable" style="overflow-x:auto"></div></section></dialog>
+<dialog id="ccCatalogDialog" aria-label="Catálogo cartográfico"></dialog>
 <div id="ctOv" role="dialog" aria-modal="true" aria-labelledby="ctTit"><div id="ctBox">
   <div class="rh"><h3 id="ctTit">Previsão meteorológica contratada</h3><button id="ctFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
@@ -764,7 +771,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 <div id="psOv" role="dialog" aria-modal="true" aria-labelledby="psTit"><div id="psBox">
   <div class="rh"><h3 id="psTit">POSIT · Ponto de situação</h3><button id="psFecha" title="Fechar (Esc)">×</button></div>
   <div class="bc">
-    <p class="rn">Ocorrências do Ifprotec (SMPC e bombeiros) no período escolhido, por tipologia e freguesia, mais a previsão das próximas 12 h. <b>Reveja antes de enviar:</b> o painel não envia nada.</p>
+    <p class="rn">Registos observados PROCIV com detalhe no período escolhido (cobertura parcial), por tipologia e freguesia, mais a previsão das próximas 12 h. <b>Reveja antes de enviar:</b> o painel não envia nada.</p>
     <div class="dt"><label>De<input type="datetime-local" id="psDe"></label><label>Até<input type="datetime-local" id="psAte"></label></div>
     <div class="rb"><button class="at" data-h="3">Últimas 3 h</button><button class="at" data-h="6">Últimas 6 h</button><button class="at" data-h="12">Últimas 12 h</button><button class="at" data-h="24">Últimas 24 h</button><button id="psGera">Gerar</button></div>
     <div id="psAv" role="status"></div>
@@ -831,7 +838,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   <div class="rg">
     <div class="rc">
       <div class="tabs" id="rpTabs" style="display:none"><button data-t="per" class="on">Período (1 página)</button></div>
-      <p class="rn">Proposta gerada com os dados do painel e o histórico do Ifprotec. <b>Reveja e edite antes de enviar.</b> Nada é enviado a partir daqui.</p>
+      <p class="rn">Proposta gerada com os dados disponíveis; cobertura do histórico municipal por validar. <b>Reveja e edite antes de enviar.</b> Nada é enviado a partir daqui.</p>
       <div id="rpCtlSem">
         <div class="dt"><label>Histórico: de<input type="datetime-local" id="rpDe"></label><label>até<input type="datetime-local" id="rpAte"></label></div>
         <label>Previsão até ao fim do dia<input type="date" id="rpPrevAte"></label>
@@ -988,7 +995,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   <div class="rh"><h3 id="vpTit">Relatório semanal de atividade do SMPC (executivo)</h3><button id="vpFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
-      <p class="rn">Atividade do SMPC registada no Ifprotec, com as fotos das equipas copiadas para a pasta do Drive. <b>Confirme as fotos de cada ocorrência antes de enviar.</b> Nada é enviado a partir daqui.</p>
+      <p class="rn">Atividade do SMPC (histórico por validar), com as fotos das equipas copiadas para a pasta do Drive. <b>Confirme as fotos de cada ocorrência antes de enviar.</b> Nada é enviado a partir daqui.</p>
       <div class="dt"><label>Data do relatório<input type="date" id="vpSeg"></label><div class="rb" style="align-self:end"><button id="vpCarrega">Carregar</button></div></div><div class="rn" id="vpSemTxt" style="margin:-2px 0 6px"></div>
       <div id="vpEstado" class="rn" role="status"></div>
       <label>Síntese (editável)<textarea id="vpSintese" rows="4"></textarea></label>
@@ -1098,7 +1105,7 @@ const AUTH={s:null};
 try{AUTH.s=JSON.parse(localStorage.getItem('smpc_sessao')||'null');if(AUTH.s&&!(AUTH.s.exp>Date.now()))AUTH.s=null}catch(e){AUTH.s=null}
 function temAcesso(m){if((m==='ifprotec'&&MUN.modulos.ocorrencias===false)||(m==='equipas'&&MUN.modulos.equipas===false))return false;const s=AUTH.s;return !!(s&&((s.ver||[]).includes(m)||(s.editar||[]).includes(m)))}
 function podeEditar(m){const s=AUTH.s;return !!(s&&(s.editar||[]).includes(m))}
-function sessaoGuarda(r){AUTH.s={t:r.t,exp:r.exp,id:r.id,nome:r.nome,ver:r.ver||[],editar:r.editar||[],admin:!!r.admin};try{localStorage.setItem('smpc_sessao',JSON.stringify(AUTH.s))}catch(e){}}
+function sessaoGuarda(r){if(AUTH.s&&AUTH.s.t!==r.t)try{ccomLimparConsulta()}catch(e){};AUTH.s={t:r.t,exp:r.exp,id:r.id,nome:r.nome,ver:r.ver||[],editar:r.editar||[],admin:!!r.admin};try{localStorage.setItem('smpc_sessao',JSON.stringify(AUTH.s))}catch(e){}}
 function aplicarPerfil(){
   document.querySelectorAll('[data-mod]').forEach(el=>el.classList.toggle('semAcesso',!temAcesso(el.dataset.mod)));
   try{$('btnBR').classList.toggle('semAcesso',!(AUTH.s&&AUTH.s.admin))}catch(e){}
@@ -1117,7 +1124,7 @@ async function authPost(o){
   if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
 }
 function loginMostra(msg){$('loginOv').classList.add('on');$('lgMsg').textContent=msg||'';setTimeout(()=>{try{$('lgU').focus()}catch(e){}},50)}
-function sessaoExpirada(){AUTH.s=null;try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
+function sessaoExpirada(){AUTH.s=null;try{ccomLimparConsulta()}catch(e){};try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
 $('loginBox').onsubmit=async ev=>{
   ev.preventDefault();const b=$('lgOk');b.disabled=true;b.textContent='A entrar…';$('lgMsg').textContent='';
   try{
@@ -1698,9 +1705,8 @@ function psGerar(){
   const de=$('psDe').value,ate=$('psAte').value;
   if(!de||!ate||de>=ate){$('psAv').textContent='Indique um período válido (a hora de início tem de ser anterior à de fim).';return}
   const av=[];
-  if(!S.ifpRes)av.push('Sem dados do Ifprotec neste momento.');
-  if(de<localNaive(new Date(Date.now()-24*3600e3)))av.push('O painel só recebe as ocorrências das últimas 24 h; o que for mais antigo não entra.');
-  if(S.ifpRes&&!S.ifpHist)av.push('Só entram as ocorrências ativas: para incluir as encerradas é preciso atualizar o Code.gs do Ifprotec.');
+  av.push('Consulta pública PROCIV: apenas registos observados com detalhe. Não é histórico integral; associação meteorológica indicativa, não validada.');
+  if(!S.ifpRes)av.push('Fonte indisponível: não interpretar como zero.');
   $('psAv').textContent=av.join(' ');
   const REL=psRelacao();
   const L=psOcorr().filter(o=>String(o.data).slice(0,16)>=de&&String(o.data).slice(0,16)<=ate&&!PS_EXCL.test(o.natureza||'')&&REL.ok(o));
@@ -1711,10 +1717,10 @@ function psGerar(){
   const ord=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt'));
   const per=`${psDM(de)} ${psHM(de)} às ${psDM(ate)} ${psHM(ate)}`;
   const T=[`*POSIT · CCOM ${NM}*`,`${per} · emitido às ${fmtHM(new Date())}`,''];
-  T.push(`*Ocorrências relacionadas com ${REL.tipos.length?'Aviso em vigor ('+REL.tipos.join(' e ')+')':'mau tempo (sem aviso em vigor)'}: ${L.length}*`);
+  T.push(`*Registos PROCIV com natureza indicativamente associável a ${REL.tipos.length?'aviso em vigor ('+REL.tipos.join(' e ')+')':'mau tempo'}: ${L.length}*`);T.push('Consulta parcial; causa não validada pelo SMPC.');
   if(L.length){ord(por).forEach(([n,v])=>T.push(`• ${n}: ${v}`));
     T.push('','*Freguesias afetadas*');ord(fr).forEach(([n,v])=>T.push(`${PS_EMO[psNivel(v)]} ${n}: ${v}`))}
-  else T.push('Sem ocorrências relacionadas neste período.');
+  else T.push('Sem registos com detalhe correspondentes aos critérios na consulta disponível; não comprova ausência de ocorrências.');
   if(S.ifpRes&&!S.ifpHist)T.push('','Nota: não inclui ocorrências já encerradas.');
   T.push('');
   const C=S.calc&&S.calc[PP];
@@ -1906,10 +1912,13 @@ async function carregarRadarMeta(){
     const d=await r.json();radarHost=d.host;radarFrames=(d.radar&&d.radar.past)||[];radarTs=Date.now();
   }catch(e){radarFrames=[]}
 }
+let radarPedido=0;
 async function criarRadar(){
+  const pedido=++radarPedido;
   if(lyrRadar){mapa.removeLayer(lyrRadar);lyrRadar=null}
   if(!$('chkRadar').checked){$('radarHora').textContent='';return}
   await carregarRadarMeta();
+  if(pedido!==radarPedido||!$('chkRadar').checked)return;
   if(!radarFrames.length){$('radarHora').textContent='radar indisponível';return}
   // satOffset em passos de 10 min; 0 = mais recente
   const i=Math.max(0,radarFrames.length-1-Math.min(satOffset,radarFrames.length-1));
@@ -2190,18 +2199,34 @@ function freguesiaDe(o){ // usa a da plataforma; se vier vazia, deduz pelas coor
     for(const f of S.freg){const b=f.bbox;if(p[0]<b[0]||p[0]>b[2]||p[1]<b[1]||p[1]>b[3])continue;if(dentro(p,f.geom)){n=f.nome;break}}}
   return n;
 }
+const PC={ambito:'concelho',mun:null,reg:null,munEstado:'aguardar',regEstado:'aguardar',seq:0,categoria:'all',estado:'all'};
+const PC_CONCELHOS=['amares','barcelos','braga','esposende','terras de bouro','vila verde'];
+function pcPode(){return !!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('ifprotec'));}
+function pcLimpar(){PC.seq++;PC.mun=null;PC.reg=null;PC.munEstado='aguardar';PC.regEstado='aguardar';S.ifp=[];S.ifpHist=null;S.ifpRes=null;try{ifpVistas=null}catch(e){};try{desenharIfp();desenharKpis()}catch(e){}}
+function pcValidar(j,ambito){
+ const i=x=>Number.isSafeInteger(x)&&x>=0;
+ if(!j||j.erro||j.fonte!=='PROCIV / ANEPC'||j.ambito!==ambito||!Number.isFinite(Date.parse(j.atualizado))||!i(j.total)||!i(j.outras)||!i(j.emCurso)||!i(j.encerradas)||!Array.isArray(j.ocorrencias)||!Array.isArray(j.hist)||j.total!==j.ocorrencias.length+j.hist.length+j.outras||j.emCurso+j.encerradas!==j.total||j.emCurso<j.ocorrencias.length||j.encerradas<j.hist.length)return false;
+ const allowed=ambito==='concelho'?['vila verde']:PC_CONCELHOS;
+ return [...j.ocorrencias,...j.hist].every(o=>o&&typeof o.id==='string'&&allowed.includes(norm(String(o.concelho||'')).trim())&&(o.lat==null&&o.lon==null||Number.isFinite(o.lat)&&Number.isFinite(o.lon)&&Math.abs(o.lat)<=90&&Math.abs(o.lon)<=180));
+}
 async function carregarIfp(){
-  if(!CFG.IFPROTEC||MUN.modulos.ocorrencias===false){estado('ifp','load',MUN.modulos.ocorrencias===false?'desligado':'por configurar');desenharIfp();return}
-  if(!AUTH.s||!temAcesso('ifprotec'))return;
-  try{
-    const j=await getJSON(`${CFG.IFPROTEC}?t=${encodeURIComponent(AUTH.s.t)}&_=${Date.now()}`,30000);
-    if(j.erro==='sessao'){sessaoExpirada();return}
-    if(j.erro)throw new Error(j.erro==='sem_acesso'?'sem permissão':j.erro);
-    S.ifp=j.ocorrencias||[];S.ifpHist=Array.isArray(j.hist)?j.hist:null;S.ifpRes={api:(j.api!=null?j.api:null),horas:j.horas||24,total:j.total||0,outras:j.outras||0,enc:j.encerradas||0,emCurso:(j.emCurso!=null?j.emCurso:null),porFreg:j.outrasPorFreguesia||{}};
-    estado('ifp','ok',fmtHM(new Date(j.atualizado||Date.now())));
-    verificarNovasIfp();if(IFP7.vista==='7d')ifp7Carregar();try{eqQuadro()}catch(e){}
-  }catch(e){estado('ifp','err','erro: '+e.message)}
-  desenharRisco();desenharKpis();
+ if(!pcPode()){pcLimpar();return;}
+ const t=AUTH.s.t,seq=++PC.seq,alvo=PC.ambito;
+ const atual=()=>seq===PC.seq&&pcPode()&&AUTH.s.t===t;
+ const ler=async a=>{
+  const isMun=a==='concelho',k=isMun?'mun':'reg',st=isMun?'munEstado':'regEstado';
+  try{const j=await getJSON(`${CFG.IFPROTEC}?acao=prociv&ambito=${a}&t=${encodeURIComponent(t)}&_=${Date.now()}`,30000);
+   if(!atual())return;if(j&&j.erro==='sessao'){sessaoExpirada();return;}
+   if(!pcValidar(j,a))throw Error('Resposta não validada');
+   PC[k]=j;PC[st]='ok';
+  }catch(e){if(atual()){PC[k]=null;PC[st]='erro';}}
+ };
+ await Promise.all([ler('concelho'),...(alvo==='cavado'?[ler('cavado')]:[])]);
+ if(!atual())return;
+ const m=PC.mun;S.ifp=m?m.ocorrencias.slice():[];S.ifpHist=m?m.hist.slice():null;S.ifpRes=m?{api:m.api,total:m.total,outras:m.outras,enc:m.encerradas,emCurso:m.emCurso,porFreg:m.outrasPorFreguesia||{},atualizado:m.atualizado}:null;
+ const d=alvo==='cavado'?PC.reg:PC.mun;
+ estado('ifp',d?'ok':'err',d?fmtHM(new Date(d.atualizado)):'indisponível');
+ desenharIfp();desenharKpis();if(PC.mun)try{verificarNovasIfp()}catch(e){}try{eqQuadro()}catch(e){}
 }
 function diaOc(o){ // '' se for de hoje; 'ontem' ou 'dd/mm' se for de outro dia
   if(!o.data)return '';const h=new Date(),pad=n=>String(n).padStart(2,'0');
@@ -2229,37 +2254,49 @@ async function h7Carregar(O,todas,forcar,depois){
   O.tot=Math.max(O.dados.length,H.erro?0:(H.total||0));O.semDet=O.tot-O.dados.length;
   O.lido=Date.now();O.de=de;if(depois)depois()}
 const ifp7Carregar=forcar=>h7Carregar(IFP7,false,forcar,desenharIfp);
+const PC_CATEGORIAS=[['road','Acidentes rodoviários','#e0a13a',/rodovi|colis|despiste|atropel/],['rural','Incêndios rurais','#dc4444',/incendio.*(rural|florest|mato|agric)|fogo.*(rural|florest)/],['urban','Incêndios urbanos','#dc7444',/incendio.*(urban|habit|edific|industrial|estrutura)/],['flood','Cheias e inundações','#3989df',/inunda|cheia/],['mass','Movimentos de massa','#a58259',/desliz|derroc|movimento.*massa|desmoron/],['weather','Fenómenos meteorológicos','#a78bfa',/meteorolog|vento|tempestade|queda.*arvore|neve/],['assist','Assistência e socorro','#16a085',/assistencia|socorro|emergencia medica/],['tech','Riscos tecnológicos','#d97706',/tecnolog|materia.*perig|derrame|explos/],['infra','Infraestruturas','#64748b',/infraestrutur|via.*obstru|queda.*estrutura/],['other','Outras / não classificadas','#9ca3af',/.*/]];
+function pcCategoria(n){return PC_CATEGORIAS.find(c=>c[3].test(norm(String(n||''))));}
+// Adaptado de filteredIncidents / incidentMarkup / mapIncidents (Cávado Operacional V0.3.3.1).
+function pcFiltradas(d,categoria=PC.categoria,estado=PC.estado){return (d?.ocorrencias||[]).filter(o=>(categoria==='all'||pcCategoria(o.natureza)[0]===categoria)&&(estado==='all'||String(o.estado||'Não identificado')===estado));}
+function pcFiltros(d){
+ const cat=$('pcCategoriaFiltro'),est=$('pcEstadoFiltro'),rows=d?.ocorrencias||[];
+ const estados=[...new Set(rows.map(o=>String(o.estado||'Não identificado')))].sort((a,b)=>a.localeCompare(b,'pt'));
+ if(PC.estado!=='all'&&!estados.includes(PC.estado))PC.estado='all';
+ cat.replaceChildren(new Option('Todas','all'),...PC_CATEGORIAS.map(c=>new Option(c[1],c[0])));cat.value=PC.categoria;
+ est.replaceChildren(new Option('Todos','all'),...estados.map(e=>new Option(e,e)));est.value=PC.estado;
+}
+function pcVerMapa(d){if(!pcPode()||!d)return;const pts=pcFiltradas(d).filter(o=>Number.isFinite(o.lat)&&Number.isFinite(o.lon)).map(o=>[o.lat,o.lon]);if(!pts.length){alert('Nenhuma ocorrência filtrada dispõe de coordenadas válidas.');return;}$('chkOc').checked=true;gIfp.addTo(mapa);if(pts.length>1)mapa.fitBounds(pts,{padding:[35,35],maxZoom:13});else mapa.flyTo(pts[0],13);mapa.getContainer().scrollIntoView({behavior:'smooth',block:'center'});}
 function ifpVistaIni(){
-  document.querySelectorAll('#ifpVista button').forEach(b=>b.onclick=()=>{IFP7.vista=b.dataset.v;document.querySelectorAll('#ifpVista button').forEach(x=>x.classList.toggle('on',x===b));
-    if(IFP7.vista==='7d')ifp7Carregar();desenharIfp()});
-  const c=$('ifpSoRel');if(c)c.onchange=()=>{IFP7.so=c.checked;desenharIfp()}}
+ $('pcCategoriaFiltro').onchange=()=>{PC.categoria=$('pcCategoriaFiltro').value;desenharIfp();};
+ $('pcEstadoFiltro').onchange=()=>{PC.estado=$('pcEstadoFiltro').value;desenharIfp();};
+ $('pcAmbito').onchange=()=>{PC.ambito=$('pcAmbito').value;PC.categoria='all';PC.estado='all';PC.reg=null;PC.regEstado='aguardar';desenharIfp();carregarIfp();};
+ $('pcAtualizar').onclick=()=>carregarIfp();
+ $('pcMapa').onclick=()=>pcVerMapa(PC.ambito==='cavado'?PC.reg:PC.mun);
+}
+function pcResumoAtivas(d){
+ const detalhe=d.ocorrencias.length, reservadas=d.emCurso-detalhe;
+ return {total:d.emCurso,detalhe,reservadas};
+}
 function desenharIfp(){
-  gIfp.clearLayers();
-  const l=$('ifpLista'),r=$('ifpResumo');if(!l)return;
-  if(!CFG.IFPROTEC){r.textContent='';l.innerHTML='<div class="vazio">Ligação ao Ifprotec por configurar.</div>';return}
-  const v7=IFP7.vista==='7d',R=S.ifpRes,regra=`mais de ${CFG.SIG.meios} meios e mais de ${CFG.SIG.entidades} entidade${CFG.SIG.entidades>1?'s':''}`;
-  let base=v7?(IFP7.dados||[]):[...S.ifp];
-  const temEnt=base.some(o=>ocEnts(o)!=null),nRel=base.filter(o=>ocRelev(o,temEnt)).length;
-  const regraTxt=temEnt?regra:`mais de ${CFG.SIG.meios} meios; o Ifprotec não indica o n.º de entidades`;
-  if(v7){
-    if(IFP7.aCarregar&&!IFP7.dados){r.textContent='';l.innerHTML='<div class="vazio">A ler o histórico dos últimos 7 dias…</div>';return}
-    const porDia={};base.forEach(o=>{const d=String(o.data).slice(0,10);porDia[d]=(porDia[d]||0)+1});
-    r.innerHTML=(IFP7.erro?`<span style="color:#fca5a5">⚠ ${esc(IFP7.erro)} Mostram-se só as das últimas 24 h que o painel já tem.</span> `:'')+
-      `<b>${IFP7.tot||base.length}</b> ocorrências desde ${psDM(IFP7.de||'')} ${psHM(IFP7.de||'')} · <b style="color:#fb923c">${nRel}</b> relevantes (${regraTxt}).`+
-      (IFP7.semDet>0?`<br><span style="font-size:10px;color:var(--suave)">A lista mostra ${base.length}: as outras ${IFP7.semDet} são de saúde e de outras naturezas que o histórico só conta, sem detalhe.</span>`:'')+
-      `<br><span style="font-size:10px;color:var(--suave)">Por dia${IFP7.semDet>0?' (sem as de saúde)':''}: ${Object.keys(porDia).sort().map(d=>`${psDM(d)} ${porDia[d]}`).join(' · ')}</span>`}
-  else if(R){const pf=Object.entries(R.porFreg||{}).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,c])=>`${esc(n.replace(/^Uni[aã]o das freguesias de\s+/i,'UF '))} (${c})`).join(' · ');
-    r.innerHTML=(R.api===0?'<span style="color:#fca5a5">⚠ O Ifprotec devolveu 0 registos ao intermediário (confirme o acesso/palavra-passe da conta de leitura). </span>':(R.api>0&&!R.total?`<span style="color:#fca5a5">⚠ O Ifprotec devolveu ${R.api} registos mas nenhum passou os filtros (possível alteração de campos). </span>`:''))+`<b>${R.total}</b> ocorrências · <b>${S.ifp.length}</b> com detalhe`+(R.enc?` (+${R.enc} encerradas)`:'')+'.'+(R.outras?` Outras ${R.outras} só no total${pf?': '+pf:''}.`:'')+(nRel?` <b style="color:#fb923c">${nRel}</b> relevante${nRel>1?'s':''} (${regraTxt}).`:'')}
-  const lista=base.filter(o=>!IFP7.so||ocRelev(o,temEnt)).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
-  if(!lista.length){l.innerHTML=`<div class="vazio">${IFP7.so?'Sem ocorrências relevantes neste período.':v7?'Sem ocorrências nos últimos 7 dias.':'Sem ocorrências ativas nem do SMPC nas últimas 24 h.'}</div>`;return}
-  l.innerHTML=lista.map((o,i)=>{const enc=/encerrad/i.test(o.estado||'')||(v7&&!o.estado);const fr=freguesiaDe(o),rel=ocRelev(o,temEnt),m=ocMeios(o),e=ocEnts(o);
-    const det=[m!=null?m+' meio'+(m===1?'':'s'):'',e!=null?e+' entidade'+(e===1?'':'s'):''].filter(Boolean).join(', ');
-    const ents=o.listaEntidades||'';
-    return `<div class="oc${rel?' relev':''}" data-i="${i}" style="${enc&&!rel?'opacity:.6':''}"><div class="hr mono">${o.data?fmtHM(new Date(o.data)):'--:--'}${diaOc(o)?`<span style="display:block;font-size:9px;color:#64748b">${diaOc(o)}</span>`:''}</div><div><span class="nt">${esc(o.natureza||'')}</span>${rel?'<span class="bRel">RELEVANTE</span>':''}<div class="es">${o.entidadeNome?`<b style="color:${corEnt(o.entidadeNome)}">${esc(o.entidadeNome)}</b> · `:''}${o.estado?esc(o.estado)+' · ':''}${fr?esc(fr):'freguesia não indicada'}${det?' · '+det:''}${ents?' ('+esc(ents)+')':''}${o.operacionais?' · '+o.operacionais+' operac.':''}${o.lat==null?' · sem localização':''}</div></div></div>`}).join('');
-  l.querySelectorAll('.oc').forEach(e=>e.onclick=()=>{const o=lista[+e.dataset.i];if(o.lat!=null)mapa.flyTo([o.lat,o.lon],14)});
-  lista.forEach(o=>{if(o.lat==null||o.lon==null)return;const enc=/encerrad/i.test(o.estado||'')||(v7&&!o.estado),rel=ocRelev(o,temEnt);
-    L.circleMarker([o.lat,o.lon],{radius:rel?9:7,color:rel?'#f97316':'#0b1220',weight:rel?3:2,fillColor:corEnt(o.entidadeNome),fillOpacity:enc?.45:.95,pane:'agua'})
-     .bindTooltip(`<b>${esc(o.natureza||'')}</b>${rel?' · <b style="color:#f97316">relevante</b>':''}<br>${esc(o.entidadeNome||'')}${o.estado?' · '+esc(o.estado):''}<br>${esc(freguesiaDe(o))}${o.data?'<br>'+psDM(o.data)+' '+psHM(o.data):''}`).addTo(gIfp)});
+ const l=$('ifpLista'),r=$('ifpResumo');if(!l||!r)return;gIfp.clearLayers();
+ if(!pcPode()){r.textContent='';l.textContent='Consulta reservada ao perfil autorizado.';return;}
+ const regional=PC.ambito==='cavado',d=regional?PC.reg:PC.mun,st=regional?PC.regEstado:PC.munEstado;
+ if(!d){r.textContent='';l.textContent=st==='erro'?'Fonte indisponível ou resposta não validada — não interpretar como zero.':'A consultar PROCIV…';return;}
+ const hora=new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,dateStyle:'short',timeStyle:'short'}).format(new Date(d.atualizado));
+ r.textContent=`${regional?'Cávado':'Vila Verde'} · ${d.total} registos observados · ${d.emCurso} em curso · ${d.encerradas} encerrados na fonte · consulta ${hora}. ${d.outras?d.outras+' sem detalhe por reserva de informação.':''}`;
+ pcFiltros(d);
+ const lista=pcFiltradas(d).slice().sort((a,b)=>String(b.data||'').localeCompare(String(a.data||'')));
+ const grupos=new Map();d.ocorrencias.forEach(o=>{const c=pcCategoria(o.natureza);grupos.set(c[0],(grupos.get(c[0])||0)+1)});
+ const a=pcResumoAtivas(d); const totais='<div class="pcTotals"><div><b>'+a.total+'</b><small>Total em curso</small></div><div><b>'+a.detalhe+'</b><small>Em curso com detalhe</small></div><div><b style="color:#fbbf24">'+a.reservadas+'</b><small>Em curso sem detalhe (reserva)</small></div></div>'+(a.reservadas?'<p class="rn">Os registos sem detalhe não são classificados nem localizados no mapa.</p>':'');
+ const resumo=totais+'<div class="pcGroups"><button type="button" data-pc-cat="all" aria-pressed="'+(PC.categoria==='all')+'">Com detalhe ('+d.ocorrencias.length+')</button>'+[...grupos].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const c=PC_CATEGORIAS.find(x=>x[0]===k);return '<button type="button" data-pc-cat="'+k+'" aria-pressed="'+(PC.categoria===k)+'" style="border-left:4px solid '+c[2]+'">'+esc(c[1])+' ('+n+')</button>'}).join('')+'</div><div class="aviso-geral">'+lista.length+' com detalhe após filtros · categorias indicativas, não validam a causa meteorológica.</div>';
+ l.innerHTML=resumo+(!lista.length?'<div class="vazio">'+(d.ocorrencias.length?'Nenhuma ocorrência corresponde aos filtros.':d.emCurso?'Existem ocorrências sem detalhe disponível.':'Sem ocorrências em curso na fonte consultada.')+'</div>':'')+lista.map((o,i)=>{
+ const c=pcCategoria(o.natureza),v=x=>x==null?'—':String(x);
+ return `<div class="oc" data-i="${i}" style="cursor:pointer"><div class="hr mono">${o.data&&Number.isFinite(Date.parse(o.data))?fmtHM(new Date(o.data)):'--:--'}</div><div><span class="nt" style="color:${c[2]}">${esc(o.natureza||'Natureza não indicada')}</span><div class="es">${esc(o.concelho||'')} · ${esc(o.freguesia||'freguesia n/d')} · ${esc(o.estado||'estado n/d')} · ${esc(v(o.operacionais))} operacionais · ${esc(v(o.veiculos))} meios terrestres · ${esc(v(o.aereos))} aéreos</div></div></div>`;
+ }).join('');
+ l.querySelectorAll('[data-pc-cat]').forEach(e=>e.onclick=()=>{if(!pcPode())return;PC.categoria=e.dataset.pcCat;desenharIfp();if(pcFiltradas(d).some(o=>Number.isFinite(o.lat)&&Number.isFinite(o.lon)))pcVerMapa(d)});
+ l.querySelectorAll('.oc').forEach(e=>e.onclick=()=>{const o=lista[+e.dataset.i];if(!pcPode()||!o||!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;$('chkOc').checked=true;gIfp.addTo(mapa);mapa.flyTo([o.lat,o.lon],14)});
+ lista.forEach(o=>{if(!Number.isFinite(o.lat)||!Number.isFinite(o.lon))return;const c=pcCategoria(o.natureza);L.circleMarker([o.lat,o.lon],{radius:9,color:'#fff',weight:2,fillColor:c[2],fillOpacity:.95,pane:'agua'}).bindTooltip(`<b>${esc(o.natureza||'')}</b><br>${esc(o.concelho||'')} · ${esc(o.freguesia||'')}<br>${esc(o.estado||'')}`).addTo(gIfp)});
+ if($('chkOc').checked&&!mapa.hasLayer(gIfp))gIfp.addTo(mapa);else if(!$('chkOc').checked&&mapa.hasLayer(gIfp))mapa.removeLayer(gIfp);
 }
 /* ============ Barragens do Cávado (SVARH, APA), lidas pelo Apps Script (Svarh.gs) ============ */
 const BARR={d:null,erro:'',lido:0};
@@ -2359,7 +2396,7 @@ function desenharKpis(){
   const nI=S.ifpRes?(S.ifpRes.emCurso!=null?S.ifpRes.emCurso:S.ifp.length):null;
   const nE=(typeof eqVe==='function'&&eqVe()&&(EQ.ok||S.ifpRes))?eqJunta().filter(x=>x.ec).length:null;
   if(temAcesso('ifprotec')||nE!=null)h+=cel('Ocorrências em curso',`${temAcesso('ifprotec')?`${nI==null?'…':nI}<span style="font-size:13px"> GERAL</span>`:''}${nE!=null?`<span style="color:#fb923c">${temAcesso('ifprotec')?' · ':''}${nE}<span style="font-size:13px"> SMPC</span></span>`:''}`,
-     `${temAcesso('ifprotec')?'Ifprotec (alerta, despacho, em resolução, em curso)':''}${nE!=null?(temAcesso('ifprotec')?' · SMPC: Ifprotec e equipas no terreno':'equipas no terreno'):''}`,'','ocorrencias');
+     `${temAcesso('ifprotec')?'PROCIV / ANEPC · ocorrências em curso no concelho':''}${nE!=null?(temAcesso('ifprotec')?' · SMPC: registos de equipas no terreno':'equipas no terreno'):''}`,'','ocorrencias');
   const av=avisosRel(),avT=av.filter(a=>/precipita|vento|trovoada/i.test(a.tipo||''));
   if(C){const X=C.blocos,a24=sum(X.slice(0,4).map(valChuva)),rmax=Math.max(...X.slice(0,8).map(x=>x.raj90));
     let cau='';if(S.rio&&S.rio.daily){const r=S.rio.daily.river_discharge;cau=` · caudal pico <b>${Math.max(...r).toFixed(1)}</b> m³/s`}
@@ -2439,11 +2476,7 @@ function desenharAvisos(){
 /* Ocorrências em curso que contam como inundação: só naturezas ligadas a água pluvial ou de cheia.
    Roturas de conduta, abastecimento e fugas de água não contam (não dependem da chuva). */
 const OC_INUND=/inunda|cheia|alaga|galeria|sarjeta|aguas pluviais|escoamento/,OC_INUND_NAO=/conduta|abastecimento|rotura|fuga de agua|rede de agua|contador/;
-function ocInundacao(nomeFreg){ // devolve as ocorrências em curso que justificam o critério (lista vazia = não)
-  const k=norm(nomeFreg);
-  return S.ifp.filter(o=>!/encerrad/i.test(o.estado||'')).filter(o=>{const n=norm(o.natureza||''),f=norm(freguesiaDe(o)||'');
-    return OC_INUND.test(n)&&!OC_INUND_NAO.test(n)&&f&&(k.includes(f)||f.includes(k))})
-}
+function ocInundacao(nomeFreg){return []; /* A natureza PROCIV não prova a causa; integração no risco por validar. */}
 function desenharAgua(H){
   const cor='#3b82f6',wd={river:4,canal:2,stream:2};
   S.agua.forEach(w=>L.polyline(w.pts.map(p=>[p[1],p[0]]),{color:cor,weight:(wd[w.tipo]||2)+H,opacity:H?.9:.55,pane:'agua',interactive:!!w.nome}).bindTooltip(w.nome||'',{sticky:true}).addTo(gAgua));
@@ -2461,7 +2494,7 @@ function desenharRisco(){
   S.mmHor={mm:mmH,m6:m6H};
   {const e=$('blocoSel');if(e)e.textContent=(S.hor==='b'?'Bloco':'Próximas '+S.hor+' h')+': '+mmH.toFixed(0)+' mm acumulados · máx. '+m6H.toFixed(0)+' mm/6 h'}
   const nota=[];if(!S.freg)nota.push('freguesias indisponíveis');if(!S.agua)nota.push('linhas de água indisponíveis (susceptibilidade neutra)');
-  $('notaMapa').textContent=nota.join(' · ');
+  nota.push('PROCIV em consulta; não intervém no cálculo de risco');$('notaMapa').textContent=nota.join(' · ');
   const lista=[];
   if(S.freg){
     S.freg.forEach((f,i)=>{
@@ -2745,13 +2778,13 @@ function relOc7Lin(){const D=REL7.dados;if(!D)return[];
   const temEnt=D.some(o=>ocEnts(o)!=null),rel=D.filter(o=>ocRelev(o,temEnt)).sort((a,b)=>String(a.data).localeCompare(String(b.data))),porDia={};
   D.forEach(o=>{const k=String(o.data).slice(0,10);porDia[k]=(porDia[k]||0)+1});
   const regra=temEnt?`mais de ${CFG.SIG.meios} meios e mais de ${CFG.SIG.entidades} entidade${CFG.SIG.entidades>1?'s':''}`:`mais de ${CFG.SIG.meios} meios (o Ifprotec não indica o n.º de entidades)`;
-  const L=[`${REL7.tot||D.length} ocorrências desde ${rpDH(REL7.de)}${REL7.erro?' (histórico indisponível: só as últimas 24 h)':''}.`,
+  const L=[`${REL7.tot||D.length} ocorrências desde ${rpDH(REL7.de)}${REL7.erro?' (histórico sem cobertura validada; consulta parcial)':''}.`,
     rel.length?`Relevantes (${regra}): ${rel.length}.`:`Sem ocorrências relevantes (${regra}).`];
   rel.forEach(o=>L.push('- '+rpLinhaSig(o)));return L}
 function relOc7Rel(){const D=REL7.dados||[],temEnt=D.some(o=>ocEnts(o)!=null);return D.filter(o=>ocRelev(o,temEnt)).sort((a,b)=>String(a.data).localeCompare(String(b.data)))}
 function relOcLin(d){if(!d.oc)return[];
-  if(!d.oc.total)return['Sem ocorrências significativas em curso no momento da emissão.'];
-  const L=[`${d.oc.total} ocorrência(s) em curso no momento da emissão.`];if(d.oc.por.length)L.push(d.oc.por.map(([k,v])=>`${k} (${v})`).join('; ')+'.');return L}
+  if(!d.oc.total)return['Sem ocorrências em curso na consulta pública disponível; não constitui histórico integral.'];
+  const L=[`${d.oc.total} ocorrência(s) em curso na consulta pública PROCIV / ANEPC; só as com detalhe são discriminadas.`];if(d.oc.por.length)L.push(d.oc.por.map(([k,v])=>`${k} (${v})`).join('; ')+'.');return L}
 function relAtualiza(d,o){
   const t=new Date(d.agora.getTime()+o.at*3600e3),f=new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(t).replace(',','');
   return`Previsão de atualização desta informação: dentro de ${o.at} horas (até ${f.replace(' ',', às ')}), ou antes, se a situação o justificar.`}
@@ -2950,7 +2983,7 @@ function relPdf(d,o){
   if(sx(o,'freg')){if(278-y-36<90){doc.addPage();y=16}sec('Freguesias a vigiar (próximas 48 h)');
     const h=relMapa(doc,d,M,y,CW,Math.min(150,278-y-30),falta);y+=h+1;
     par('Nível de risco por freguesia: combina a precipitação prevista, a suscetibilidade da freguesia e o histórico de inundações registado no Ifprotec (2021-2026). Indicador relativo; não substitui a cartografia oficial de risco.')}
-  if(sx(o,'oc')&&d.oc){const l=ft(o,'oc',relOcLin(d));if(l.length){sec('Ocorrências em curso (Ifprotec)');l.forEach((t,i)=>par(t,i>0))}}
+  if(sx(o,'oc')&&d.oc){const l=ft(o,'oc',relOcLin(d));if(l.length){sec('Ocorrências em curso (PROCIV / ANEPC)');l.forEach((t,i)=>par(t,i>0))}}
   if(sx(o,'barr')&&BARR.d&&(BARR.d.estacoes||[]).length){falta(60);sec('Barragens do Cávado (SVARH, APA)');par(barrResumoTxt(),false);y=pdfBarr(doc,M,y+1,CW,false,AZ)+2;
     doc.setFont('helvetica','normal').setFontSize(6.8).setTextColor(100,116,139);T(san('Efluente = caudal que sai da barragem para jusante (turbinado e descarregado). Barragens de montante para jusante. Fonte: SVARH (APA).'),M,y+2);y+=6;doc.setTextColor(30,41,59)}
   if(sx(o,'sis')&&SIS.dados){const D=sis7().slice().reverse();if(D.length)falta(98);sec(`Sismos dos últimos 7 dias (até ${CFG.SIS.raio} km de ${NM})`);
@@ -2970,7 +3003,7 @@ function relPdf(d,o){
   if(sx(o,'oc7')&&REL7.dados){const L0=relOc7Lin(),txt=ft(o,'oc7',L0.filter(t=>!t.startsWith('- ')));
     // as relevantes vão em quadro; uma linha retirada no editor sai do quadro
     const rel=relOc7Rel().filter(x=>!(o.ex&&o.ex.has('oc7|- '+rpLinhaSig(x))));
-    if(txt.length||rel.length){sec('Ocorrências dos últimos 7 dias (Ifprotec)');
+    if(txt.length||rel.length){sec('Ocorrências dos últimos 7 dias — cobertura não validada');
       const tabAz=(head,body,cs)=>{doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',styles:{font:'helvetica',fontSize:8.2,cellPadding:1.3,textColor:[30,41,59],lineColor:[203,213,225],lineWidth:.2,valign:'middle'},headStyles:{fillColor:AZ,textColor:255},head:[head.map(san)],body:body.map(r=>r.map(c=>san(c))),columnStyles:cs||{}});y=doc.lastAutoTable.finalY+3};
       const tit=t=>{falta(16);doc.setFont('helvetica','bold').setFontSize(9.5).setTextColor(30,41,59);T(t,M,y+3.5);y+=5.5};
       txt.forEach(t=>{
@@ -2984,7 +3017,7 @@ function relPdf(d,o){
         const pred=tp.length?`${tp[0][0]} (${tp[0][1]})${tp[1]&&tp[1][1]===tp[0][1]?`; ${tp[1][0]} (${tp[1][1]})`:''}`:'-';
         const me=[mt.length?mt.reduce((a,b)=>a+b,0)+' meios':'',nomes.size?nomes.size+' entidades diferentes ('+[...nomes].sort((a,b)=>a.localeCompare(b,'pt')).join(', ')+')':et.length?et.reduce((a,b)=>a+b,0)+' empenhamentos de entidades':''].filter(Boolean).join('; ')||'-';
         tit('Ocorrências últimos 7 dias:');tabAz(['N.º de ocorrências','Tipologia predominante','Meios e entidades totais'],[[tot,pred,me]],{0:{cellWidth:CW*.22,halign:'center'},1:{cellWidth:CW*.33}});
-        if(REL7.semDet>0||REL7.erro){doc.setFont('helvetica','normal').setFontSize(7.5).setTextColor(100,116,139);const ls=doc.splitTextToSize(san(REL7.erro?'Histórico indisponível: só as últimas 24 h.':`Inclui ${REL7.semDet} ocorrências de saúde e de outras naturezas que o histórico só conta, sem detalhe: a tipologia predominante, os meios e as entidades referem-se às restantes ${D.length}.`),CW);ls.forEach((l,k)=>T(l,M,y+1+k*3.2));y+=3+ls.length*3.2;doc.setTextColor(30,41,59)}});
+        if(REL7.semDet>0||REL7.erro){doc.setFont('helvetica','normal').setFontSize(7.5).setTextColor(100,116,139);const ls=doc.splitTextToSize(san(REL7.erro?'Histórico sem cobertura validada: apenas registos observados com detalhe na consulta atual.':`Inclui ${REL7.semDet} ocorrências de saúde e de outras naturezas que o histórico só conta, sem detalhe: a tipologia predominante, os meios e as entidades referem-se às restantes ${D.length}.`),CW);ls.forEach((l,k)=>T(l,M,y+1+k*3.2));y+=3+ls.length*3.2;doc.setTextColor(30,41,59)}});
       if(rel.length){falta(18);doc.setFont('helvetica','bold').setFontSize(9.5).setTextColor(30,41,59);T('Ocorrências relevantes:',M,y+3.5);y+=5.5;
         doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',styles:{font:'helvetica',fontSize:8.2,cellPadding:1.3,textColor:[30,41,59],lineColor:[203,213,225],lineWidth:.2,valign:'middle'},headStyles:{fillColor:AZ,textColor:255},
           head:[['Dia','Hora','Ocorrência','Freguesia','Meios e entidades']],
@@ -3016,7 +3049,7 @@ function relPdf(d,o){
   if(sx(o,'efeitos')){const l=ft(o,'efeitos',relEfeitos(d,n));if(l.length){sec('Efeitos expectáveis');l.forEach(m=>par(m,true))}}
   if(sx(o,'medG')){const l=ft(o,'medG',relMedGerais(n));if(l.length){sec('Medidas recomendadas');l.forEach(m=>par(m,true))}}
   if(sx(o,'medE')){const l=ft(o,'medE',relMedEnt(n));if(l.length){sec('Mobilização de meios e recursos (entidades)');l.forEach(m=>par(m,true))}}
-  pdfRodape(doc,{num:o.num,fontes:sx(o,'fontes')?'Fontes: Open-Meteo (ensembles ECMWF, GFS, ICON-EPS, UKMO, GEM; CC BY 4.0); IPMA (avisos); Ifprotec. Grelha de cerca de 25 km; sem observações nem caudais.':'',contacto:sx(o,'contacto')});
+  pdfRodape(doc,{num:o.num,fontes:sx(o,'fontes')?'Fontes: Open-Meteo (ensembles ECMWF, GFS, ICON-EPS, UKMO, GEM; CC BY 4.0); IPMA (avisos); PROCIV / ANEPC (consulta). Grelha de cerca de 25 km; sem observações nem caudais.':'',contacto:sx(o,'contacto')});
   return doc}
 
 
@@ -3255,7 +3288,7 @@ setInterval(anCarrega,300000);
 
 /* ============ Previsão meteorológica contratada (texto/PDF, só neste navegador) ============ */
 const CT={draft:{},notas:[]};
-try{S.contr=JSON.parse(localStorage.getItem('smpc_contratada')||'null')}catch(e){S.contr=null}
+S.contr=null; // O importador anterior não está validado para o formato CAT Weather.
 const ctChave=h=>h.slice(0,13)+':00';
 function ctHoras(k){const b=S.blocos[k];return[...Array(CFG.BLOCO)].map((_,j)=>ctChave(addH(b.ini,j)))}
 function ctBloco(k,H){H=H||(S.contr&&S.contr.H);if(!H)return null;const v=ctHoras(k).map(h=>H[h]).filter(x=>x&&x[0]!=null);if(v.length<3)return null;const g=v.map(x=>x[1]).filter(x=>x!=null);return{mm:v.reduce((a,x)=>a+x[0],0),raj:g.length?Math.max(...g):null}}
@@ -3345,7 +3378,7 @@ function ctAbrir(){const c=S.contr;$('ctOv').classList.add('on');
   else if(!$('ctEmit').value){const a=new Date();$('ctEmit').value=new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(a).replace(',','')}
   ctQuadro()}
 function ctMarca(){
-  const b=$('btnCt');if(b)b.textContent=S.contr&&S.contr.usar?'Previsão contratada ✓':'Previsão contratada';
+  const b=$('btnCt');if(b)b.textContent=$('catDemoTable')?.childNodes.length?'Previsão contratada ✓ (local)':'Previsão contratada';
   const e=$('notaTab');if(e&&S.contr&&S.contr.usar&&e.textContent&&!e.querySelector('.ctm'))e.insertAdjacentHTML('beforeend',` <span class="ctm" style="color:#c4b5fd">Inclui previsão contratada (${esc(S.contr.nome||'')}, peso ${S.contr.peso} %).</span>`)}
 $('btnCt').onclick=ctAbrir;$('ctFecha').onclick=()=>$('ctOv').classList.remove('on');
 $('ctExtrai').onclick=ctExtrair;let ctT=null;$('ctTxt').oninput=()=>{clearTimeout(ctT);ctT=setTimeout(ctExtrair,500)};
@@ -3353,6 +3386,7 @@ $('ctPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('
   try{const t=await ctLerPdf(f);$('ctTxt').value=($('ctTxt').value.trim()?$('ctTxt').value.trim()+'\n':'')+t;CT.pdfNome=f.name;ctExtrair();if(!t.trim())m.textContent='O PDF não tem texto selecionável (pode ser uma imagem). Cole o texto do email ou preencha o quadro.'}
   catch(err){m.style.color='#fca5a5';m.textContent='Não consegui ler o PDF: '+err.message+'. Cole o texto do email.'}e.target.value=''};
 $('ctAplica').onclick=()=>{
+  $('ctMsg').textContent='Importador anterior não validado para CAT Weather.';return;
   const ant=S.calc&&S.calc[S.ponto]?S.calc[S.ponto].total48.cons:null,lim=addH(localNaive(new Date()).slice(0,13)+':00',-24),H={};Object.keys(CT.draft).forEach(k=>{if(k>=lim)H[k]=CT.draft[k]});
   S.contr={nome:$('ctNome').value.trim()||'Previsão dedicada',emitida:$('ctEmit').value.trim(),peso:+$('ctPeso').value,usar:$('ctUsar').checked,div:$('ctDiv').checked,texto:$('ctTxt').value,pdf:CT.pdfNome||'',H,aplicada:new Date().toISOString()};
   try{localStorage.setItem('smpc_contratada',JSON.stringify(S.contr))}catch(e){}
@@ -3776,6 +3810,7 @@ async function rpHistGet(de,ate,todas,vp){
     if(j.erro)return{erro:j.erro==='sem_acesso'?'Este perfil não tem acesso ao histórico.':j.erro==='periodo'?'Período inválido (máximo 31 dias).':'O servidor respondeu: '+j.erro};
     if(!j.hist)return{erro:'O histórico ainda não está instalado no Apps Script (ficheiro Historico.gs).'};
     if(!j.instalado)return{erro:'O Historico.gs está no Apps Script mas ainda não foi ativado (executar instalarHistorico).'};
+    if(j.versao===3)return {erro:'Histórico PROCIV de observações ainda sem cobertura integral validada; não permite afirmar ausência de ocorrências nem atribuir atividade SMPC.'};
     return j}catch(e){return{erro:'Sem resposta do servidor ('+e.message+').'}}}
 function rpJuntar(H,de,ate){ // histórico + o que o painel já tem (últimas 24 h), sem duplicados
   const m=new Map(),dentro=o=>{const t=String(o.data||'').slice(0,16);return t>=de&&t<=ate};
@@ -3833,7 +3868,7 @@ function rpTextos(de,ate,extra){
   const L=RP.L,H=RP.H,T={},sg=rpSignif(L),av=[];
   const fregs=rpConta(L,rpFreg),tips=rpConta(L,o=>(o.natureza||'Outras').trim()||'Outras');
   const total=H?H.total+extra:L.length,outras=H?H.outras.total:0;
-  if(!H)av.push('Histórico indisponível: '+RP.erroH+(RP.tipo==='sem'?' O total e as listas abaixo só têm o que o painel recebeu nas últimas 24 h.':' Entram só as ocorrências que o painel recebeu nas últimas 24 h.'));
+  if(!H)av.push('Histórico indisponível: '+RP.erroH+(RP.tipo==='sem'?' As listas abaixo contêm apenas registos observados com detalhe na consulta atual; não representam o total do período.':' Entram apenas registos observados com detalhe na consulta atual; não representam o total do período.'));
   else if(H.desde&&H.desde>de)av.push(`O histórico só começou a ser registado em ${rpDH(H.desde)}: antes disso as contagens estão incompletas.`);
   if(L.length&&!sg.temMeios)av.push('Sem informação de meios por ocorrência: não foi possível identificar as ocorrências significativas.');
   RP.crit=sg.temEnt?`mais de ${CFG.SIG.meios} meios e mais de ${CFG.SIG.entidades} entidade${CFG.SIG.entidades>1?'s':''}`:`mais de ${CFG.SIG.meios} meios`;
@@ -3867,8 +3902,8 @@ function rpTextos(de,ate,extra){
     else pv.push('Previsão indisponível neste momento.');
     T.prev=pv.join('\n');
     T.sig=sigL.length?sigL.join('\n'):sigVazio;
-    T.freg=fregs.length?fregs.map(([k,v])=>`${k}: ${v}`).join('\n'):'Sem ocorrências no período.';
-    T.tip=tips.length?[...tips.map(([k,v])=>`${k}: ${v}`),...(outras?[`Outras naturezas (não detalhadas): ${outras}`]:[])].join('\n'):'Sem ocorrências no período.';
+    T.freg=fregs.length?fregs.map(([k,v])=>`${k}: ${v}`).join('\n'):(H?'Sem registos identificados.':'Cobertura histórica não validada; não é possível determinar o total.');
+    T.tip=tips.length?[...tips.map(([k,v])=>`${k}: ${v}`),...(outras?[`Outras naturezas (não detalhadas): ${outras}`]:[])].join('\n'):(H?'Sem registos identificados.':'Cobertura histórica não validada; não é possível determinar o total.');
     T.nota='';
     if(L.length!==total)T.tip+=`\nTotal registado no período: ${total}`;
   }
@@ -3892,7 +3927,7 @@ async function rpGerar(){
     RP.num=null;RP.H=H.erro?null:H;RP.erroH=H.erro||'';RP.prevD=P;
     const r=rpJuntar(RP.H,J.de,J.ate);RP.L=r.L;RP.J=J;RP.agora=new Date();
     RP.txt=rpTextos(J.de,J.ate,r.extra);RP.ger=Object.assign({},RP.txt);
-    st.textContent=`Dados lidos às ${fmtHM(RP.agora)}: ${RP.L.length} ocorrências com detalhe${RP.H?'':' (só as últimas 24 h do painel)'}.`;
+    st.textContent=`Dados lidos às ${fmtHM(RP.agora)}: ${RP.L.length} ocorrências com detalhe${RP.H?'':' (apenas os registos observados com detalhe na consulta atual)'}.`;
     rpSecsDesenha();RP.emailEd=false;rpRefrescar()
   }catch(e){st.textContent='Não foi possível gerar: '+e.message}
   finally{$('rpGera').disabled=false}}
@@ -3987,7 +4022,7 @@ function rpPdf(o){
       y=Math.max(a,b,y)}
     if(on('nota')&&tx('nota')){sec('Informação adicional');lin('nota').forEach(l=>par(l))}
   }
-  pdfRodape(doc,{num:o.num,fontes:'Fontes: Ifprotec (registo de ocorrências do SMPC e bombeiros); Open-Meteo (ensembles ECMWF, GFS, ICON-EPS, UKMO, GEM; CC BY 4.0); IPMA (avisos)'+(o.tipo==='sem'?'; briefing CCOS Cávado.':'.'),contacto:true});
+  pdfRodape(doc,{num:o.num,fontes:'Fontes: Histórico municipal (cobertura por validar); PROCIV / ANEPC (consulta); Open-Meteo (ensembles ECMWF, GFS, ICON-EPS, UKMO, GEM; CC BY 4.0); IPMA (avisos)'+(o.tipo==='sem'?'; briefing CCOS Cávado.':'.'),contacto:true});
   return doc}
 
 /* O relatório de período cabe sempre numa página: se passar, volta a gerar mais compacto
@@ -4133,7 +4168,7 @@ const bfPart=()=>bfPartLinhas().map(([u,n])=>u&&n?`${u}: ${n}`:u||n);
 function bfPartGuardaNomes(){const nm=bfNomes();$('bfPart').querySelectorAll('tr[data-u]').forEach(r=>{const v=r.querySelector('.nm').value.trim();if(v)nm[r.dataset.u]=v});try{localStorage.setItem('bfNomes',JSON.stringify(nm))}catch(e){}}
 function bfPartMais(){const tb=$('bfPart').querySelector('tbody');if(!tb)return;tb.insertAdjacentHTML('beforeend','<tr><td style="text-align:center"><input type="checkbox" checked></td><td><input class="un" placeholder="Unidade ou entidade"></td><td><input class="nm" placeholder="Nome"></td></tr>')}
 function bfAuto(){const t=bfHTit;
-  $('bfA_sem').innerHTML=(BFP.sem&&BFP.sem.length?'<div class="bfSt">Ocorrências por dia</div>'+bfHBarras(bfDias()):'')+t('Ocorrências do SMPC por tipologia',bfTSem(),BFP.sem?'Sem ocorrências do SMPC registadas na semana anterior.':'Histórico do Ifprotec indisponível.')+(BFP.planAnt.length?t('Planeamento da semana anterior',bfTPlanAnt()):'');
+  $('bfA_sem').innerHTML=(BFP.sem&&BFP.sem.length?'<div class="bfSt">Ocorrências por dia</div>'+bfHBarras(bfDias()):'')+t('Ocorrências do SMPC por tipologia',bfTSem(),BFP.sem?'Sem registos SMPC identificados na fonte consultada; cobertura não comprovada.':'Histórico PROCIV sem cobertura integral validada.')+(BFP.planAnt.length?t('Planeamento da semana anterior',bfTPlanAnt()):'');
   $('bfA_met').innerHTML=t('Previsão a 7 dias',bfTPrev())+t('Perigo de incêndio rural',bfTRcm())+t('Avisos IPMA (distrito)',bfTAv())+t('Barragens do Cávado',bfTBarr())+t(`Sismos até ${CFG.SIS.raio} km (7 dias)`,bfTSis())+(siAtivas().length?t('Situações em acompanhamento',bfTSit()):'');
   $('bfA_pront').innerHTML=t('Município '+MUN.de+' '+NM,bfTMun())+t('ANEPC (CCOS)',bfTAn(),'Sem briefing CCOS carregado no painel.');
   $('bfA_plan').innerHTML=t('Atividades programadas',bfTPlan(),'Sem atividades no Planeamento para esta semana.')}
@@ -4201,7 +4236,7 @@ function bfPdf(){
   um('',P.length?{h:['Unidade','Nome'],R:P.map(([u,n])=>[u||'-',n||'-']),foot:['Total',`${P.length} participante${P.length===1?'':'s'}`]}:null,{w:CW*.62,vazio:'Sem participantes indicados.',cs:{0:{cellWidth:44}}});
   sec('1. Semana anterior ('+rpDM(rpAddD(BFP.seg,-7))+' a '+rpDM(rpAddD(BFP.seg,-1))+')');
   if(BFP.sem&&BFP.sem.length)barras(bfDias());
-  um('Ocorrências do SMPC por tipologia',bfTSem(),{vazio:BFP.sem?'Sem ocorrências do SMPC registadas na semana anterior.':'Histórico do Ifprotec indisponível.',cs:{1:{cellWidth:16},2:{cellWidth:18},3:{cellWidth:22}}});
+  um('Ocorrências do SMPC por tipologia',bfTSem(),{vazio:BFP.sem?'Sem registos SMPC identificados na fonte consultada; cobertura não comprovada.':'Histórico PROCIV sem cobertura integral validada.',cs:{1:{cellWidth:16},2:{cellWidth:18},3:{cellWidth:22}}});
   if(BFP.planAnt.length)um('Planeamento da semana anterior',bfTPlanAnt(),{cs:{0:{cellWidth:22},2:{cellWidth:26},3:{cellWidth:26}}});
   const FG=BFF.pdf===false?[]:bfFotosGrupos(true);
   if(FG.length){falta(14);doc.setFont('helvetica','bold').setFontSize(9).setTextColor(...AZ);T('Registo fotográfico',M,y+3);y+=6;const g=4,fw=(CW-2*g)/3;
@@ -4229,7 +4264,7 @@ function bfPdf(){
   const agora=BFP.M.filter(m=>m.seg===BFP.seg);sec('Medidas decididas');
   if(agora.length)tab(['Medida','Responsável','Prazo','Estado'],agora.map(m=>[m.descricao,m.responsavel||'-',m.prazo?rpDM(m.prazo):'-',m.estado]),{1:{cellWidth:32},2:{cellWidth:18,halign:'center'},3:{cellWidth:22,halign:'center'}});else par('Sem medidas registadas.');
   if(BFP.N.length){sec('Necessidades identificadas');tab(['Tipo','Necessidade','Unidade','Prioridade','Estado'],BFP.N.map(n=>[n.tipo,n.descricao+(n.seg<BFP.seg?` (desde ${rpDM(n.seg)})`:''),n.unidade||'-',n.prioridade,n.estado]),{0:{cellWidth:24},2:{cellWidth:28},3:{cellWidth:20,halign:'center'},4:{cellWidth:24,halign:'center'}})}
-  pdfRodape(doc,{fontes:'Fontes: Ifprotec; Planeamento do SMPC; IPMA (previsão, avisos, perigo de incêndio rural, sismos); Open-Meteo; SVARH (APA); briefing CCOS. Documento interno.',contacto:true});
+  pdfRodape(doc,{fontes:'Fontes: Histórico municipal (cobertura por validar); Planeamento do SMPC; IPMA (previsão, avisos, perigo de incêndio rural, sismos); Open-Meteo; SVARH (APA); briefing CCOS. Documento interno.',contacto:true});
   return doc}
 function bfGerar(){try{const d=bfPdf();BFP.pdf=d.output('blob');if(BFP.url)URL.revokeObjectURL(BFP.url);BFP.url=URL.createObjectURL(BFP.pdf);$('bfPdf').src=BFP.url;$('bfAviso').textContent=''}catch(e){$('bfAviso').textContent='Não foi possível gerar o PDF: '+e.message}}
 const bfNome=()=>`${MUN.sigla}_${FNM}_Briefing_semanal_${BFP.seg}.pdf`;
@@ -4243,8 +4278,8 @@ function bfApresenta(){if(!BFP.seg)return;const D=BFP.sem||[],tm=D.map(ocMeios).
   const S=[
     `<h1>Briefing semanal SMPC</h1><p style="font-size:3vh">${esc(rpDiaNome({dia:BFP.seg}))}/${BFP.seg.slice(0,4)}${BFP.b&&BFP.b.numero?' · n.º '+esc(BFP.b.numero):''}</p>`+g2(`<h2>Ordem de trabalhos</h2><ol>${['Semana anterior','Pendentes','Meteorologia e riscos','Estados de prontidão','Planeamento da semana','Pessoal','Meios e equipamentos','Situações que afetam o serviço','Outros assuntos','Medidas e necessidades'].map(x=>`<li>${x}</li>`).join('')}</ol>`,
       P.length?`<h2>Participantes</h2>${bfHT({h:['Unidade','Nome'],R:P.map(([u,n])=>[u||'-',n||'-'])})}`:''),
-    `<h1>1. Semana anterior</h1><div class="kp"><div><b>${D.length}</b><span>ocorrências</span></div><div><b>${tm}</b><span>meios</span></div><div><b>${hh.length?bfN1(hh.reduce((a,b)=>a+b,0)):'-'}</b><span>horas de empenhamento</span></div><div><b>${BFP.planAnt.filter(x=>x.estado==='Realizada').length}/${BFP.planAnt.length}</b><span>planeadas realizadas</span></div></div>`+
-      g2(D.length?`<h2>Ocorrências por dia</h2>${bfHBarras(bfDias())}`:'',q('Por tipologia',bfTSem(),'Sem ocorrências do SMPC.')),
+    `<h1>1. Semana anterior</h1><div class="kp"><div><b>${BFP.sem?D.length:'—'}</b><span>ocorrências SMPC</span></div><div><b>${BFP.sem?tm:'—'}</b><span>meios</span></div><div><b>${hh.length?bfN1(hh.reduce((a,b)=>a+b,0)):'-'}</b><span>horas de empenhamento</span></div><div><b>${BFP.planAnt.filter(x=>x.estado==='Realizada').length}/${BFP.planAnt.length}</b><span>planeadas realizadas</span></div></div>`+
+      g2(D.length?`<h2>Ocorrências por dia</h2>${bfHBarras(bfDias())}`:'',q('Por tipologia',bfTSem(),BFP.sem?'Sem registos identificados na fonte.':'Histórico municipal sem cobertura validada; atividade SMPC não determinada.')),
     ...(bfFotosGrupos(true).length?[`<h1>1. Semana anterior · registo fotográfico</h1>${bfFotosGrupos(true).map(g=>`<div class="bfFgA"><h2>${esc(bfFotoTit(g.o))}</h2><div class="ph">${g.F.map(f=>`<img alt="" src="${BFF.img[f.id]}">`).join('')}</div></div>`).join('')}`]:[]),
     `<h1>2. Pendentes</h1>${pend.length?tbl(['Medida','Responsável','Prazo','Estado'],pend.map(m=>[m.descricao,m.responsavel,m.prazo?rpDM(m.prazo):'',m.estado])):'<p>Sem medidas pendentes.</p>'}`,
     `<h1>3. Meteorologia e riscos</h1>${dias.length?`<div class="d7">${dias.map(d=>`<div><small>${esc(d.l1)} ${esc(d.l2)}</small><div class="ic">${BF_WX[d.wx]||'·'}</div><div class="tt"><b style="color:#f87171">${d.tmax!=null?Math.round(d.tmax)+'°':''}</b> <span style="color:#60a5fa">${d.tmin!=null?Math.round(d.tmin)+'°':''}</span></div><small>${bfN1(d.mm||0)} mm${d.prob!=null?' · '+d.prob+'%':''}</small><small${d.raj!=null&&d.raj>=CFG.LIM.vigRaj?' style="color:#fb923c"':''}>${d.raj!=null?Math.round(d.raj)+' km/h':''}</small>${d.conf?`<small>conf. ${esc(d.conf)}${d.tend?' · tendência':''}</small>`:''}</div>`).join('')}</div>`:''}`+
@@ -4437,6 +4472,110 @@ $('rpOutlook').onclick=async()=>{if(!RP.pdf){$('rpMsg').textContent='Gere primei
   $('rpMsg').textContent=completo?'Email aberto. Junte o PDF descarregado como anexo.':'Email aberto. O texto está copiado: cole-o no corpo (Ctrl+V). Junte o PDF descarregado como anexo.';location.href=url};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('rpOv').classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('anOv').classList.remove('on');$('ctOv').classList.remove('on');$('relOv').classList.remove('on');$('msgOv').classList.remove('on')}});
+
+/* Integrações no painel principal — sem novos deployments */
+function catDemoLimpar(){document.getElementById('btnCt').textContent='Previsão contratada';document.getElementById('catDemoFile').value='';document.getElementById('catDemoInfo').textContent='Sem previsão local carregada. A API ainda não está integrada.';document.getElementById('catDemoTable').replaceChildren();}
+function catDemoValidar(d){
+ if(!d||d.formato!=='CAT_PREVISAO_6H_V1'||d.fonte!=='iClimateAdviser / CAT Weather'||d.latitude!==41.65||d.longitude!==-8.43||d.altitude!==108||d.resolucaoHoras!==6||!Number.isFinite(Date.parse(d.atualizado))||!Array.isArray(d.blocos)||!d.blocos.length||d.blocos.length>100)return false;
+ const lim={tmin:[-60,60],tmax:[-60,65],hum:[0,100],raj:[0,400],chuva:[0,1000],pico:[0,500],prob:[0,100]},ok=(x,k)=>x===null||Number.isFinite(x)&&x>=lim[k][0]&&x<=lim[k][1];
+ return d.blocos.every((b,i)=>b&&/^\d{4}-\d{2}-\d{2}T\d{2}:00:00Z$/.test(b.hora)&&Number.isFinite(Date.parse(b.hora))&&(!i||Date.parse(b.hora)-Date.parse(d.blocos[i-1].hora)===21600000)&&Object.keys(lim).every(k=>ok(b[k],k))&&(b.tmin===null||b.tmax===null||b.tmin<=b.tmax));
+}
+function catDemoMostrar(d){
+ const info=document.getElementById('catDemoInfo'),tab=document.getElementById('catDemoTable');tab.replaceChildren();
+ const f=new Intl.DateTimeFormat('pt-PT',{timeZone:'Europe/Lisbon',dateStyle:'short',timeStyle:'short'}),idade=Date.now()-Date.parse(d.atualizado),fim=Date.parse(d.blocos[d.blocos.length-1].hora);
+ info.textContent=`Importação manual CAT Weather · atualizada ${f.format(new Date(d.atualizado))} · ponto 41,65 N / 8,43 O, 108 m · blocos de 6 h (rótulos do PDF; intervalo exato não confirmado). ${idade>12*3600e3||fim<Date.now()?'ATENÇÃO: previsão desatualizada ou fora do horizonte. ':''}Não alimenta os cálculos de prontidão.`;
+ const table=document.createElement('table'),head=table.insertRow();['Data/hora indicada','Temp. mín. °C','Temp. máx. °C','Humidade %','Rajada km/h','Chuva mm/6h','Pico provável P90 mm/h','Prob. chuva %'].forEach(x=>{const th=document.createElement('th');th.textContent=x;head.appendChild(th)});
+ const num=new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1});d.blocos.forEach(b=>{const row=table.insertRow();[f.format(new Date(b.hora)),b.tmin,b.tmax,b.hum,b.raj,b.chuva,b.pico,b.prob].forEach((v,i)=>{const td=row.insertCell();td.textContent=v===null?'—':typeof v==='number'?num.format(v):v;if(i===5&&typeof v==='number'&&v>=20)td.style.background='#164e63';})});tab.appendChild(table);document.getElementById('btnCt').textContent='Previsão contratada ✓ (local)';
+}
+document.getElementById('catDemoClear').onclick=catDemoLimpar;
+$('btnCt').onclick=()=>{if(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('contratada'))$('catDialog').showModal();};
+$('catFecha').onclick=()=>$('catDialog').close();
+document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(!AUTH.s||AUTH.s.exp<=Date.now()||!temAcesso('contratada')||f.size>100000)throw Error('Não autorizado ou ficheiro demasiado grande');const t=AUTH.s.t,d=JSON.parse(await f.text());if(!AUTH.s||AUTH.s.exp<=Date.now()||AUTH.s.t!==t||!temAcesso('contratada')||!catDemoValidar(d))throw Error('Formato inválido');catDemoMostrar(d);}catch(e){catDemoLimpar();document.getElementById('catDemoInfo').textContent='Previsão não carregada: ficheiro inválido ou acesso indisponível.';}};
+
+
+(function(){
+ const $=id=>document.getElementById(id==='layerDialog'?'ccCatalogDialog':id), map=mapa;
+ const allowed=()=>!!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('mapa'));
+ const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+ const msg=t=>$('ccCatalogMsg').textContent=t, err=e=>msg('Erro: '+(e?.message||e));
+ const get=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000),credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+ let records=[],visible=new Map(),session=null,rev=0;
+ function defKey(){return 'ccom.vilaverde.catalog.public.v1.'+String(AUTH.s?.id||'');}
+ function known(r){return cartCatalog.slice(0,baseCatalog).some(e=>e[2]===r.kind&&e[3]===r.urlBase);}
+ function storeDefs(){try{if(!allowed())return;localStorage.setItem(defKey(),JSON.stringify(records.filter(known).map(r=>({name:r.name,id:r.id,kind:r.kind,urlBase:r.urlBase,layers:r.layers,cat:r.cat,opacity:r.opacity,color:r.color,coverage:r.coverage}))))}catch(e){msg('Não foi possível guardar as preferências locais.') }}
+ function restoreDefs(){try{let a=JSON.parse(localStorage.getItem(defKey())||'[]');if(!Array.isArray(a))return;for(let x of a.slice(0,30)){if(!x||!known(x)||typeof x.layers!=='string'||!x.layers.trim()||x.layers.length>512||!Number.isFinite(x.opacity)||x.opacity<0||x.opacity>1)continue;const e=cartCatalog.slice(0,baseCatalog).find(e=>e[2]===x.kind&&e[3]===x.urlBase);const id='catalog:'+e[2]+':'+e[3]+':'+x.layers;if(records.some(r=>r.id===id))continue;let r={id,pid:uid(),name:e[0]+' · '+x.layers,cat:e[1],kind:e[2],url:e[3],urlBase:e[3],layers:x.layers,on:false,editable:false,opacity:x.opacity,color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#4c9bd2',catalog:true,coverage:e[4]};if(r.kind==='wfs'){r.data={type:'FeatureCollection',features:[]};r.wfsBase=e[3];r.wfsType=x.layers;r.url=serviceURL(e[3],{service:'WFS',version:'2.0.0',request:'GetFeature',typeNames:x.layers,srsName:'EPSG:4326',outputFormat:'application/json'})}records.push(r)}renderLayers();order()}catch(e){msg('Preferências do catálogo indisponíveis.')}}
+
+ function clean(){rev++;cartCatalog.splice(baseCatalog); for(const l of visible.values())map.removeLayer(l);visible.clear();records=[];session=null;$('ccCatalogLayers').replaceChildren();$('ccCatalogMsg').textContent='';if($('layerDialog').open)$('layerDialog').close();$('layerDialog').replaceChildren()}
+ function access(){if(!allowed()){clean();return false}if(session!==AUTH.s.t){clean();session=AUTH.s.t;restoreDefs()}return true}
+ function node(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
+ function button(text,fn){const b=node('button',text);b.type='button';b.onclick=()=>{if(access())Promise.resolve().then(fn).catch(err)};return b}
+ function pane(r){const id='ccCatalog_'+r.pid;let p=map.getPane(id)||map.createPane(id);p.style.zIndex=String((r.kind==='wms'?265:310)+records.filter(x=>x.kind===r.kind).indexOf(r));return id}
+ function order(){records.forEach(r=>pane(r))}
+ function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>layer.bindPopup(()=>{const a=node('div');a.append(node('b',r.name));Object.entries(f.properties||{}).forEach(([k,v])=>a.append(node('p',k+': '+String(v??''))));return a})})}l.addTo(map);visible.set(r.id,l)}
+ async function saveLayer(r){if(!allowed()||session!==AUTH.s.t)throw Error('Sessão alterada');const i=records.findIndex(x=>x.id===r.id);if(i<0){if(records.length>=30)throw Error('Limite de 30 camadas adicionais por sessão');r.pid=uid();records.push(r)}else{r.pid=records[i].pid;records[i]=r}renderLayers();showLayer(r);order();storeDefs()}
+ function remove(r){if(!confirm('Remover '+r.name+' do mapa?'))return;const l=visible.get(r.id);if(l)map.removeLayer(l);visible.delete(r.id);records=records.filter(x=>x!==r);renderLayers();order();storeDefs()}
+ function move(r,d){let group=records.filter(x=>x.kind===r.kind),i=group.indexOf(r),other=group[i+d];if(!other)return;let a=records.indexOf(r),b=records.indexOf(other);[records[a],records[b]]=[records[b],records[a]];order();renderLayers();storeDefs()}
+ function legend(r){const d=$('layerDialog');d.replaceChildren(node('h2','Legenda WMS · '+r.name),button('Fechar',()=>d.close()));const im=node('img');im.alt='Legenda indisponível neste serviço';im.referrerPolicy='no-referrer';im.src=serviceURL(r.url,{service:'WMS',version:'1.1.1',request:'GetLegendGraphic',layer:r.layers,format:'image/png'});d.append(im);if(!d.open)d.showModal()}
+ function renderLayers(){const host=$('ccCatalogLayers');host.replaceChildren();if(!records.length)return;host.append(node('small','Camadas adicionais · consulta; ordem dentro de WMS ou WFS. Definições das fontes predefinidas guardadas por perfil neste navegador; as camadas reabrem desligadas.')); for(const r of records){const row=node('div');row.className='layerrow';const label=node('label'),chk=node('input');chk.type='checkbox';chk.checked=r.on;chk.onchange=()=>{if(access()){r.on=chk.checked;showLayer(r)}};label.append(chk,document.createTextNode(' '+r.name));row.append(label,node('small',r.coverage||''));const op=node('input');op.type='range';op.min=0;op.max=100;op.value=Math.round(r.opacity*100);const ol=node('label','Opacidade ');ol.append(op);op.oninput=()=>{if(access()){r.opacity=Number(op.value)/100;const l=visible.get(r.id);if(l?.setOpacity)l.setOpacity(r.opacity);else if(l?.setStyle)l.setStyle({opacity:r.opacity,fillOpacity:r.opacity*.35});storeDefs()}};row.append(ol);const tools=node('div');tools.className='ccTools';tools.append(button('↑',()=>move(r,1)),button('↓',()=>move(r,-1)),button('Remover',()=>remove(r)));if(r.kind==='wms')tools.append(button('Legenda WMS',()=>legend(r)));else{tools.append(button('Atualizar WFS',()=>refreshWFS(r)),button('Zoom',()=>{const l=L.geoJSON(r.data),b=l.getBounds();if(b.isValid())map.fitBounds(b);else msg('Sem elementos consultados.')}),button('Atributos',()=>attrs(r)),button('GeoJSON',()=>exportLayer(r)));row.append(node('small',r.data.features.length+' elementos consultados (extensão da última consulta)'))}row.append(tools);host.append(row)}}
+ function attrs(r){const d=$('layerDialog'),q=node('input'),list=node('div');q.placeholder='Pesquisar atributos';let page=0;function render(){const a=r.data.features.filter(f=>JSON.stringify(f.properties).toLowerCase().includes(q.value.toLowerCase()));list.replaceChildren(node('p',a.length+' elementos; página '+(page+1)));a.slice(page*50,(page+1)*50).forEach(f=>{const det=node('details');det.append(node('summary',String(f.properties?.nome??f._sourceId??f.id)),node('pre',JSON.stringify(f.properties,null,2)));list.append(det)});list.append(button('Anterior',()=>{if(page){page--;render()}}),button('Seguinte',()=>{if((page+1)*50<a.length){page++;render()}}))}q.oninput=()=>{page=0;render()};d.replaceChildren(node('h2',r.name+' — atributos'),button('Fechar',()=>d.close()),q,list);render();if(!d.open)d.showModal()}
+ function exportLayer(r){const u=URL.createObjectURL(new Blob([JSON.stringify(r.data)],{type:'application/geo+json'})),a=node('a');a.href=u;a.download=r.name.replace(/[^\p{L}\p{N}]+/gu,'_')+'.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+ function appendCustom(d){const row=node('div');row.className='catalogRow';row.append(node('b','Adicionar serviço público WMS / WFS'));const name=node('input'),url=node('input'),kind=node('select');name.placeholder='Designação';url.placeholder='URL HTTPS do serviço';kind.append(new Option('WMS','wms'),new Option('WFS','wfs'));row.append(name,url,kind,button('Adicionar ao catálogo da sessão',()=>{const u=new URL(url.value.trim());if(u.protocol!=='https:'||u.username||u.password||[...u.searchParams.keys()].some(k=>/token|key|pass|auth|secret/i.test(k)))throw Error('Use apenas um serviço HTTPS público, sem credenciais.');if(!name.value.trim())throw Error('Indique uma designação.');cartCatalog.push([name.value.trim(),'Serviços adicionais',kind.value,u.href,'Serviço público adicionado nesta sessão; validar cobertura.']);catalogOpen()}));d.append(row)}
+const cartCatalog=[
+['INIAV · propriedades dos solos','Caracterização física','wms','https://portalgeo.iniav.pt/arcgis/services/cartografia/solos/MapServer/WMSServer','Argila validada visualmente em QGIS; restantes propriedades por validar.'],
+['DGADR · Solos Norte 1:25 000','Caracterização física','wms','https://portalgeo.dgadr.pt/server/services/Solos25KNorte/MapServer/WMSServer','Cobertura aparentemente parcial.'],
+['DGADR · Solos Norte 1:25 000','Caracterização física','wfs','https://portalgeo.dgadr.pt/server/services/Solos25KNorte/MapServer/WFSServer','Cobertura parcial; consulta limitada à extensão visível.'],
+['LNEG · geologia contínua 1:200 000','Caracterização física','wms','https://sig.lneg.pt/server/services/GeologiaUnica200k/MapServer/WMSServer','Cobertura visual municipal validada.'],
+['LNEG · hidrogeologia','Caracterização física','wms','https://sig.lneg.pt/server/services/CHP200k_vetor/MapServer/WMSServer','Folha 1 e temas validados em QGIS; restantes por verificar.'],
+['APA · cheias e inundações','Cheias e inundações','wms','https://sniambgeoogc.apambiente.pt/getogc/services/SNIAmb/Diretiva200760CE_2c/MapServer/WMSServer','Risco e perigosidade validados visualmente; consequências por verificar.'],
+['ICNF · perigosidade estrutural 2020–2030','Incêndios rurais','wms','https://si.icnf.pt/wms/perigosidade_estrutural_2020_2030','Não confundir com perigo diário RCM.'],
+['ICNF · áreas ardidas','Incêndios rurais','wms','https://si.icnf.pt/wms/areas_ardidas','Histórico; granularidade variável.'],
+['ICNF · base geográfica','Prevenção e recursos','wfs','http://si.icnf.pt/wfs/bdg','Freguesias prioritárias, locais críticos, pontos de água (cobertura parcial), sapadores; escolher camada anunciada.'],
+['Município · WFS interno','Cartografia municipal','wfs','http://srv-sig.ad.cm-vilaverde.pt/qgis_wfs/','Rede municipal; cadastro separado dos 517 hidrantes; rede viária florestal quando publicada.'],
+['Rede secundária FGC','Prevenção e recursos',null,null,'Aguarda disponibilização do programa sub-regional.'],
+['Rede viária florestal','Prevenção e recursos',null,null,'Aguarda publicação no WFS municipal.']];
+function serviceURL(base,params){let u=new URL(base);if(!['http:','https:'].includes(u.protocol))throw Error('Protocolo não suportado');for(let [k,v] of Object.entries(params))u.searchParams.set(k,v);return u.href}
+async function capabilities(entry){let [, ,kind,url]=entry;if(location.protocol==='https:'&&new URL(url).protocol!=='https:')throw Error('Serviço HTTP incompatível com a página HTTPS; requer disponibilização HTTPS autorizada');let r=await fetch(serviceURL(url,{service:kind.toUpperCase(),request:'GetCapabilities',version:kind==='wms'?'1.1.1':'2.0.0'}),{signal:AbortSignal.timeout(18000),credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw Error('HTTP '+r.status);let xml=new DOMParser().parseFromString(await r.text(),'application/xml');if(xml.querySelector('parsererror')||/Exception/i.test(xml.documentElement.localName))throw Error('Capacidades indisponíveis');let direct=(el,n)=>[...el.children].find(x=>x.localName===n);let tag=kind==='wms'?'Layer':'FeatureType';return [...xml.getElementsByTagNameNS('*',tag)].map(el=>({name:direct(el,'Name')?.textContent?.trim(),title:direct(el,'Title')?.textContent?.trim()})).filter(x=>x.name)}
+function catalogOpen(){if(!allowed())return;let d=$('layerDialog');d.replaceChildren();let h=document.createElement('h2');h.textContent='Catálogo cartográfico · fontes de consulta';let close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>d.close();let p=document.createElement('p');p.textContent='Selecione um serviço para descobrir os nomes técnicos anunciados. As camadas adicionadas ficam desligadas. Validação QGIS não equivale a validação Web. Serviços HTTP internos podem ser bloqueados pelo navegador.';let search=document.createElement('input');search.placeholder='Pesquisar serviço ou tema';search.type='search';search.oninput=()=>{for(const r of d.querySelectorAll('.catalogRow[data-source]'))r.hidden=!r.textContent.toLowerCase().includes(search.value.toLowerCase())};d.append(h,close,p,search);for(let e of cartCatalog){let row=document.createElement('div');row.className='catalogRow';row.dataset.source='1';let title=document.createElement('b');title.textContent=e[0]+' · '+(e[2]?.toUpperCase()||'Pendente');let note=document.createElement('p');note.textContent=e[1]+' · '+e[4];row.append(title,note);if(e[3]){let b=document.createElement('button');b.textContent='Descobrir camadas';b.onclick=async()=>{b.disabled=true;let status=document.createElement('p');status.textContent='A consultar…';row.append(status);try{let generation=rev;let list=await capabilities(e);if(!allowed()||generation!==rev)return;if(!list.length)throw Error('Nenhuma camada anunciada');status.textContent=list.length+' camadas anunciadas';let select=document.createElement('select');for(let x of list){let o=document.createElement('option');o.value=x.name;o.textContent=(x.title||x.name)+' ['+x.name+']';select.append(o)}let add=document.createElement('button');add.textContent='Adicionar selecionada';add.onclick=async()=>{if(!allowed()||generation!==rev)return;let name=select.value;let id='catalog:'+e[2]+':'+e[3]+':'+name;if(records.some(r=>r.id===id)){status.textContent='Já adicionada.';return}try{let r={id,name:e[0]+' · '+(list.find(x=>x.name===name).title||name),cat:e[1],kind:e[2],url:e[3],urlBase:e[3],layers:name,on:false,editable:false,opacity:.8,color:'#4c9bd2',catalog:true,coverage:e[4]};if(r.kind==='wfs'){r.data={type:'FeatureCollection',features:[]};r.wfsBase=e[3];r.wfsType=name;r.url=serviceURL(e[3],{service:'WFS',version:'2.0.0',request:'GetFeature',typeNames:name,srsName:'EPSG:4326',outputFormat:'application/json'});}await saveLayer(r);status.textContent='Adicionada, desligada.'}catch(err){status.textContent=err.message}};row.append(select,add)}catch(err){status.textContent='Não foi possível ler capacidades: '+err.message+'. Verifique CORS, HTTP e ligação no ambiente municipal.';b.disabled=false}};row.append(b)}d.append(row)}appendCustom(d);if(!d.open)d.showModal()}
+function fc(x){if(x?.type==='FeatureCollection'&&Array.isArray(x.features))return x;if(x?.type==='Feature')return {type:'FeatureCollection',features:[x]};throw Error('Formato GeoJSON inválido')}
+function walkGeom(g,fn){if(!g)return;if(g.type==='GeometryCollection'){g.geometries.forEach(x=>walkGeom(x,fn));return}function walk(a){if(!Array.isArray(a))throw Error('Geometria inválida');if(a.length&&typeof a[0]==='number'){fn(a);return}a.forEach(walk)}walk(g.coordinates)}
+function validateCoordinates(d){for(let f of fc(d).features)walkGeom(f.geometry,a=>{if(a.length<2||!Number.isFinite(a[0])||!Number.isFinite(a[1])||Math.abs(a[0])>180||Math.abs(a[1])>90)throw Error('Coordenadas fora de WGS84. Reimporte indicando o SRC correto (EPSG:3763 ou 3857), ou exporte no QGIS em EPSG:4326.')})}
+function convertGeoJSON(d){let name=String(d.crs?.properties?.name||'');let code=name.match(/(?:EPSG[:/]+|EPSG::)(\d+)$/i)?.[1];if(!code){try{validateCoordinates(d);return d}catch(e){code=prompt('Coordenadas fora de WGS84. Indique o EPSG original (3763 ou 3857). Não adivinhe o SRC.','');if(!code)throw e}}if(code==='4326'||!code){validateCoordinates(d);return d}if(!['3763','3857'].includes(code))throw Error('SRC não suportado: '+code);if(!window.proj4)throw Error('Biblioteca de transformação indisponível');proj4.defs('EPSG:3763','+proj=tmerc +lat_0=39.66825833333333 +lon_0=-8.133108333333333 +k=1 +x_0=0 +y_0=0 +ellps=GRS80 +units=m +no_defs');for(let f of fc(d).features)walkGeom(f.geometry,a=>{let xy=proj4('EPSG:'+code,'EPSG:4326',a.slice(0,2));a[0]=xy[0];a[1]=xy[1]});delete d.crs;delete d.bbox;validateCoordinates(d);return d}
+
+function parseWfsGml(text){
+ const xml=new DOMParser().parseFromString(text,'application/xml'),root=xml.documentElement;
+ if(xml.querySelector('parsererror')||root.localName!=='FeatureCollection')throw Error('Resposta GML não é uma coleção WFS válida');
+ const gml='http://www.opengis.net/gml/3.2',geomTypes=new Set(['Point','LineString','Curve','Polygon','MultiPoint','MultiLineString','MultiCurve','MultiPolygon','MultiSurface']);
+ const desc=(e,n)=>Array.from(e.getElementsByTagNameNS(gml,n)),gchild=(e,n)=>Array.from(e.children).find(c=>c.namespaceURI===gml&&c.localName===n),allgeom=e=>Array.from(e.getElementsByTagNameNS(gml,'*')).filter(c=>geomTypes.has(c.localName));
+ function crs(e){for(let q=e;q&&q!==root;q=q.parentElement){let s=q.getAttribute('srsName');if(s)return s}return desc(root,'Envelope')[0]?.getAttribute('srsName')||''}
+ function axes(e){const c=crs(e);if(/(?:CRS:?84)$/i.test(c))return false;if(/EPSG(?::|\/|\.xml#)+(?:(?:0|6\.\d+)\/)?4326$/i.test(c))return true;throw Error('SRC GML não confirmado em CRS84/EPSG:4326: '+(c||'não indicado'))}
+ function positions(e){const a=desc(e,'posList'),b=desc(e,'pos');if(a.length>1||(!a.length&&!b.length))throw Error('Coordenadas GML não suportadas');const swap=axes(a[0]||b[0]);const numbers=n=>{const dim=Number(n.getAttribute('srsDimension')||n.parentElement?.getAttribute('srsDimension')||2);if(dim!==2)throw Error('GML com dimensão diferente de 2');const x=n.textContent.trim().split(/\s+/).map(Number);if(!x.length||x.length%2||x.some(v=>!Number.isFinite(v)))throw Error('Coordenadas GML inválidas');return x};let arr=a.length?numbers(a[0]):b.flatMap(numbers),out=[];for(let i=0;i<arr.length;i+=2){const c=swap?[arr[i+1],arr[i]]:[arr[i],arr[i+1]];if(Math.abs(c[0])>180||Math.abs(c[1])>90)throw Error('Coordenadas GML fora de WGS84');out.push(c)}return out}
+ function line(e){if(e.localName==='Curve'){const segments=gchild(e,'segments');if(!segments||!segments.children.length||Array.from(segments.children).some(x=>x.localName!=='LineStringSegment'))throw Error('Curva GML não linear; exporte via QGIS');let out=[];for(const seg of segments.children){const p=positions(seg);if(out.length&&JSON.stringify(out.at(-1))===JSON.stringify(p[0]))p.shift();out.push(...p)}if(out.length<2)throw Error('Linha inválida');return out}const out=positions(e);if(out.length<2)throw Error('Linha inválida');return out}
+ function ring(e){const r=gchild(e,'LinearRing');if(!r)throw Error('Anel GML não linear');const p=positions(r);if(p.length<4||JSON.stringify(p[0])!==JSON.stringify(p.at(-1)))throw Error('Anel GML não fechado');return p}
+ function geom(e){switch(e.localName){case 'Point':{let p=positions(e);if(p.length!==1)throw Error('Ponto GML inválido');return{type:'Point',coordinates:p[0]}}case 'LineString':case 'Curve':return{type:'LineString',coordinates:line(e)};case 'Polygon':{let ext=gchild(e,'exterior');if(!ext)throw Error('Polígono GML sem exterior');return{type:'Polygon',coordinates:[ring(ext),...Array.from(e.children).filter(x=>x.namespaceURI===gml&&x.localName==='interior').map(ring)]}}default:{const map={MultiPoint:['Point','MultiPoint'],MultiLineString:['LineString','MultiLineString'],MultiCurve:['LineString','MultiLineString'],MultiPolygon:['Polygon','MultiPolygon'],MultiSurface:['Polygon','MultiPolygon']},m=map[e.localName];if(!m)throw Error('Geometria GML não suportada');const a=allgeom(e).filter(x=>!allgeom(e).some(y=>y!==x&&y.contains(x)));if(!a.length)throw Error('Geometria múltipla GML vazia');const p=a.map(geom);if(p.some(x=>x.type!==m[0]))throw Error('Geometria múltipla GML inconsistente');return{type:m[1],coordinates:p.map(x=>x.coordinates)}}}}
+ const members=Array.from(root.children).filter(e=>e.localName==='member'||e.localName==='featureMember'),features=members.map(member=>{const e=member.firstElementChild;if(!e)throw Error('Membro GML vazio');const prop=Object.create(null);let geometry=null;for(const c of e.children){if(c.namespaceURI===gml&&c.localName==='boundedBy')continue;const g=allgeom(c).filter(x=>!allgeom(c).some(y=>y!==x&&y.contains(x)));if(c.namespaceURI===gml&&geomTypes.has(c.localName))g.unshift(c);if(g.length){if(g.length!==1||geometry)throw Error('Múltiplas geometrias GML não suportadas');geometry=geom(g[0])}else if(c.getElementsByTagNameNS(gml,'*').length){throw Error('Geometria GML não suportada')}else if(!['__proto__','constructor','prototype'].includes(c.localName))prop[c.localName]=c.textContent.trim()}return{type:'Feature',id:e.getAttributeNS(gml,'id')||null,properties:prop,geometry}});
+ const count=root.getAttribute('numberMatched'),ret=root.getAttribute('numberReturned');if(ret!==null&&Number(ret)!==features.length)throw Error('Contagem GML inconsistente');if(!members.length&&root.children.length&&Array.from(root.children).some(x=>!['boundedBy','truncatedResponse'].includes(x.localName)))throw Error('Formato de membros GML não suportado');
+ return{type:'FeatureCollection',features,numberMatched:count!==null&&/^\d+$/.test(count)?Number(count):undefined};
+}
+async function readWfsPage(url){
+ const request=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000),credentials:'omit',referrerPolicy:'no-referrer'});return {ok:r.ok,status:r.status,text:await r.text()}};
+ const a=await request(url);if(a.ok){try{const d=JSON.parse(a.text);if(Array.isArray(d.features))return d}catch(e){}try{return parseWfsGml(a.text)}catch(e){if(!/Exception/i.test(a.text.slice(0,2000)))throw e}}
+ else if(![400,406,415,422,500].includes(a.status))throw Error('HTTP '+a.status);
+ const u=new URL(url);u.searchParams.set('outputFormat','application/gml+xml; version=3.2');const b=await request(u.href);if(!b.ok)throw Error('WFS: JSON e GML indisponíveis (HTTP '+b.status+')');return parseWfsGml(b.text);
+}
+
+function stableWfs(d,old){let lookup=new Map((old?.features||[]).filter(f=>f._sourceId!=null).map(f=>[String(f._sourceId),f.id]));let seen=new Set();for(let f of d.features){let source=f.id??f.properties?.gml_id??f.properties?.OBJECTID??f.properties?.objectid??f.properties?.fid??f.properties?.FID;let key=source==null?null:String(source);if(key!==null&&seen.has(key))throw Error('Identificadores WFS repetidos');if(key!==null){seen.add(key);f._sourceId=key}f.id=key!==null&&lookup.has(key)?lookup.get(key):uid();f.properties=f.properties||{}}validateCoordinates(d);return d}
+async function refreshWFS(r){const generation=rev;try{let data;if(r.wfsBase){let b=map.getBounds(),bbox=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(',')+',urn:ogc:def:crs:OGC::CRS84';let features=[],start=0,limit=500,total=null;while(true){let url=serviceURL(r.wfsBase,{service:'WFS',version:'2.0.0',request:'GetFeature',typeNames:r.wfsType,srsName:'urn:ogc:def:crs:OGC::CRS84',outputFormat:'application/json',bbox,count:limit,startIndex:start});let d=await readWfsPage(url);if(!Array.isArray(d.features))throw Error('Formato WFS inválido');let n=d.features.length;let reported=Number(d.numberMatched??d.totalFeatures);if(Number.isFinite(reported))total=reported;features.push(...d.features);if(features.length>20000)throw Error('Extensão demasiado ampla. Aproxime o mapa.');if(total!==null&&features.length>=total){if(features.length!==total)throw Error('Contagem WFS inconsistente');break}if(n===0){if(total!==null&&features.length!==total)throw Error('WFS incompleto');break}if(n<limit&&total===null)throw Error('Não foi possível confirmar completude WFS; reduza a extensão ou utilize QGIS.');start+=n;if(start>=20000)throw Error('Limite de consulta atingido; aproxime o mapa.')}data={type:'FeatureCollection',features};}else{let d=await get(r.url);if(!Array.isArray(d.features))throw Error('Formato WFS inválido');let n=Number(d.numberMatched??d.totalFeatures);if(Number.isFinite(n)&&n>d.features.length)throw Error('Resposta WFS parcial. Use catálogo ou consulta limitada.');data=convertGeoJSON(d)}let next=stableWfs(data,r.data);if(generation!==rev||!allowed()||!records.some(x=>x.id===r.id))return;await saveLayer({...r,data:next});msg('WFS consultado: '+r.name+' · '+next.features.length+' elementos'+(r.wfsBase?' na extensão consultada.':' · completude depende da resposta do servidor.'))}catch(e){err(e)}}
+
+ const baseCatalog=cartCatalog.length;
+ $('btnCam').addEventListener('click',()=>{if(allowed())access()});
+ $('ccCatalogOpen').onclick=()=>{if(access())catalogOpen()};
+ setInterval(()=>{if(!allowed()||session&&session!==AUTH.s.t){if(session||records.length||$('layerDialog').open){clean()}}},1000);
+ window.addEventListener('pagehide',()=>{clean()});
+})();
+
+
+function ccomLimparConsulta(){try{pcLimpar();if(typeof ALERTA!=='undefined'){ALERTA.itens=[];$('alertaItens').replaceChildren();$('alertaOv').classList.remove('on')}if(typeof REL7!=='undefined'){REL7.dados=null;REL7.lido=0;REL7.erro=''}if(typeof IFP7!=='undefined'){IFP7.dados=null;IFP7.lido=0;IFP7.erro=''}catDemoLimpar();if($('catDialog').open)$('catDialog').close()}catch(e){}}
+setInterval(()=>{if(!pcPode()&&(PC.mun||PC.reg))pcLimpar();if(!AUTH.s||AUTH.s.exp<=Date.now()||!temAcesso('contratada')){if($('catDialog').open)$('catDialog').close();if($('catDemoTable').childNodes.length)catDemoLimpar()}},1000);
 
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
