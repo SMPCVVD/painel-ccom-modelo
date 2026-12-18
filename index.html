@@ -527,7 +527,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   </div>
   <div id="relPills">
     <div class="rpil">
-      <button class="pil" id="pilDados" title="Hora da última atualização bem-sucedida dos dados" type="button"><i class="dot ok"></i><span>DADOS</span><b id="pilDadosV">--:--</b></button>
+      <button class="pil" id="pilDados" title="Estado das fontes de dados (clique para consultar)" type="button"><i class="dot load"></i><span>DADOS</span><b id="pilDadosV">--:--</b></button>
       <button class="pil" id="pilEcra" title="Manter o ecrã sempre ligado (clique para alternar)" type="button"><i class="dot" id="pilEcraD"></i><span>ECRÃ</span><b id="pilEcraV">…</b></button>
       <button class="pil" id="pilSom" title="Som nos alertas (clique para ligar/desligar; é preciso ter clicado na página uma vez)" type="button"><i class="dot" id="pilSomD"></i><span>SOM</span><b id="pilSomV">…</b></button>
     </div>
@@ -734,6 +734,10 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
   <div class="ctl"><a href="https://pinpoint.iclimateadviser.com/previsao?latitude=41.65&amp;longitude=-8.43" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600">Abrir CAT Weather (autenticação na plataforma)</a><label>Carregar previsão local: <input type="file" id="catDemoFile" accept=".json,application/json"></label><button type="button" id="catDemoClear">Limpar</button></div>
   <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Integração automática por confirmar. Ponderação prevista: 75% CAT Weather / 25% modelos, ainda não aplicada. Avisos IPMA independentes.</div><p class="aviso-geral">Configuração prevista após validação: 75% CAT Weather / 25% consenso. Avisos oficiais IPMA independentes. Modelo Meteo-France = AROME (identificador a confirmar com fornecedor).</p><div id="catDemoTable" style="overflow-x:auto"></div></section></dialog>
 <dialog id="ccCatalogDialog" aria-label="Catálogo cartográfico"></dialog>
+<dialog id="fontesDialog" aria-label="Estado das fontes de dados" style="background:#0f172a;color:#e2e8f0;border:1px solid #405475;border-radius:10px;width:min(760px,92vw);max-height:85vh;overflow:auto;padding:16px">
+ <div class="catHead"><h2>Estado das fontes de dados</h2><button id="fontesFechar" type="button">Fechar ×</button></div>
+ <p>Estado da última consulta às fontes monitorizadas. Não confirma a validade temporal da previsão nem altera o nível de prontidão. A ausência de ocorrências não constitui uma falha.</p><div id="fontesLista" aria-live="off"></div>
+</dialog>
 <div id="ctOv" role="dialog" aria-modal="true" aria-labelledby="ctTit"><div id="ctBox">
   <div class="rh"><h3 id="ctTit">Previsão meteorológica contratada</h3><button id="ctFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
@@ -1104,7 +1108,43 @@ const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 function localNaive(d){const p=Object.fromEntries(new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`}
 const addH=(s,h)=>{const d=new Date(s+':00Z');d.setUTCHours(d.getUTCHours()+h);return d.toISOString().slice(0,16)};
 const dow=s=>DIAS[new Date(s+':00Z').getUTCDay()];
-function estado(id,cls,txt){if(cls==='ok')S.ult=new Date();$('e-'+id).className='dot '+cls;$('t-'+id).textContent=txt||''}
+// Monitor de consultas adaptado do modelo CCOM Braga. Independente do cálculo de prontidão.
+const FONTES=Object.create(null), FONTES_INICIO=Date.now();
+function fonteMarca(id,cls,txt=''){
+ const f=FONTES[id]||(FONTES[id]={ok:null,cls:'load',txt:'',inicio:Date.now()});
+ f.cls=cls; f.txt=txt;
+ if(cls==='ok'||cls==='partial')f.ok=Date.now();
+}
+function fontesEstado(agora=Date.now()){
+ const F=[['mod','Modelos meteorológicos',75],['av','Avisos IPMA',20],['ir','Meteorologia incêndios',75],['rcm','Risco incêndio IPMA',150],['rio','Caudais',240]];
+ if(pcPode())F.unshift(['ifp','PROCIV / ANEPC',5]);
+ return F.map(([id,nome,max])=>{
+  const f=FONTES[id],ok=f?.ok??null;
+  const idade=(agora-(ok??f?.inicio??FONTES_INICIO))/60000;
+  const cls=f?.cls==='err'||idade>max?'err':!ok||f?.cls==='partial'||f?.cls==='load'?'load':'ok';
+  const situacao=idade>max?'Sem atualização recente':f?.cls==='err'?'Consulta falhou':f?.cls==='partial'?'Dados parciais':f?.cls==='load'||!ok?'A aguardar consulta':'Consulta concluída';
+  return {id,nome,ok,cls,situacao,txt:f?.txt||''};
+ });
+}
+function pilDadosMarca(){
+ const L=fontesEstado(),e=L.filter(x=>x.cls==='err'),a=L.filter(x=>x.cls==='load');
+ const cls=e.length?'err':a.length?'load':'ok',b=$('pilDados');
+ b.querySelector('.dot').className='dot '+cls;
+ $('pilDadosV').textContent=e.length?'Falha '+e.length:a.length?'A verificar':'OK';
+ b.title='Consultar estado das fontes (última consulta, não data de emissão)\n'+L.map(x=>x.nome+': '+x.situacao).join('\n');
+ const d=$('fontesDialog');if(d.open)fontesRender(L);
+}
+function fontesRender(L){
+ const host=$('fontesLista');host.replaceChildren();
+ for(const x of L){
+  const row=document.createElement('p'),dot=document.createElement('i'),b=document.createElement('b');
+  dot.className='dot '+x.cls;b.textContent=x.nome+': '+x.situacao;
+  row.append(dot,' ',b,' · '+(x.ok?'Última consulta com dados: '+fmtDH(new Date(x.ok)):'Sem consulta com dados'),x.txt?' · '+x.txt:'');host.append(row);
+ }
+}
+$('pilDados').onclick=()=>{fontesRender(fontesEstado());$('fontesDialog').showModal()};
+$('fontesFechar').onclick=()=>$('fontesDialog').close();
+function estado(id,cls,txt){fonteMarca(id,cls,txt);if(cls==='ok')S.ult=new Date();$('e-'+id).className='dot '+cls;$('t-'+id).textContent=txt||''}
 async function getJSON(url,ms=40000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 
 
@@ -1434,8 +1474,8 @@ async function carregarIR(){
   const [la,lo]=CFG.PONTOS[IR.ponto]||CFG.PONTOS[PP];
   try{
     IR.d=await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,pressure_msl,precipitation,weather_code&past_days=15&forecast_days=4&wind_speed_unit=kmh&timezone=${TZ}`,30000);
-    desenharIR();try{if(S.calc&&S.blocos.length)desenharTudo()}catch(e){} // a chuva dos 7 dias anteriores entra no semáforo
-  }catch(e){$('irAgora').innerHTML=`<div class="vazio">Sem dados (${esc(e.message)}). Nova tentativa na próxima atualização.</div>`}
+    desenharIR();fonteMarca('ir','ok');try{if(S.calc&&S.blocos.length)desenharTudo()}catch(e){} // a chuva dos 7 dias anteriores entra no semáforo
+  }catch(e){fonteMarca('ir','err');$('irAgora').innerHTML=`<div class="vazio">Sem dados (${esc(e.message)}). Nova tentativa na próxima atualização.</div>`}
 }
 function desenharIR(){
   const d=IR.d;if(!d)return;const c=d.current||{},h=d.hourly,t=h.time;
@@ -1472,7 +1512,8 @@ async function carregarRCM(){
     const cel=(j,rot)=>{const v=j.local&&j.local[MUN.dico]&&j.local[MUN.dico].data.rcm,n=RCM_NIV[v];
       return n?`<span class="rl">${rot} (${j.dataPrev.slice(8,10)}/${j.dataPrev.slice(5,7)})</span><span class="rc" style="background:${n[1]}${v===5?';color:#fff':''}">${n[0]}</span>`:`<span class="rl">${rot}: sem dados</span>`};
     $('irRcm').innerHTML=`<b>Risco de incêndio rural (IPMA) · concelho ${MUN.de} ${esc(NM)}:</b> ${cel(r[0],'hoje')} ${cel(r[1],'amanhã')} <span class="rl">· emitido ${esc(String(r[0].fileDate||'').slice(8,10)+'/'+String(r[0].fileDate||'').slice(5,7)+' '+String(r[0].fileDate||'').slice(11,16))}</span>`;
-  }catch(e){$('irRcm').innerHTML=`<span class="rl">Risco de incêndio rural (IPMA): sem dados (${esc(e.message)}).</span>`}
+    fonteMarca('rcm',IR.rcm.every(v=>RCM_NIV[v])?'ok':IR.rcm.some(v=>RCM_NIV[v])?'partial':'err');
+  }catch(e){fonteMarca('rcm','err');$('irRcm').innerHTML=`<span class="rl">Risco de incêndio rural (IPMA): sem dados (${esc(e.message)}).</span>`}
 }
 $('irPonto').innerHTML=Object.keys(CFG.PONTOS).map(n=>`<option>${esc(n)}</option>`).join('');
 $('irPonto').onchange=e=>{IR.ponto=e.target.value;carregarIR()};
@@ -1846,7 +1887,7 @@ function relogioPainel(){const d=new Date(),f=o=>new Intl.DateTimeFormat('pt-PT'
   $('hhH').textContent=f({hour:'2-digit',hourCycle:'h23'});$('hhM').textContent=f({minute:'2-digit'}).padStart(2,'0');const sg=f({second:'2-digit'}).padStart(2,'0');$('hhS').textContent=sg;$('hhC').classList.toggle('off',+sg%2===1);
   $('calMes').textContent=f({month:'short'}).replace('.','').toUpperCase();$('calDia').textContent=f({day:'numeric'});
   $('dSem').textContent=f({weekday:'long'}).toUpperCase()+' \u2022 '+f({year:'numeric'});
-  $('pilDadosV').textContent=S.ult?fmtHM(S.ult):'--:--'}
+  pilDadosMarca()}
 setInterval(relogioPainel,1000);
 /* ecrã sempre ligado + som */
 let WL=null;const LS=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}};
@@ -2043,6 +2084,7 @@ async function carregarModelos(){
   S.modelos=out;S.blocos=blocos;carregarGrelha();
   const nOK=Object.values(out.pontos[PP]||{}).length;
   estado('mod',nOK>=4?'ok':(nOK?'load':'err'),nOK?`${nOK}/6 modelos · ${fmtHM(out.gerado)}`:'sem dados');
+  if(nOK>0&&nOK<CFG.MODELOS.length)fonteMarca('mod','partial',nOK+'/'+CFG.MODELOS.length+' modelos no ponto principal');
   calcular();desenharTudo();
 }
 const frac=(l,f)=>l.length?l.filter(f).length/l.length:0;
@@ -2215,7 +2257,7 @@ function freguesiaDe(o){ // usa a da plataforma; se vier vazia, deduz pelas coor
 const PC={ambito:'concelho',mun:null,reg:null,munEstado:'aguardar',regEstado:'aguardar',seq:0,categoria:'all',estado:'all'};
 const PC_CONCELHOS=['amares','barcelos','braga','esposende','terras de bouro','vila verde'];
 function pcPode(){return !!(AUTH.s&&AUTH.s.exp>Date.now()&&temAcesso('ifprotec'));}
-function pcLimpar(){PC.seq++;PC.mun=null;PC.reg=null;PC.munEstado='aguardar';PC.regEstado='aguardar';S.ifp=[];S.ifpHist=null;S.ifpRes=null;try{ifpVistas=null}catch(e){};try{desenharIfp();desenharKpis()}catch(e){}}
+function pcLimpar(){delete FONTES.ifp;PC.seq++;PC.mun=null;PC.reg=null;PC.munEstado='aguardar';PC.regEstado='aguardar';S.ifp=[];S.ifpHist=null;S.ifpRes=null;try{ifpVistas=null}catch(e){};try{desenharIfp();desenharKpis()}catch(e){}}
 function pcValidar(j,ambito){
  const i=x=>Number.isSafeInteger(x)&&x>=0;
  if(!j||j.erro||j.fonte!=='PROCIV / ANEPC'||j.ambito!==ambito||!Number.isFinite(Date.parse(j.atualizado))||!i(j.total)||!i(j.outras)||!i(j.emCurso)||!i(j.encerradas)||!Array.isArray(j.ocorrencias)||!Array.isArray(j.hist)||j.total!==j.ocorrencias.length+j.hist.length+j.outras||j.emCurso+j.encerradas!==j.total||j.emCurso<j.ocorrencias.length||j.encerradas<j.hist.length)return false;
@@ -2224,6 +2266,7 @@ function pcValidar(j,ambito){
 }
 async function carregarIfp(){
  if(!pcPode()){pcLimpar();return;}
+ if(!FONTES.ifp)fonteMarca('ifp','load');
  const t=AUTH.s.t,seq=++PC.seq,alvo=PC.ambito;
  const atual=()=>seq===PC.seq&&pcPode()&&AUTH.s.t===t;
  const ler=async a=>{
@@ -2239,6 +2282,7 @@ async function carregarIfp(){
  const m=PC.mun;S.ifp=m?m.ocorrencias.slice():[];S.ifpHist=m?m.hist.slice():null;S.ifpRes=m?{api:m.api,total:m.total,outras:m.outras,enc:m.encerradas,emCurso:m.emCurso,porFreg:m.outrasPorFreguesia||{},atualizado:m.atualizado}:null;
  const d=alvo==='cavado'?PC.reg:PC.mun;
  estado('ifp',d?'ok':'err',d?fmtHM(new Date(d.atualizado)):'indisponível');
+ if(d&&!m)fonteMarca('ifp','partial','Consulta municipal indisponível');
  desenharIfp();desenharKpis();if(PC.mun)try{verificarNovasIfp()}catch(e){}try{eqQuadro()}catch(e){}
 }
 function diaOc(o){ // '' se for de hoje; 'ontem' ou 'dd/mm' se for de outro dia
@@ -4531,8 +4575,12 @@ document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files
  }
  function bindCatalogFeature(layer,title,properties){
   layer.on('click',ev=>{
-   // Evitar também os eventos de clique propagados à instância Leaflet.
    L.DomEvent.stopPropagation(ev);
+   openCatalogFeature(layer,title,properties);
+  });
+  layer.on('remove',()=>{if(selectedFeature===layer)closeCatalogFeature()});
+ }
+ function openCatalogFeature(layer,title,properties){
    if(!allowed()||session!==AUTH.s.t){closeCatalogFeature();return}
    closeCatalogFeature();
    const panel=node('section'),header=node('div'),heading=node('strong',title),body=node('dl'),close=node('button','Fechar ×');
@@ -4550,8 +4598,6 @@ document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files
    // O painel fica FORA de #mapa: não recebe os gestos de navegação do Leaflet.
    $('mapaWrap').append(panel);featurePanel=panel;selectedFeature=layer;
    close.focus({preventScroll:true});
-  });
-  layer.on('remove',()=>{if(selectedFeature===layer)closeCatalogFeature()});
  }
  function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>bindCatalogFeature(layer,r.name,f.properties)})}l.addTo(map);visible.set(r.id,l)}
  async function saveLayer(r){if(!allowed()||session!==AUTH.s.t)throw Error('Sessão alterada');const i=records.findIndex(x=>x.id===r.id);if(i<0){if(records.length>=30)throw Error('Limite de 30 camadas adicionais por sessão');r.pid=uid();records.push(r)}else{r.pid=records[i].pid;records[i]=r}renderLayers();showLayer(r);order();storeDefs()}
@@ -4567,7 +4613,39 @@ document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files
 const status=node('small',r.busy?'A consultar a área visível…':r.failure?'Erro WFS: '+r.failure+(r.queried?' · Mantida a consulta anterior ('+count+').':''):!r.queried?'Por consultar · ative a camada ou use Atualizar WFS.':count?count+' elementos na última área consultada.':'Consulta concluída · 0 elementos na área consultada.');
 status.setAttribute('role','status');row.append(status);
 for(const b of Array.from(tools.children).slice(3))b.disabled=r.busy===true||(b.textContent!=='Atualizar WFS'&&!count)}row.append(tools);host.append(row)}}
- function attrs(r){const d=$('layerDialog'),q=node('input'),list=node('div');q.placeholder='Pesquisar atributos';let page=0;function render(){const a=r.data.features.filter(f=>JSON.stringify(f.properties).toLowerCase().includes(q.value.toLowerCase()));list.replaceChildren(node('p',a.length+' elementos; página '+(page+1)));a.slice(page*50,(page+1)*50).forEach(f=>{const det=node('details');det.append(node('summary',String(f.properties?.nome??f._sourceId??f.id)),node('pre',JSON.stringify(f.properties,null,2)));list.append(det)});list.append(button('Anterior',()=>{if(page){page--;render()}}),button('Seguinte',()=>{if((page+1)*50<a.length){page++;render()}}))}q.oninput=()=>{page=0;render()};d.replaceChildren(node('h2',r.name+' — atributos'),button('Fechar',()=>d.close()),q,list);render();if(!d.open)d.showModal()}
+ // Pesquisa e localização explícita de elementos, adaptada do Cávado Operacional.
+ function locateAttribute(r,f){
+  if(!records.includes(r)||!r.data.features.includes(f))throw Error('Consulta alterada; reabra os atributos.');
+  const bounds=L.geoJSON(f).getBounds();
+  if(!bounds.isValid())throw Error('Elemento sem geometria localizável.');
+  if(!r.on){r.on=true;showLayer(r);renderLayers()}
+  let target=null;visible.get(r.id)?.eachLayer(l=>{if(l.feature===f)target=l});
+  $('layerDialog').close();
+  map.fitBounds(bounds,{maxZoom:17,padding:[25,25]});
+  if(target)openCatalogFeature(target,r.name,f.properties);
+ }
+ function attrs(r){
+  const d=$('layerDialog'),q=node('input'),list=node('div'),header=node('div');
+  q.placeholder='Pesquisar atributos';q.type='search';let page=0;
+  function render(){
+   const term=q.value.trim().toLocaleLowerCase('pt-PT');
+   const a=r.data.features.filter(f=>JSON.stringify(f.properties||{}).toLocaleLowerCase('pt-PT').includes(term));
+   const pages=Math.max(1,Math.ceil(a.length/50));page=Math.min(page,pages-1);
+   const prev=button('Anterior',()=>{page--;render()}),next=button('Seguinte',()=>{page++;render()});
+   prev.disabled=page===0;next.disabled=page+1>=pages;
+   list.replaceChildren(node('p',a.length+' elementos · página '+(page+1)+'/'+pages),prev,next);
+   for(const f of a.slice(page*50,(page+1)*50)){
+    const row=node('div'),det=node('details'),label=Object.entries(f.properties||{}).slice(0,4).map(([k,v])=>k+': '+String(v??'')).join(' · ');
+    row.className='catalogRow';det.append(node('summary',label||String(f._sourceId??f.id??'Elemento')),node('pre',JSON.stringify(f.properties||{},null,2)));
+    det.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';
+    const zoom=button('Localizar no mapa',()=>locateAttribute(r,f));zoom.disabled=!f.geometry;
+    row.append(det,zoom);list.append(row);
+   }
+  }
+  q.oninput=()=>{page=0;render()};header.className='ccStickyHead';
+  header.append(node('h2',r.name+' — atributos'),button('Fechar',()=>d.close()));
+  d.replaceChildren(header,q,list);render();if(!d.open)d.showModal();d.scrollTop=0;
+ }
  function exportLayer(r){const u=URL.createObjectURL(new Blob([JSON.stringify(r.data)],{type:'application/geo+json'})),a=node('a');a.href=u;a.download=r.name.replace(/[^\p{L}\p{N}]+/gu,'_')+'.geojson';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
  function appendCustom(d){const row=node('div');row.className='catalogRow';row.append(node('b','Adicionar serviço público WMS / WFS'));const name=node('input'),url=node('input'),kind=node('select');name.placeholder='Designação';url.placeholder='URL HTTPS do serviço';kind.append(new Option('WMS','wms'),new Option('WFS','wfs'));row.append(name,url,kind,button('Adicionar ao catálogo da sessão',()=>{const u=new URL(url.value.trim());if(u.protocol!=='https:'||u.username||u.password||[...u.searchParams.keys()].some(k=>/token|key|pass|auth|secret/i.test(k)))throw Error('Use apenas um serviço HTTPS público, sem credenciais.');if(!name.value.trim())throw Error('Indique uma designação.');cartCatalog.push([name.value.trim(),'Serviços adicionais',kind.value,u.href,'Serviço público adicionado nesta sessão; validar cobertura.']);catalogOpen()}));d.append(row)}
 const cartCatalog=[
@@ -4580,6 +4658,7 @@ const cartCatalog=[
 ['ICNF · perigosidade estrutural 2020–2030','Incêndios rurais','wms','https://si.icnf.pt/wms/perigosidade_estrutural_2020_2030','Não confundir com perigo diário RCM.'],
 ['ICNF · áreas ardidas','Incêndios rurais','wms','https://si.icnf.pt/wms/areas_ardidas','Histórico; granularidade variável.'],
 ['ICNF · base geográfica','Prevenção e recursos','wfs','https://si.icnf.pt/wfs/bdg','Freguesias prioritárias, locais críticos, pontos de água (cobertura parcial), sapadores; escolher camada anunciada.'],
+['ICNF · rede primária','Prevenção e recursos','wfs','https://si.icnf.pt/wfs/rede_primaria','Interesse regional; sem elementos visíveis em Vila Verde nos testes anteriores.'],
 ['Município · WFS interno','Cartografia municipal','wfs','http://srv-sig.ad.cm-vilaverde.pt/qgis_wfs/','Rede municipal; cadastro separado dos 517 hidrantes; rede viária florestal quando publicada.'],
 ['Rede secundária FGC','Prevenção e recursos',null,null,'Aguarda disponibilização do programa sub-regional.'],
 ['Rede viária florestal','Prevenção e recursos',null,null,'Aguarda publicação no WFS municipal.']];
