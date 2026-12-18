@@ -192,6 +192,13 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   .aviso{font-size:13px;padding:8px 10px}.aviso b{font-size:13.5px}
   .legenda,.aviso-geral{font-size:11.5px}.vazio{font-size:13px}
   #prevLista li{margin:3px 0}
+  .ccFeaturePopup .leaflet-popup-content{margin:14px 18px;color:#17283f}
+  .ccFeatureCard{display:flex;flex-direction:column;overflow-wrap:anywhere;white-space:normal;line-height:1.4}
+  .ccFeatureCard strong{padding:0 12px 8px 0;border-bottom:1px solid #bdcbd7;max-height:4.2em;overflow:auto;flex:none}
+  .ccFeatureCard dl{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;margin:0;padding:0 5px 0 0;display:grid;grid-template-columns:42% 58%;grid-auto-rows:max-content;align-content:start}
+  .ccFeatureCard dt,.ccFeatureCard dd{margin:0;padding:6px 4px;border-bottom:1px solid #e1e7ef;min-width:0}
+  .ccFeatureCard dt{color:#425670;background:#f2f6fa;font-weight:600}
+  .ccFeatureCard dd{white-space:pre-wrap}
   .leaflet-tooltip{font-size:13px}.leaflet-popup-content{font-size:13px}
   #alertaBox{width:94%;padding:14px}#alertaBox .it{font-size:15px}#alertaBox button{width:100%;padding:12px;font-size:16px}
   #fileGj,label:has(#fileGj){display:none}
@@ -4515,7 +4522,29 @@ document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files
  function button(text,fn){const b=node('button',text);b.type='button';b.onclick=()=>{if(access())Promise.resolve().then(fn).catch(err)};return b}
  function pane(r){const id='ccCatalog_'+r.pid;let p=map.getPane(id)||map.createPane(id);p.style.zIndex=String((r.kind==='wms'?265:310)+records.filter(x=>x.kind===r.kind).indexOf(r));return id}
  function order(){records.forEach(r=>pane(r))}
- function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>layer.bindPopup(()=>{const a=node('div');a.append(node('b',r.name));Object.entries(f.properties||{}).forEach(([k,v])=>a.append(node('p',k+': '+String(v??''))));return a})})}l.addTo(map);visible.set(r.id,l)}
+ function bindCatalogFeature(layer,title,properties){
+  const card=node('div'),heading=node('strong',title),body=node('dl');
+  card.className='ccFeatureCard';body.tabIndex=0;body.setAttribute('aria-label','Atributos de '+title);
+  const fields=Object.entries(properties||{});
+  for(const [key,value] of fields){
+   const text=value==null||value===''?'—':typeof value==='object'?JSON.stringify(value):String(value);
+   body.append(node('dt',key),node('dd',text));
+  }
+  if(!fields.length)body.append(node('dt','Atributos'),node('dd','Sem dados'));
+  card.append(heading,body);
+  L.DomEvent.disableScrollPropagation(body);
+  function fit(){
+   const size=map.getSize();
+   card.style.width=Math.max(80,Math.min(350,size.x-72))+'px';
+   card.style.maxHeight=Math.max(65,Math.min(480,size.y-112))+'px';
+  }
+  fit();
+  layer.bindPopup(()=>{fit();return card},{className:'ccFeaturePopup',minWidth:60,maxWidth:352,autoPanPaddingTopLeft:[12,16],autoPanPaddingBottomRight:[12,32]});
+  function resize(){const y=body.scrollTop;fit();layer.getPopup().update();body.scrollTop=y}
+  layer.on('popupopen',()=>{body.scrollTop=0;map.on('resize',resize)});
+  layer.on('popupclose',()=>map.off('resize',resize));
+ }
+ function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>bindCatalogFeature(layer,r.name,f.properties)})}l.addTo(map);visible.set(r.id,l)}
  async function saveLayer(r){if(!allowed()||session!==AUTH.s.t)throw Error('Sessão alterada');const i=records.findIndex(x=>x.id===r.id);if(i<0){if(records.length>=30)throw Error('Limite de 30 camadas adicionais por sessão');r.pid=uid();records.push(r)}else{r.pid=records[i].pid;records[i]=r}renderLayers();showLayer(r);order();storeDefs()}
  function remove(r){if(!confirm('Remover '+r.name+' do mapa?'))return;const l=visible.get(r.id);if(l)map.removeLayer(l);visible.delete(r.id);records=records.filter(x=>x!==r);renderLayers();order();storeDefs()}
  function move(r,d){let group=records.filter(x=>x.kind===r.kind),i=group.indexOf(r),other=group[i+d];if(!other)return;let a=records.indexOf(r),b=records.indexOf(other);[records[a],records[b]]=[records[b],records[a]];order();renderLayers();storeDefs()}
