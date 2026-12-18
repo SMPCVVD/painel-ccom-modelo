@@ -170,6 +170,15 @@ svg text{font-family:'Plus Jakarta Sans',sans-serif}
 
 /* ===== Telemóvel / aplicação instalada ===== */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+/* Ficha WFS: painel irmão do mapa, independente do Leaflet e do zoom. */
+#ccFeaturePanel{position:absolute;z-index:1002;top:80px;bottom:18px;left:8px;width:min(380px,calc(100% - 16px));box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:#17283f;border:1px solid #bdcbd7;border-radius:10px;box-shadow:0 6px 20px #0007;font-size:12px;line-height:1.4;overflow-wrap:anywhere;white-space:normal}
+#ccFeaturePanel .ccFeatureHead{flex:0 0 auto;display:flex;align-items:flex-start;gap:8px;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #bdcbd7;background:#f2f6fa;min-width:0}
+#ccFeaturePanel .ccFeatureHead strong{min-width:0;max-height:4.2em;overflow:auto;overscroll-behavior:contain}
+#ccFeaturePanel .ccFeatureHead button{flex:none;padding:4px 8px;border:1px solid #8193a6;border-radius:5px;background:#fff;color:#17283f;font:inherit;cursor:pointer}
+#ccFeaturePanel dl{flex:1 1 0;min-height:0;overflow-y:scroll;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-gutter:stable;margin:0;padding:0 4px;display:grid;grid-template-columns:42% 58%;grid-auto-rows:max-content;align-content:start}
+#ccFeaturePanel dt,#ccFeaturePanel dd{margin:0;padding:6px 4px;border-bottom:1px solid #e1e7ef;min-width:0}
+#ccFeaturePanel dt{color:#425670;background:#f2f6fa;font-weight:600}
+#ccFeaturePanel dd{white-space:pre-wrap}
 @media(max-width:720px){
   html,body{font-size:14px}
   header{padding:calc(8px + env(safe-area-inset-top)) 10px 6px;gap:4px 10px}
@@ -4509,13 +4518,42 @@ document.getElementById('catDemoFile').onchange=async e=>{const f=e.target.files
  function storeDefs(){try{if(!allowed())return;localStorage.setItem(defKey(),JSON.stringify(records.filter(known).map(r=>({name:r.name,id:r.id,kind:r.kind,urlBase:r.urlBase,layers:r.layers,cat:r.cat,opacity:r.opacity,color:r.color,coverage:r.coverage}))))}catch(e){msg('Não foi possível guardar as preferências locais.') }}
  function restoreDefs(){try{let a=JSON.parse(localStorage.getItem(defKey())||'[]');if(!Array.isArray(a))return;for(let x of a.slice(0,30)){if(!x||!known(x)||typeof x.layers!=='string'||!x.layers.trim()||x.layers.length>512||!Number.isFinite(x.opacity)||x.opacity<0||x.opacity>1)continue;const e=cartCatalog.slice(0,baseCatalog).find(e=>e[2]===x.kind&&e[3]===x.urlBase);const id='catalog:'+e[2]+':'+e[3]+':'+x.layers;if(records.some(r=>r.id===id))continue;let r={id,pid:uid(),name:e[0]+' · '+x.layers,cat:e[1],kind:e[2],url:e[3],urlBase:e[3],layers:x.layers,on:false,editable:false,opacity:x.opacity,color:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#4c9bd2',catalog:true,coverage:e[4]};if(r.kind==='wfs'){r.data={type:'FeatureCollection',features:[]};r.wfsBase=e[3];r.wfsType=x.layers;r.url=serviceURL(e[3],{service:'WFS',version:'2.0.0',request:'GetFeature',typeNames:x.layers,srsName:'EPSG:4326',outputFormat:'application/json'})}records.push(r)}renderLayers();order()}catch(e){msg('Preferências do catálogo indisponíveis.')}}
 
- function clean(){rev++;cartCatalog.splice(baseCatalog); for(const l of visible.values())map.removeLayer(l);visible.clear();records=[];session=null;$('ccCatalogLayers').replaceChildren();$('ccCatalogMsg').textContent='';if($('layerDialog').open)$('layerDialog').close();$('layerDialog').replaceChildren()}
+ function clean(){closeCatalogFeature();rev++;cartCatalog.splice(baseCatalog); for(const l of visible.values())map.removeLayer(l);visible.clear();records=[];session=null;$('ccCatalogLayers').replaceChildren();$('ccCatalogMsg').textContent='';if($('layerDialog').open)$('layerDialog').close();$('layerDialog').replaceChildren()}
  function access(){if(!allowed()){clean();return false}if(session!==AUTH.s.t){clean();session=AUTH.s.t;restoreDefs()}return true}
  function node(tag,text){const e=document.createElement(tag);if(text!=null)e.textContent=text;return e}
  function button(text,fn){const b=node('button',text);b.type='button';b.onclick=()=>{if(access())Promise.resolve().then(fn).catch(err)};return b}
  function pane(r){const id='ccCatalog_'+r.pid;let p=map.getPane(id)||map.createPane(id);p.style.zIndex=String((r.kind==='wms'?265:310)+records.filter(x=>x.kind===r.kind).indexOf(r));return id}
  function order(){records.forEach(r=>pane(r))}
- function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>layer.bindPopup(()=>{const a=node('div');a.append(node('b',r.name));Object.entries(f.properties||{}).forEach(([k,v])=>a.append(node('p',k+': '+String(v??''))));return a})})}l.addTo(map);visible.set(r.id,l)}
+ let featurePanel=null, selectedFeature=null;
+ function closeCatalogFeature(){
+  if(featurePanel)featurePanel.remove();
+  featurePanel=null;selectedFeature=null;
+ }
+ function bindCatalogFeature(layer,title,properties){
+  layer.on('click',ev=>{
+   // Evitar também os eventos de clique propagados à instância Leaflet.
+   L.DomEvent.stopPropagation(ev);
+   if(!allowed()||session!==AUTH.s.t){closeCatalogFeature();return}
+   closeCatalogFeature();
+   const panel=node('section'),header=node('div'),heading=node('strong',title),body=node('dl'),close=node('button','Fechar ×');
+   panel.id='ccFeaturePanel';panel.setAttribute('aria-label','Ficha de atributos WFS');panel.setAttribute('role','region');
+   header.className='ccFeatureHead';close.type='button';close.onclick=closeCatalogFeature;
+   body.tabIndex=0;body.setAttribute('aria-label','Atributos de '+title);
+   const fields=Object.entries(properties||{});
+   for(const [key,value] of fields){
+    const text=value==null||value===''?'—':typeof value==='object'?JSON.stringify(value):String(value);
+    body.append(node('dt',key),node('dd',text));
+   }
+   if(!fields.length)body.append(node('dt','Atributos'),node('dd','Sem dados'));
+   header.append(heading,close);panel.append(header,body);
+   panel.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeCatalogFeature()}});
+   // O painel fica FORA de #mapa: não recebe os gestos de navegação do Leaflet.
+   $('mapaWrap').append(panel);featurePanel=panel;selectedFeature=layer;
+   close.focus({preventScroll:true});
+  });
+  layer.on('remove',()=>{if(selectedFeature===layer)closeCatalogFeature()});
+ }
+ function showLayer(r){const old=visible.get(r.id);if(old){map.removeLayer(old);visible.delete(r.id)}if(!r.on||!allowed())return;const p=pane(r);let l;if(r.kind==='wms'){l=L.tileLayer.wms(r.url,{layers:r.layers,format:'image/png',transparent:true,opacity:r.opacity,version:'1.1.1',pane:p,attribution:esc(r.name)});l.on('tileerror',()=>msg('WMS indisponível: '+r.name))}else{l=L.geoJSON(r.data,{pane:p,style:()=>({color:r.color,weight:2,opacity:r.opacity,fillOpacity:r.opacity*.35}),pointToLayer:(f,ll)=>L.circleMarker(ll,{pane:p,radius:5,color:r.color,opacity:r.opacity,fillOpacity:r.opacity}),onEachFeature:(f,layer)=>bindCatalogFeature(layer,r.name,f.properties)})}l.addTo(map);visible.set(r.id,l)}
  async function saveLayer(r){if(!allowed()||session!==AUTH.s.t)throw Error('Sessão alterada');const i=records.findIndex(x=>x.id===r.id);if(i<0){if(records.length>=30)throw Error('Limite de 30 camadas adicionais por sessão');r.pid=uid();records.push(r)}else{r.pid=records[i].pid;records[i]=r}renderLayers();showLayer(r);order();storeDefs()}
  function remove(r){if(!confirm('Remover '+r.name+' do mapa?'))return;const l=visible.get(r.id);if(l)map.removeLayer(l);visible.delete(r.id);records=records.filter(x=>x!==r);renderLayers();order();storeDefs()}
  function move(r,d){let group=records.filter(x=>x.kind===r.kind),i=group.indexOf(r),other=group[i+d];if(!other)return;let a=records.indexOf(r),b=records.indexOf(other);[records[a],records[b]]=[records[b],records[a]];order();renderLayers();storeDefs()}
