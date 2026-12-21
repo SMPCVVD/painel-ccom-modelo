@@ -459,6 +459,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 #accBox input:not([type=checkbox]),#accBox select{background:#0b1220;border:1px solid #334155;color:#e2e8f0;border-radius:6px;padding:8px;font:inherit;min-height:34px;color-scheme:dark}
 #accBox button:not(#accFecha){background:#1d4ed8;color:#fff;border:1px solid transparent;border-radius:6px;padding:8px 11px;font:inherit;cursor:pointer}#accBox button.sec{background:#334155}#accBox button:disabled{opacity:.45;cursor:not-allowed}
 #accBox .rb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#accTab tr:hover td{background:#1e293b}#accTab tr.sel td{background:#1e3a58}#accMsg{color:#cbd5e1;min-height:1em;font-size:12px}#accPerfilNota{color:#94a3b8;font-size:11px}
+#accPerm{display:grid;gap:6px;max-height:340px;overflow:auto;padding-right:2px}#accPerm label{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:8px}#accPerm label span{line-height:1.3}
+#bfConsultaDialog,#histConsultaDialog{background:#0f172a;color:#e2e8f0;border:1px solid #405475;border-radius:10px;width:min(960px,94vw);max-height:85vh;overflow:auto;padding:16px;box-shadow:0 12px 40px #0009;color-scheme:dark}#bfConsultaDialog::backdrop,#histConsultaDialog::backdrop{background:#0009}.permConsultaCab{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:#0f172a;padding:8px 0;z-index:1}.permConsultaCorpo{display:grid;gap:8px;white-space:pre-wrap;overflow-wrap:anywhere}.permConsultaCorpo h4{margin:8px 0 2px;color:#93c5fd}.permConsultaCorpo p{margin:0 0 6px}
 #accPw{display:none;background:#052e16;border:1px solid #16a34a;border-radius:8px;padding:10px;font-size:13px}#accPw code{font-size:17px;letter-spacing:1px;user-select:all;color:#bbf7d0}
 @media(max-width:760px){#accBox .accG{grid-template-columns:1fr}#accBox .accL{border-right:0;border-bottom:1px solid #334155}}
 #usrOv.obriga{z-index:10002}#usrOv.obriga #usrFecha{display:none}
@@ -500,11 +502,12 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
       <label>Perfil de acesso<select id="accPerfil"></select></label><div id="accPerfilNota"></div>
       <label class="ck"><input type="checkbox" id="accAdmin"> Administrador (gere contas e palavras-passe)</label>
       <label class="ck"><input type="checkbox" id="accAtivo" checked> Conta ativa</label>
+      <fieldset><legend>Permissões pessoais</legend><div class="rn" id="accPermNota">Herdar mantém a regra do perfil. Os módulos não listados conservam as regras atuais.</div><div id="accPerm"></div></fieldset>
       <div class="rb"><button id="accGrava" type="button">Gravar</button> <button class="sec" id="accRepor" type="button">Gerar nova palavra-passe</button></div>
       <div id="accPw"></div>
       <div id="accMsg" role="status"></div></fieldset>
       <p class="rn">A palavra-passe provisória fica gravada quando é apresentada. Não é necessário voltar a gravar. Copie-a e entregue-a pessoalmente; o titular escolhe a sua no primeiro acesso. Desativar uma conta termina de imediato as sessões dela.</p>
-      <p class="rn">As permissões dos módulos continuam definidas pelo perfil. Desative contas em vez de as apagar.</p></div>
+      <p class="rn">A gestão está limitada ao perfil de origem. A alteração de permissões termina as sessões dessa conta. Desative contas em vez de as apagar.</p></div>
   </div></div></div>
 <div id="eqOv" role="dialog" aria-modal="true" aria-labelledby="eqTit"><div id="eqBox">
   <div class="rh"><h3 id="eqTit">Equipas SMPC no terreno</h3><span><button class="sec" id="eqSess" type="button">&#128100; <span id="eqSessNome"></span></button><button id="eqFecha" title="Fechar (Esc)" type="button">×</button></span></div>
@@ -543,6 +546,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     <button class="btnRel" id="btnRel" data-mod="relatorio" title="Gerar relatório de apoio à decisão (PDF e email)">Relatório</button>
     <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
     <button class="btnRel semAcesso" id="btnVp" data-mod="relatorio" title="Relatório semanal de atividade do SMPC para o executivo municipal, com fotos (só CorMPC e SMPC)" style="background:#7c2d12">Relatório executivo</button>
+    <button class="btnRel semAcesso" id="btnHistConsulta" style="background:#334155">Histórico</button>
     <button class="btnRel semAcesso" id="btnProg" title="Planeamento das atividades do SMPC (CorMPC, SMPC e dirigentes)" style="background:#065f46">Planeamento</button>
     <button class="btnRel semAcesso" id="btnSi" title="Situações em acompanhamento pelo SMPC (movimentos de massa, estruturas em risco…): ficha, mapa, ações, diário e anexos" style="background:#9a3412">Situações</button>
     <button class="btnRel semAcesso" id="btnBf" title="Briefing semanal SMPC: reunião de segunda-feira com os dirigentes (CorMPC e dirigentes)" style="background:#4c1d95">Briefing semanal</button>
@@ -762,6 +766,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </div>
   </div>
 </div></div>
+<dialog id="bfConsultaDialog" aria-label="Consulta do briefing semanal"><div class="permConsultaCab"><b>Briefing semanal · Consulta</b><button type="button" id="bfConsultaFecha">Fechar ×</button></div><div class="rb"><label>Segunda-feira <input type="date" id="bfConsultaData"></label><button id="bfConsultaAbrir" type="button">Consultar</button></div><p class="rn" id="bfConsultaMsg" role="status"></p><div id="bfConsultaDados" class="permConsultaCorpo"></div></dialog>
+<dialog id="histConsultaDialog" aria-label="Consulta do histórico municipal"><div class="permConsultaCab"><b>Histórico municipal · Consulta</b><button type="button" id="histConsultaFecha">Fechar ×</button></div><div class="rb"><label>De <input type="datetime-local" id="histConsultaDe"></label><label>Até <input type="datetime-local" id="histConsultaAte"></label><button id="histConsultaAbrir" type="button">Consultar</button></div><p class="rn">Observações registadas; não constituem um arquivo integral nem confirmam ausência de ocorrências. Mostram-se registos com detalhe público e totais das restantes.</p><p class="rn" id="histConsultaMsg" role="status"></p><div id="histConsultaDados" class="permConsultaCorpo"></div></dialog>
 <dialog id="catDialog" aria-label="Previsão territorial CAT Weather"><div class="catHead"><b>Previsão contratada · CAT Weather</b><button type="button" id="catFecha">Fechar ×</button></div><section class="card demo-cat" id="catDemo"><h2>Previsão territorial · iClimateAdviser / CAT Weather <span class="nota">Consulta de apoio · não altera o motor de risco</span></h2>
   <div class="ctl"><a href="https://pinpoint.iclimateadviser.com/previsao?latitude=41.65&amp;longitude=-8.43" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;font-weight:600">Abrir CAT Weather (autenticação na plataforma)</a><label>Carregar previsão local: <input type="file" id="catDemoFile" accept=".json,application/json"></label><button type="button" id="catDemoClear">Limpar</button></div>
   <div id="catDemoInfo" class="aviso-geral">Ligação à plataforma disponível. Sem previsão local carregada. Integração automática por confirmar. Ponderação prevista: 75% CAT Weather / 25% modelos, ainda não aplicada. Avisos IPMA independentes.</div><p class="aviso-geral">Configuração prevista após validação: 75% CAT Weather / 25% consenso. Avisos oficiais IPMA independentes. Modelo Meteo-France = AROME (identificador a confirmar com fornecedor).</p><div id="catDemoTable" style="overflow-x:auto"></div></section></dialog>
@@ -926,7 +932,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
     </div>
     <div class="rp" style="padding:10px 14px;overflow:auto;display:grid;gap:6px;align-content:start">
       <div class="rb"><button id="pgAnt" class="sec">◀ Semana anterior</button><b id="pgSemTxt" style="font-size:13px;color:#e2e8f0"></b><button id="pgSeg" class="sec">Semana seguinte ▶</button></div>
-      <p class="rn">Carregue numa atividade para a alterar. A semana seguinte entra no relatório VP em "Serviços programados"; as realizadas entram nos trabalhos da semana.</p>
+      <p class="rn">Carregue numa atividade para consultar a ficha. A alteração só está disponível em modo de gestão. A semana seguinte entra no relatório VP em "Serviços programados"; as realizadas entram nos trabalhos da semana.</p>
       <div id="pgLista"></div>
     </div>
   </div>
@@ -1191,12 +1197,13 @@ const AUTH={s:null};
 try{AUTH.s=JSON.parse(localStorage.getItem('smpc_sessao')||'null');if(AUTH.s&&(!(AUTH.s.exp>Date.now())||!AUTH.s.utilizador||AUTH.s.mudar))AUTH.s=null}catch(e){AUTH.s=null}
 function temAcesso(m){if((m==='ifprotec'&&MUN.modulos.ocorrencias===false)||(m==='equipas'&&MUN.modulos.equipas===false))return false;const s=AUTH.s;return !!(s&&((s.ver||[]).includes(m)||(s.editar||[]).includes(m)))}
 function perfilConsulta(){return ['EXECUTIVO','COLABORADOR'].includes(AUTH.s?.id)}
+function nivelModulo(m){const s=AUTH.s;if(!s||!(s.exp>Date.now()))return 0;const mapa={planeamento:'planeamento',situacoes:'situacoes',reuniao:'briefing',equipas:'equipas',gelo:'gelo',historico:'ocorrencias'};if(mapa[m]&&MUN.modulos[mapa[m]]===false)return 0;return Number(s.niveis?.[m])||0}
 function podeEditar(m){const s=AUTH.s;return !!(s&&(s.editar||[]).includes(m))}
-function sessaoGuarda(r){if(AUTH.s&&AUTH.s.t!==r.t)try{ccomLimparConsulta()}catch(e){};AUTH.s={t:r.t,exp:r.exp,id:r.id,utilizador:r.utilizador||r.id,arranque:!!r.arranque,nome:r.nome,ver:r.ver||[],editar:r.editar||[],admin:!!r.admin};try{localStorage.setItem('smpc_sessao',JSON.stringify(AUTH.s))}catch(e){}}
+function sessaoGuarda(r){if(AUTH.s&&AUTH.s.t!==r.t)try{ccomLimparConsulta()}catch(e){};AUTH.s={t:r.t,exp:r.exp,id:r.id,utilizador:r.utilizador||r.id,arranque:!!r.arranque,nome:r.nome,ver:r.ver||[],editar:r.editar||[],niveis:r.niveis||{},admin:!!r.admin};try{localStorage.setItem('smpc_sessao',JSON.stringify(AUTH.s))}catch(e){}}
 function aplicarPerfil(){
   document.querySelectorAll('[data-mod]').forEach(el=>el.classList.toggle('semAcesso',!temAcesso(el.dataset.mod)));
   try{$('btnBR').classList.toggle('semAcesso',!(AUTH.s&&AUTH.s.admin))}catch(e){}
-  try{const consulta=perfilConsulta();$('chkGelo').closest('label').classList.toggle('semAcesso',consulta);if(consulta){$('btnPos').classList.add('semAcesso');$('faixaAnepc').classList.toggle('semAcesso',AUTH.s.id==='COLABORADOR');$('cardGelo').classList.add('semAcesso');$('chkGelo').checked=false;if($('chkGelo').onchange)$('chkGelo').onchange();}}catch(e){}
+  try{const consulta=perfilConsulta(),gelo=nivelModulo('gelo')>=1;$('chkGelo').closest('label').classList.toggle('semAcesso',!gelo);$('cardGelo').classList.toggle('semAcesso',!gelo);if(!gelo){$('chkGelo').checked=false;if($('chkGelo').onchange)$('chkGelo').onchange();}if(consulta){$('btnPos').classList.add('semAcesso');$('faixaAnepc').classList.toggle('semAcesso',AUTH.s.id==='COLABORADOR');}}catch(e){}
   try{rpMarcaBotoes()}catch(e){}
   try{eqAplicar()}catch(e){}
   setTimeout(()=>{try{temaMarca()}catch(e){}},0);
@@ -1209,10 +1216,10 @@ function aplicarPerfil(){
 async function authPost(o){
   if(!CFG.IFPROTEC)throw new Error('Ligação ao servidor por configurar.');
   const r=await fetch(CFG.IFPROTEC,{method:'POST',body:JSON.stringify(o),redirect:'follow'});
-  if(!r.ok)throw new Error('HTTP '+r.status);return await r.json();
+  if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j?.erro==='sessao'&&o.t&&AUTH.s?.t===o.t)sessaoExpirada();return j;
 }
 function loginMostra(msg){$('loginOv').classList.add('on');$('lgMsg').textContent=msg||'';setTimeout(()=>{try{if(!PWM&&$('loginOv').classList.contains('on'))$('lgU').focus()}catch(e){}},50)}
-function sessaoExpirada(){AUTH.s=null;PWM=null;try{usrLimpa();accFecha();$('usrOv').classList.remove('on','obriga')}catch(e){};try{ccomLimparConsulta()}catch(e){};try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.')}
+function sessaoExpirada(){const recarregar=!!AUTH.s;AUTH.s=null;PWM=null;try{usrLimpa();accFecha();$('usrOv').classList.remove('on','obriga')}catch(e){};try{ccomLimparConsulta()}catch(e){};try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.');if(recarregar)location.reload()}
 $('loginBox').onsubmit=async ev=>{
   ev.preventDefault();const b=$('lgOk');b.disabled=true;b.textContent='A entrar…';$('lgMsg').textContent='';
   try{
@@ -1249,7 +1256,7 @@ $('usrPwP').onclick=async()=>{
   aplicarPerfil();carregarIfp();barrCarregar();
  }catch(e){m.textContent='Sem ligação ao servidor.'}finally{b.disabled=false}
 };
-const CTA={contas:[],perfis:[],sel:null,eu:'',ocupado:false};
+const CTA={contas:[],perfis:[],modulos:[],sel:null,eu:'',ocupado:false};
 function accLimpaPw(){$('accPw').replaceChildren();$('accPw').style.display='none'}
 function accFecha(){accLimpaPw();$('accOv').classList.remove('on')}
 async function accPede(o){if(!AUTH.s?.admin)throw Error('Sem permissão.');const r=await authPost({...o,t:AUTH.s.t});if(r.erro==='sessao'){accFecha();sessaoExpirada();throw Error('Sessão expirada.')}if(!r.ok)throw Error(r.erro||'Pedido recusado.');return r}
@@ -1257,17 +1264,29 @@ function accPerfilEstado(){
  const perfil=$('accPerfil').value,eu=CTA.sel===CTA.eu,consulta=['EXECUTIVO','COLABORADOR'].includes(perfil);
  if(perfil!=='CORMPC')$('accAdmin').checked=false;
  $('accAdmin').disabled=CTA.ocupado||eu||perfil!=='CORMPC';
- $('accPerfilNota').textContent=consulta?(perfil==='EXECUTIVO'?'Consulta municipal, sem edição; relatórios reservados ainda não disponíveis.':'Consulta para colaboração e testes, sem acesso aos módulos internos.'):'';
+ $('accPerfilNota').textContent=consulta?'Consulta sem gestão. Os módulos reservados requerem autorização pessoal.':'';
+ $('accPerm').querySelectorAll('select').forEach(el=>el.disabled=CTA.ocupado||eu||$('accAdmin').checked||perfil==='EQUIPAS');
+
 }
-function accFicha(id){CTA.sel=id;const c=CTA.contas.find(x=>x.id===id);$('accLeg').textContent=c?'Conta '+c.id:'Nova conta';$('accNome').value=c?.nome||'';$('accId').value=c?.id||'';$('accId').disabled=!!c;$('accPerfil').value=c?.perfil||'';$('accAdmin').checked=!!c?.admin;$('accAtivo').checked=c?!!c.ativo:true;const eu=c?.id===CTA.eu;$('accAtivo').disabled=eu;$('accPerfil').disabled=eu;$('accRepor').disabled=!c||eu||!c.ativo;$('accGrava').textContent=c?'Guardar alterações':'Criar conta e gerar palavra-passe';accPerfilEstado();document.querySelectorAll('#accTab tr[data-id]').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===id))}
+const PERM_ROT=['Sem acesso','Consulta','Gestão'];
+function accPermMostra(c){
+ const perfil=$('accPerfil').value,info=CTA.perfis.find(p=>p.id===perfil)?.permissoes||{},el=$('accPerm');
+ el.replaceChildren();
+ const fixo=$('accAdmin').checked||perfil==='EQUIPAS';
+ $('accPermNota').textContent=fixo?'O perfil conserva as suas regras de acesso.':'Herdar mantém a regra do perfil. A consulta reservada é uma autorização expressa. Gestão só quando o perfil já a permite.';
+ for(const m of CTA.modulos){const x=info[m.id];if(!x)continue;const l=document.createElement('label'),n=document.createElement('span'),sel=document.createElement('select');n.textContent=m.nome;sel.dataset.mod=m.id;sel.append(new Option('Herdar · '+PERM_ROT[x.base],''));for(let i=0;i<=x.max;i++)sel.append(new Option(PERM_ROT[i],String(i)));if(!fixo&&c&&c.perfil===perfil&&c.permissoes&&Object.prototype.hasOwnProperty.call(c.permissoes,m.id))sel.value=String(c.permissoes[m.id]);l.append(n,sel);el.append(l)}
+ accPerfilEstado();
+}
+function accPermLer(){const r={};if($('accAdmin').checked||$('accPerfil').value==='EQUIPAS')return r;$('accPerm').querySelectorAll('select').forEach(el=>{if(el.value!=='')r[el.dataset.mod]=Number(el.value)});return r}
+function accFicha(id){CTA.sel=id;const c=CTA.contas.find(x=>x.id===id);$('accLeg').textContent=c?'Conta '+c.id:'Nova conta';$('accNome').value=c?.nome||'';$('accId').value=c?.id||'';$('accId').disabled=!!c;$('accPerfil').value=c?.perfil||'';$('accAdmin').checked=!!c?.admin;$('accAtivo').checked=c?!!c.ativo:true;const eu=c?.id===CTA.eu;$('accAtivo').disabled=eu;$('accPerfil').disabled=eu;$('accRepor').disabled=!c||eu||!c.ativo;$('accGrava').textContent=c?'Guardar alterações':'Criar conta e gerar palavra-passe';accPermMostra(c);document.querySelectorAll('#accTab tr[data-id]').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===id))}
 function accLista(){let q=$('accFiltro').value.trim().toLowerCase(),L=CTA.contas.filter(c=>[c.nome,c.id,c.perfil].join(' ').toLowerCase().includes(q)),body=$('accTab').querySelector('tbody');body.replaceChildren();L.forEach(c=>{const tr=document.createElement('tr');tr.dataset.id=c.id;tr.classList.toggle('sel',CTA.sel===c.id);tr.classList.toggle('off',!c.ativo);[c.nome+(c.admin?' · admin':'')+(!c.ativo?' · desativada':'')+(c.mudar?' · primeira entrada pendente':''),c.id,c.perfil,c.ultimo?new Date(c.ultimo).toLocaleString('pt-PT'):'–'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});tr.tabIndex=0;tr.onclick=()=>{if(CTA.ocupado)return;accLimpaPw();$('accMsg').textContent='';accFicha(c.id)};tr.onkeydown=e=>{if(e.key==='Enter')tr.click()};body.append(tr)});$('accResumo').textContent=L.length+(L.length===1?' conta':' contas')}
-async function accCarrega(){const r=await accPede({acao:'contas_lista'});CTA.contas=r.contas;CTA.perfis=r.perfis;CTA.eu=r.eu;$('accPerfil').replaceChildren(new Option('Selecionar perfil…',''),...CTA.perfis.map(p=>new Option(p.nome,p.id)));accLista();accFicha(CTA.sel&&CTA.contas.some(c=>c.id===CTA.sel)?CTA.sel:null)}
+async function accCarrega(){const r=await accPede({acao:'contas_lista'});CTA.contas=r.contas;CTA.perfis=r.perfis;CTA.modulos=r.modulos||[];CTA.eu=r.eu;$('accPerfil').replaceChildren(new Option('Selecionar perfil…',''),...CTA.perfis.map(p=>new Option(p.nome,p.id)));accLista();accFicha(CTA.sel&&CTA.contas.some(c=>c.id===CTA.sel)?CTA.sel:null)}
 function accMostraPw(r){accLimpaPw();const el=$('accPw'),label=document.createElement('div'),pw=document.createElement('code'),b=document.createElement('button');label.textContent='Palavra-passe provisória de '+r.id+' — já gravada. Não volte a gravar.';pw.textContent=r.pw;b.type='button';b.className='sec';b.textContent='Copiar palavra-passe';b.onclick=async()=>{try{await navigator.clipboard.writeText(r.pw);b.textContent='Copiada'}catch(e){b.textContent='Selecione e copie o código'}};el.append(label,pw,document.createElement('div'),b);el.style.display='block'}
-function accOcupado(v){CTA.ocupado=v;['accNome','accId','accPerfil','accAdmin','accAtivo','accGrava','accRepor','accNovo'].forEach(k=>$(k).disabled=v);if(!v){const c=CTA.contas.find(x=>x.id===CTA.sel);$('accId').disabled=!!c;$('accPerfil').disabled=c?.id===CTA.eu;$('accAtivo').disabled=c?.id===CTA.eu;$('accRepor').disabled=!c||c.id===CTA.eu||!c.ativo;accPerfilEstado()}}
+function accOcupado(v){CTA.ocupado=v;$('accPerm').querySelectorAll('select').forEach(el=>el.disabled=v);['accNome','accId','accPerfil','accAdmin','accAtivo','accGrava','accRepor','accNovo'].forEach(k=>$(k).disabled=v);if(!v){const c=CTA.contas.find(x=>x.id===CTA.sel);$('accId').disabled=!!c;$('accPerfil').disabled=c?.id===CTA.eu;$('accAtivo').disabled=c?.id===CTA.eu;$('accRepor').disabled=!c||c.id===CTA.eu||!c.ativo;accPerfilEstado()}}
 $('usrContas').onclick=async()=>{$('usrOv').classList.remove('on');$('accOv').classList.add('on');accLimpaPw();$('accMsg').textContent='A carregar…';accOcupado(true);try{await accCarrega();$('accMsg').textContent=''}catch(e){$('accMsg').textContent=e.message}finally{accOcupado(false)}};
-$('accFecha').onclick=()=>{if(!CTA.ocupado)accFecha()};$('accFiltro').oninput=accLista;$('accNovo').onclick=()=>{if(CTA.ocupado)return;accLimpaPw();$('accMsg').textContent='';accFicha(null);$('accNome').focus()};$('accPerfil').onchange=accPerfilEstado;
+$('accFecha').onclick=()=>{if(!CTA.ocupado)accFecha()};$('accFiltro').oninput=accLista;$('accNovo').onclick=()=>{if(CTA.ocupado)return;accLimpaPw();$('accMsg').textContent='';accFicha(null);$('accNome').focus()};$('accPerfil').onchange=()=>{accPerfilEstado();accPermMostra(null)};$('accAdmin').onchange=()=>accPermMostra(null);
 async function accDepois(r,msg){CTA.sel=r.id;if(r.pw)accMostraPw(r);$('accMsg').textContent=msg;try{await accCarrega()}catch(e){$('accMsg').textContent=msg+' A listagem não atualizou; reabra a gestão de contas depois de guardar a palavra-passe, se apresentada.'}}
-$('accGrava').onclick=async()=>{if(CTA.ocupado)return;const o={acao:'contas_gravar',novo:!CTA.sel,id:$('accId').value.trim(),nome:$('accNome').value.trim(),perfil:$('accPerfil').value,admin:$('accAdmin').checked,ativo:$('accAtivo').checked};if(!o.perfil){$('accMsg').textContent='Selecione um perfil.';return}accOcupado(true);accLimpaPw();$('accMsg').textContent='A gravar…';try{const r=await accPede(o);await accDepois(r,r.pw?'Conta criada e palavra-passe gravada.':'Alterações guardadas.')}catch(e){$('accMsg').textContent=e.message}finally{accOcupado(false)}};
+$('accGrava').onclick=async()=>{if(CTA.ocupado)return;const o={acao:'contas_gravar',novo:!CTA.sel,id:$('accId').value.trim(),nome:$('accNome').value.trim(),perfil:$('accPerfil').value,admin:$('accAdmin').checked,ativo:$('accAtivo').checked,permissoes:accPermLer()};if(!o.perfil){$('accMsg').textContent='Selecione um perfil.';return}accOcupado(true);accLimpaPw();$('accMsg').textContent='A gravar…';try{const r=await accPede(o);await accDepois(r,r.pw?'Conta criada e palavra-passe gravada.':'Alterações guardadas.')}catch(e){$('accMsg').textContent=e.message}finally{accOcupado(false)}};
 $('accRepor').onclick=async()=>{if(CTA.ocupado||!CTA.sel||!confirm('Repor a palavra-passe de '+CTA.sel+'? As sessões anteriores serão invalidadas.'))return;accOcupado(true);accLimpaPw();$('accMsg').textContent='A gerar e gravar…';try{const r=await accPede({acao:'contas_repor',id:CTA.sel});await accDepois(r,'Nova palavra-passe gravada; sessões anteriores terminadas.')}catch(e){$('accMsg').textContent=e.message}finally{accOcupado(false)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('accOv').classList.contains('on')){if(!CTA.ocupado)accFecha()}else if(!PWM){usrLimpa();$('usrOv').classList.remove('on')}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bfApr').classList.contains('on')){if($('pgOv').classList.contains('on')){pgFechar();return}$('vpOv').classList.remove('on');$('bfOv').classList.remove('on')}});
@@ -1359,7 +1378,7 @@ async function eqPedido(acao,r){ // devolve a resposta do servidor; lança erro 
   return j;
 }
 async function eqEnviarFila(){
-  if(!AUTH.s)return;let f=eqFila();if(!f.length){eqFilaMostra();return}
+  if(!AUTH.s||!eqEdita())return;let f=eqFila();if(!f.length){eqFilaMostra();return}
   const resto=[];let erros=[];
   for(const p of f){
     try{const j=await eqPedido(p.acao,p.r);if(!j.ok)erros.push((p.acao==='eq_abrir'?'Registo':'Conclusão')+' não aceite: '+(j.erro||'erro'))}
@@ -2226,6 +2245,7 @@ function geloNoites(){ // as três próximas noites: 18 h da véspera às 11 h
   const ag=localNaive(new Date()),d0=+ag.slice(11,13)<11?ag.slice(0,10):addH(ag.slice(0,10)+'T12:00',24).slice(0,10);
   return[0,1,2].map(j=>{const d=addH(d0+'T12:00',24*j).slice(0,10);return{d,ini:addH(d+'T18:00',-24),fim:d+'T11:00'}})}
 async function geloCarregar(){
+  if(nivelModulo('gelo')<1)return;
   try{const P=geloAtivos();if(!P.length){GE.d=[];geloDesenha();return}
     const u='https://api.open-meteo.com/v1/forecast?latitude='+P.map(p=>p.lat).join(',')+'&longitude='+P.map(p=>p.lon).join(',')+
       '&hourly=temperature_2m,precipitation,snowfall,cloud_cover,wind_speed_10m&past_days=1&forecast_days=4&timezone=Europe%2FLisbon';
@@ -2234,6 +2254,7 @@ async function geloCarregar(){
   }catch(e){const c=$('geloTab');if(c&&!GE.d)c.innerHTML='<div class="vazio">Previsão dos pontos de gelo indisponível.</div>'}}
 let gGelo=null;
 function geloDesenha(){
+  if(nivelModulo('gelo')<1){if(gGelo)gGelo.clearLayers();return;}
   const N=geloNoites(),dm=d=>d.slice(8,10)+'/'+d.slice(5,7),wd=d=>DIAS[new Date(d+'T12:00:00Z').getUTCDay()];
   const cel=x=>x?`<td>${pnChip(x.n)}<div class="pnMot">mín. <b>${geloT(x.tmin)} °C</b> às ${x.hora.slice(11,13)}h${x.ch>=1?` · ${x.ch.toFixed(0)} mm antes`:''}${x.neve>0?' · neve':''}</div></td>`:'<td class="pnMot">–</td>';
   const L1=geloAtivos().map((p,i)=>({p,v:N.map(w=>geloJanela(i,w.ini,w.fim))}));
@@ -2778,8 +2799,9 @@ $('gjEnvia').onclick=async()=>{
   }catch(e){$('gjMsg').textContent='Sem ligação ao servidor.'}finally{$('gjEnvia').disabled=false}};
 
 /* ---- Registo dos pontos de gelo (servidor: Gelo.gs) ---- */
-function geloPode(){const s=AUTH.s;return !!(s&&(s.admin||['CORMPC','SMPC'].includes(String(s.id||'').toUpperCase())))}
+function geloPode(){return nivelModulo('gelo')===2}
 async function geloLista(){
+  if(nivelModulo('gelo')<1)return false;
   try{const j=await authPost({acao:'gelo_lista',t:AUTH.s.t});
     if(j&&j.ok){GE.pts=(j.pontos||[]).map(p=>Object.assign(p,{lat:+p.lat,lon:+p.lon}));GE.srv=true;GE.edita=!!j.edita;GE.modo=j.modo||'';return true}
   }catch(e){}return false}
@@ -3661,7 +3683,7 @@ const rpDH=t=>`${rpDM(t)} ${String(t).slice(11,13)}h${String(t).slice(14,16)!=='
 // ===== Situações em acompanhamento (Situacoes.gs): ficha, ponto e raio, ações e decisões, diário e anexos =====
 const SI={L:[],A:[],D:[],X:[],cfg:null,edita:false,apaga:false,ok:false,erro:'',sel:null,t:0,para:'',mapa:null,mk:null,ci:null};
 const SI_RISCOS=['Baixo','Moderado','Elevado','Muito elevado'],SI_COR={'Baixo':'#22c55e','Moderado':'#eab308','Elevado':'#f97316','Muito elevado':'#dc2626'};
-function siPode(){const s=AUTH.s;return !!(s&&(s.admin||['CORMPC','SMPC','DIRIGENTES'].includes(String(s.id||'').toUpperCase())))}
+function siPode(){return nivelModulo('situacoes')>=1}
 const siHoje=()=>localNaive(new Date()).slice(0,10);
 const siAcoes=id=>SI.A.filter(a=>a.sit===id).sort((a,b)=>(['Concluída','Cancelada'].includes(a.estado)?1:0)-(['Concluída','Cancelada'].includes(b.estado)?1:0)||String(a.prazo||'9999').localeCompare(String(b.prazo||'9999')));
 const siDiario=id=>SI.D.filter(d=>d.sit===id).sort((a,b)=>String(b.data).localeCompare(String(a.data)));
@@ -3716,11 +3738,11 @@ function siPontoMapa(voa){if(!SI.mapa)return;const la=parseFloat($('siLat').valu
   SI.mk=L.circleMarker([la,lo],{radius:7,color:'#fff',weight:2,fillColor:c,fillOpacity:1}).addTo(SI.mapa);
   if(r>0)SI.ci=L.circle([la,lo],{radius:r,color:c,weight:2,fillOpacity:.15,dashArray:'6 4'}).addTo(SI.mapa);
   if(voa)SI.ci?SI.mapa.fitBounds(SI.ci.getBounds(),{maxZoom:17}):SI.mapa.setView([la,lo],16)}
-async function siGrava(){const r={id:SI.sel||'',titulo:$('siTitulo').value,tipo:$('siTipo').value,risco:$('siRisco').value,estado:$('siEstado').value,inicio:$('siInicio').value,proxima_revisao:$('siRev').value,
+async function siGrava(){if(nivelModulo('situacoes')!==2||!SI.edita)return;const r={id:SI.sel||'',titulo:$('siTitulo').value,tipo:$('siTipo').value,risco:$('siRisco').value,estado:$('siEstado').value,inicio:$('siInicio').value,proxima_revisao:$('siRev').value,
   responsavel:$('siResp').value,local:$('siLocal').value,freguesia:$('siFreg').value,raio:$('siRaio').value,lat:$('siLat').value,lon:$('siLon').value,descricao:$('siDesc').value,medidas:$('siMed').value};
   if(SI.sel&&$('siCrit').style.display!=='none')r.criterios=JSON.stringify(siCritLer()); // o botão Gravar da ficha também grava os avisos
   $('siMsg').textContent='A gravar…';try{const j=await authPost({acao:'si_gravar',t:AUTH.s.t,r});if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');SI.sel=j.id;await siCarregar();$('siMsg').textContent='Gravado.'}catch(e){$('siMsg').textContent='Não gravou: '+e.message}}
-async function siApaga(){const s=SI.L.find(x=>x.id===SI.sel);if(!s||!confirm(`Apagar a situação "${s.titulo}", com as ações, o diário e os anexos? Não se pode desfazer.`))return;
+async function siApaga(){if(nivelModulo('situacoes')!==2||!SI.apaga)return;const s=SI.L.find(x=>x.id===SI.sel);if(!s||!confirm(`Apagar a situação "${s.titulo}", com as ações, o diário e os anexos? Não se pode desfazer.`))return;
   try{const j=await authPost({acao:'si_apagar',t:AUTH.s.t,id:s.id});if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');SI.sel=null;await siCarregar()}catch(e){$('siMsg').textContent='Não apagou: '+e.message}}
 function siDireita(s){$('siDirVazio').style.display=s?'none':'';$('siDirConteudo').style.display=s?'grid':'none';siCritDesenha(s);$('siPar').style.display=SI.edita&&s?'':'none';if(SI.parDe!==(s&&s.id)){SI.parDe=s&&s.id;$('siPaRes').style.display='none';$('siPaMsg').textContent='';$('siPaProp').value=''}if(!s)return;const h=siHoje(),ed=SI.edita;
   $('siDirTit').textContent=s.titulo;
@@ -3732,7 +3754,7 @@ function siDireita(s){$('siDirVazio').style.display=s?'none':'';$('siDirConteudo
   $('siDiario').querySelectorAll('.siDi button').forEach(b=>b.onclick=()=>siDiApaga(b.closest('.siDi').dataset.id));
   $('siAnexos').innerHTML=siAnexos(s.id).map(x=>`<div class="siAn" data-id="${esc(x.id)}"><span class="siTp">${esc(x.tipo||'')}</span><div><a href="#">${esc(x.nome)}</a><small>${x.descricao?esc(x.descricao)+' · ':''}${x.data_doc?rpDM(x.data_doc)+'/'+x.data_doc.slice(0,4):'carregado '+rpDM(x.criado_em)}${x.tamanho?' · '+siTam(x.tamanho):''}${x.criado_por?' · '+esc(x.criado_por):''}</small></div>${ed?'<button class="lk">apagar</button>':''}</div>`).join('')||'<p class="rn">Sem anexos.</p>';
   $('siAnexos').querySelectorAll('.siAn').forEach(e=>{e.querySelector('a').onclick=ev=>{ev.preventDefault();siAnAbre(e.dataset.id)};const b=e.querySelector('button');if(b)b.onclick=()=>siAnApaga(e.dataset.id)})}
-async function siPost(o,msgEl){try{const j=await authPost(Object.assign({t:AUTH.s.t},o));if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');await siCarregar();return j}catch(e){if(msgEl)$(msgEl).textContent='Erro: '+e.message;else alert('Erro: '+e.message);return null}}
+async function siPost(o,msgEl){if(nivelModulo('situacoes')!==2||!SI.edita)return null;try{const j=await authPost(Object.assign({t:AUTH.s.t},o));if(!j||!j.ok)throw new Error((j&&j.erro)||'sem resposta');await siCarregar();return j}catch(e){if(msgEl)$(msgEl).textContent='Erro: '+e.message;else alert('Erro: '+e.message);return null}}
 async function siAcGrava(){if(!SI.sel)return;const d=$('siAcDesc').value.trim();if(!d){$('siAcDesc').focus();return}
   if(await siPost({acao:'si_acao',r:{sit:SI.sel,descricao:d,responsavel:$('siAcResp').value,prazo:$('siAcPrazo').value,estado:$('siAcEst').value}})){$('siAcDesc').value='';$('siAcResp').value='';$('siAcPrazo').value=''}}
 function siAcAltera(id,estado){const a=SI.A.find(x=>x.id===id);if(a)siPost({acao:'si_acao',r:Object.assign({},a,{estado})})}
@@ -3920,7 +3942,7 @@ function bfTSit(){const L=siAtivas();if(!L.length)return null;const h=siHoje();
       s.proxima_revisao?(a.rev?bfCel(rpDM(s.proxima_revisao),'#fecaca'):rpDM(s.proxima_revisao)):'-',a.atras?bfCel(`${a.pend} (${a.atras} fora de prazo)`,'#fecaca'):String(a.pend)]}),
     nota:'Ficha completa, ações e anexos no botão "Situações".'}}
 function rpPode(){const s=AUTH.s;return !!(s&&(s.admin||CFG.RP_PERFIS.includes(String(s.id||'').toUpperCase())))}
-function rpMarcaBotoes(){['btnPer','btnVp'].forEach(i=>{const b=$(i);if(b)b.classList.toggle('semAcesso',!(rpPode()&&temAcesso('relatorio')))});
+function rpMarcaBotoes(){$('btnHistConsulta').classList.toggle('semAcesso',nivelModulo('historico')<1);['btnPer','btnVp'].forEach(i=>{const b=$(i);if(b)b.classList.toggle('semAcesso',!(rpPode()&&temAcesso('relatorio')))});
   const p=$('btnProg');if(p)p.classList.toggle('semAcesso',!pgPode());const f=$('btnBf');if(f)f.classList.toggle('semAcesso',!bfPode());try{siMarca()}catch(e){}try{geloMarca()}catch(e){}}
 function rpPadrao(){ // semana anterior (segunda 00h a segunda 00h) e previsão até à segunda-feira seguinte
   const hoje=localNaive(new Date()).slice(0,10),w=rpDow(hoje),seg=rpAddD(hoje,-((w+6)%7));
@@ -3928,6 +3950,7 @@ function rpPadrao(){ // semana anterior (segunda 00h a segunda 00h) e previsão 
 
 /* ---- histórico (Apps Script) ---- */
 async function rpHistGet(de,ate,todas,vp){
+  if(nivelModulo('historico')<1)return {erro:'Esta conta não tem acesso ao histórico.'};
   if(!CFG.IFPROTEC||!AUTH.s)return{erro:'Sem ligação ao servidor.'};
   try{const j=await getJSON(`${CFG.IFPROTEC}?t=${encodeURIComponent(AUTH.s.t)}&acao=hist&de=${encodeURIComponent(de)}&ate=${encodeURIComponent(ate)}${todas?'&todas=1':''}${vp?'&vp=1':''}&_=${Date.now()}`,45000);
     if(j.erro==='sessao'){sessaoExpirada();return{erro:'A sessão terminou.'}}
@@ -4162,22 +4185,23 @@ function pgAbrir(){if(!pgPode()){alert('Só o CorMPC, o SMPC e os dirigentes reg
   const opt=(L,v0)=>(v0!=null?`<option value="">${v0}</option>`:'')+L.map(x=>`<option>${esc(x)}</option>`).join('');
   $('pgFreg').innerHTML=opt((S.freg||[]).map(f=>f.nome).sort((a,b)=>a.localeCompare(b,'pt')),'—');$('pgEq').innerHTML=opt(EQ_EQUIPAS,'—');$('pgOrig').innerHTML=opt(PG_ORIG,'—');$('pgEst').innerHTML=opt(PG_EST);
   if(!PGM.seg){const d=new Date(localNaive(new Date()).slice(0,10)+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7+7);PGM.seg=d.toISOString().slice(0,10)}
-  pgLimpa();$('pgOv').classList.add('on');pgCarrega()}
-async function pgCarrega(){$('pgSemTxt').textContent=`Semana de ${rpDM(PGM.seg)} a ${rpDM(rpAddD(PGM.seg,6))}`;$('pgLista').innerHTML='<p class="rn">A carregar…</p>';
+  pgLimpa();pgModo();$('pgOv').classList.add('on');pgCarrega()}
+async function pgCarrega(){if(nivelModulo('planeamento')!==2){pgLimpa();pgModo()}$('pgSemTxt').textContent=`Semana de ${rpDM(PGM.seg)} a ${rpDM(rpAddD(PGM.seg,6))}`;$('pgLista').innerHTML='<p class="rn">A carregar…</p>';
   try{PGM.L=await pgLista(PGM.seg,rpAddD(PGM.seg,6))}catch(e){$('pgLista').innerHTML=`<p class="rn" style="color:#fca5a5">Não foi possível ler a programação (${esc(e.message)}). Confirme que o Programacao.gs está instalado no Apps Script.</p>`;return}
   const dias=[...Array(7)].map((_,i)=>rpAddD(PGM.seg,i));
   $('pgLista').innerHTML=dias.map(d=>{const L=PGM.L.filter(x=>x.data===d);return `<div class="pgDia">${esc(rpDiaNome({dia:d}))}</div>`+(L.length?L.map(x=>`<div class="pgIt" data-id="${esc(x.id)}"><span>${x.hora_ini?esc(x.hora_ini)+(x.hora_fim?'-'+esc(x.hora_fim):'')+' · ':''}<b>${esc(x.atividade||'')}</b></span><span class="pgEst ${esc(x.estado||'')}">${esc(x.estado||'')}</span><span class="es">${[x.local,x.freguesia,x.equipa,x.viatura,x.meios!=null?x.meios+' meios':'',x.origem?'pedido: '+x.origem:''].filter(Boolean).map(esc).join(' · ')}</span></div>`).join(''):'<p class="rn">—</p>')}).join('');
   $('pgLista').querySelectorAll('.pgIt').forEach(e=>e.onclick=()=>pgEdita(PGM.L.find(x=>x.id===e.dataset.id)))}
 function pgLimpa(){PGM.ed=null;$('pgLeg').textContent='Nova atividade';$('pgApaga').style.display='none';['pgHi','pgHf','pgAtiv','pgLocal','pgViat','pgMeios','pgObs'].forEach(i=>$(i).value='');['pgFreg','pgEq','pgOrig'].forEach(i=>$(i).value='');$('pgEst').value='Programada';if(!$('pgData').value)$('pgData').value=PGM.seg;$('pgMsg').textContent=''}
-function pgEdita(x){if(!x)return;PGM.ed=x.id;$('pgLeg').textContent='Alterar atividade';$('pgApaga').style.display='';
+function pgEdita(x){if(!x)return;PGM.ed=x.id;$('pgLeg').textContent=nivelModulo('planeamento')===2?'Alterar atividade':'Ficha da atividade · Consulta';$('pgApaga').style.display=nivelModulo('planeamento')===2?'':'none';
   const m={pgData:'data',pgHi:'hora_ini',pgHf:'hora_fim',pgAtiv:'atividade',pgLocal:'local',pgFreg:'freguesia',pgEq:'equipa',pgViat:'viatura',pgMeios:'meios',pgOrig:'origem',pgEst:'estado',pgObs:'observacoes'};
   Object.entries(m).forEach(([i,k])=>$(i).value=x[k]==null?'':x[k]);$('pgMsg').textContent=''}
-async function pgGrava(){const r={id:PGM.ed,data:$('pgData').value,hora_ini:$('pgHi').value,hora_fim:$('pgHf').value,atividade:$('pgAtiv').value,local:$('pgLocal').value,freguesia:$('pgFreg').value,equipa:$('pgEq').value,viatura:$('pgViat').value,meios:$('pgMeios').value,origem:$('pgOrig').value,estado:$('pgEst').value,observacoes:$('pgObs').value};
+function pgModo(){const ed=nivelModulo('planeamento')===2;const f=$('pgLeg').closest('fieldset');f.querySelectorAll('input,select,textarea').forEach(x=>x.disabled=!ed);['pgGrava','pgNova'].forEach(k=>$(k).style.display=ed?'':'none');if(!ed){$('pgLeg').textContent='Consulta de atividade';$('pgApaga').style.display='none'}}
+async function pgGrava(){if(nivelModulo('planeamento')!==2)return;const r={id:PGM.ed,data:$('pgData').value,hora_ini:$('pgHi').value,hora_fim:$('pgHf').value,atividade:$('pgAtiv').value,local:$('pgLocal').value,freguesia:$('pgFreg').value,equipa:$('pgEq').value,viatura:$('pgViat').value,meios:$('pgMeios').value,origem:$('pgOrig').value,estado:$('pgEst').value,observacoes:$('pgObs').value};
   if(!r.data||!r.atividade.trim()){$('pgMsg').textContent='Indique pelo menos a data e a atividade.';return}
   $('pgMsg').textContent='A gravar…';const j=await authPost({acao:'pg_gravar',t:AUTH.s.t,r});
   if(!j||!j.ok){$('pgMsg').textContent='Não gravou: '+((j&&j.erro)||'sem resposta');return}
   $('pgMsg').textContent='Gravado.';const d=r.data;pgLimpa();$('pgData').value=d;const w=new Date(d+'T12:00:00');w.setDate(w.getDate()-(w.getDay()+6)%7);PGM.seg=w.toISOString().slice(0,10);pgCarrega()}
-async function pgApaga(){if(!PGM.ed||!confirm('Apagar esta atividade da programação?'))return;const j=await authPost({acao:'pg_apagar',t:AUTH.s.t,id:PGM.ed});
+async function pgApaga(){if(nivelModulo('planeamento')!==2||!PGM.ed||!confirm('Apagar esta atividade da programação?'))return;const j=await authPost({acao:'pg_apagar',t:AUTH.s.t,id:PGM.ed});
   if(!j||!j.ok){$('pgMsg').textContent='Não apagou: '+((j&&j.erro)||'sem resposta');return}pgLimpa();pgCarrega()}
 // texto da programação para o relatório VP
 const pgLinhaVp=x=>`${rpDiaNome({dia:x.data},1)}${x.hora_ini?' '+x.hora_ini:''}: ${x.atividade}${x.local||x.freguesia?' · '+[x.local,x.freguesia].filter(Boolean).join(', '):''}${x.equipa?' · '+x.equipa:''}${x.viatura?' ('+x.viatura+')':''}${x.estado&&x.estado!=='Programada'?' ['+x.estado.toLowerCase()+']':''}`;
@@ -4186,14 +4210,40 @@ const pgLinhaVp=x=>`${rpDiaNome({dia:x.data},1)}${x.hora_ini?' '+x.hora_ini:''}:
 const BFP={seg:'',b:null,M:[],N:[],L:null,ant:null,sem:null,planAnt:[],plan:[],pdf:null,url:null,ed:false,t:0};
 const BF_NOTAS=['sem','met','pront','plan','pes','meios','sit','out'],BF_PART=MUN.unidades||['CorMPC','SMPC'];
 function bfId(){return String((AUTH.s&&AUTH.s.id)||'').toUpperCase()}
-function bfPode(){return !!AUTH.s&&(!!AUTH.s.admin||bfId()==='DIRIGENTES'||podeEditar('reuniao'))}
-function pgPode(){return !!AUTH.s&&(rpPode()||bfId()==='DIRIGENTES'||podeEditar('reuniao'))}
+function bfPode(){return nivelModulo('reuniao')>=1}
+function pgPode(){return nivelModulo('planeamento')>=1}
+let permBFSeq=0,permHistSeq=0;
+function permTexto(el,tipo,txt){const n=document.createElement(tipo);n.textContent=String(txt??'');el.append(n);return n}
+function bfConsultaAbre(){if(nivelModulo('reuniao')<1)return;$('bfConsultaData').value=bfSegAtual();$('bfConsultaDialog').showModal();bfConsultaCarrega()}
+async function bfConsultaCarrega(){
+ if(nivelModulo('reuniao')<1||!AUTH.s)return;const t=AUTH.s.t,seq=++permBFSeq,seg=$('bfConsultaData').value,el=$('bfConsultaDados'),msg=$('bfConsultaMsg');el.replaceChildren();if(!seg){msg.textContent='Escolha uma data.';return}msg.textContent='A consultar…';
+ try{const j=await authPost({acao:'bf_get',t,seg});if(seq!==permBFSeq||AUTH.s?.t!==t||!$('bfConsultaDialog').open)return;if(!j.ok)throw Error(j.erro||'Sem resposta');const b=j.briefing;msg.textContent=b?('Briefing '+(b.numero||'sem número')+' · '+(b.estado||'')+' · '+seg):'Não existe ficha gravada para esta data.';
+ if(b){permTexto(el,'h4','Participantes');permTexto(el,'p',b.participantes||'—');let n={};try{n=JSON.parse(b.notas||'{}')}catch(e){}const rot=['Semana anterior','Meteorologia e riscos','Prontidão','Planeamento','Pessoal','Meios e equipamentos','Situações','Outros assuntos'];BF_NOTAS.forEach((k,i)=>{permTexto(el,'h4',rot[i]);permTexto(el,'p',n[k]||'—')})}
+ permTexto(el,'h4','Medidas decididas / pendentes');(j.medidas||[]).forEach(m=>permTexto(el,'p',[m.descricao,m.responsavel,m.prazo,m.estado,m.seg].filter(Boolean).join(' · ')));if(!j.medidas?.length)permTexto(el,'p','Sem registos.');
+ permTexto(el,'h4','Necessidades');(j.necessidades||[]).forEach(n=>permTexto(el,'p',[n.descricao,n.tipo,n.unidade,n.prioridade,n.estado].filter(Boolean).join(' · ')));if(!j.necessidades?.length)permTexto(el,'p','Sem registos.');
+ }catch(e){if(seq===permBFSeq&&AUTH.s?.t===t)msg.textContent='Não foi possível consultar: '+e.message}
+}
+function histConsultaAbre(){if(nivelModulo('historico')<1)return;$('histConsultaDe').value=localNaive(new Date(Date.now()-7*864e5)).slice(0,16);$('histConsultaAte').value=localNaive(new Date()).slice(0,16);$('histConsultaDialog').showModal();histConsultaCarrega()}
+async function histConsultaCarrega(){
+ if(nivelModulo('historico')<1||!AUTH.s)return;const t=AUTH.s.t,seq=++permHistSeq,de=$('histConsultaDe').value,ate=$('histConsultaAte').value,el=$('histConsultaDados'),msg=$('histConsultaMsg');el.replaceChildren();
+ if(!de||!ate||de>=ate){msg.textContent='Indique um período válido.';return}msg.textContent='A consultar…';
+ try{const j=await getJSON(CFG.IFPROTEC+'?'+new URLSearchParams({t,acao:'hist',de,ate,_:String(Date.now())}),45000);if(seq!==permHistSeq||AUTH.s?.t!==t||!$('histConsultaDialog').open)return;if(j.erro==='sessao'){sessaoExpirada();return}if(j.erro)throw Error(j.erro);if(!j.instalado){msg.textContent='Histórico ainda não instalado.';return}
+ msg.textContent='Observações: '+j.total+' · com detalhe: '+(j.detalhe||[]).length+' · sem detalhe: '+(j.outras?.total||0)+(j.ultimaRecolha?' · última recolha: '+j.ultimaRecolha:'')+(j.cobertura?' · cobertura desde: '+j.cobertura:' · cobertura integral não validada');
+ (j.detalhe||[]).forEach(o=>permTexto(el,'p',[o.data,o.natureza,o.freguesia,o.estado,o.operacionais!=null?o.operacionais+' operacionais':''].filter(Boolean).join(' · ')));
+ if(!j.detalhe?.length)permTexto(el,'p','Sem registos com detalhe no período consultado.');
+ }catch(e){if(seq===permHistSeq&&AUTH.s?.t===t)msg.textContent='Não foi possível consultar: '+e.message}
+}
+$('bfConsultaFecha').onclick=()=>$('bfConsultaDialog').close();$('bfConsultaAbrir').onclick=bfConsultaCarrega;$('bfConsultaDialog').addEventListener('close',()=>{permBFSeq++;$('bfConsultaDados').replaceChildren();$('bfConsultaMsg').textContent=''});
+$('btnHistConsulta').onclick=histConsultaAbre;$('histConsultaFecha').onclick=()=>$('histConsultaDialog').close();$('histConsultaAbrir').onclick=histConsultaCarrega;$('histConsultaDialog').addEventListener('close',()=>{permHistSeq++;$('histConsultaDados').replaceChildren();$('histConsultaMsg').textContent=''});
+// A revogação no servidor também deve fechar a interface de sessões já abertas.
+setInterval(async()=>{if(document.hidden||!AUTH.s)return;const t=AUTH.s.t;try{const j=await authPost({acao:'sessao',t});if(AUTH.s?.t===t&&(!j.ok||j.mudar))sessaoExpirada()}catch(e){}},90000);
 function bfSegAtual(){const d=new Date(localNaive(new Date()).slice(0,10)+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toISOString().slice(0,10)}
 // fechar o Planeamento: se o briefing estiver aberto por baixo, atualiza os quadros do planeamento
 function pgFechar(){$('pgOv').classList.remove('on');bfPlanRefresca()}
 async function bfPlanRefresca(){if(!$('bfOv').classList.contains('on')||!BFP.seg)return;try{const P=await pgLista(rpAddD(BFP.seg,-7),rpAddD(BFP.seg,6));if(!P)return;BFP.planAnt=P.filter(x=>x.data<BFP.seg);BFP.plan=P.filter(x=>x.data>=BFP.seg);bfAuto();bfGerar()}catch(e){}}
-function bfAbrir(){if(!bfPode()){alert('Só o CorMPC e os dirigentes acedem ao briefing semanal.');return}if(!$('bfSeg').value)$('bfSeg').value=bfSegAtual();$('bfOv').classList.add('on');bfCarregar()}
+function bfAbrir(){if(!bfPode())return;if(nivelModulo('reuniao')!==2){bfConsultaAbre();return}if(!$('bfSeg').value)$('bfSeg').value=bfSegAtual();$('bfOv').classList.add('on');bfCarregar()}
 async function bfCarregar(){
+  if(nivelModulo('reuniao')!==2)return;
   BFP.seg=$('bfSeg').value;if(!BFP.seg)return;const seg=BFP.seg,segA=rpAddD(seg,-7);
   $('bfEstado').textContent='A carregar o briefing, a semana anterior e o planeamento…';
   const [j,H,P]=await Promise.all([authPost({acao:'bf_get',t:AUTH.s.t,seg}),rpHistGet(segA+'T00:00',rpAddD(seg,-1)+'T23:59',true,false),pgLista(segA,rpAddD(seg,6)).catch(()=>null),pgDias(7).catch(()=>null)]);
@@ -4317,7 +4367,7 @@ function bfNecDesenha(){const L=BFP.L||{tiposNc:['Pessoal','Viaturas','Equipamen
       if(!j||!j.ok){$('bfMsg').textContent='Não gravou: '+((j&&j.erro)||'sem resposta');return}
       const i=BFP.N.findIndex(x=>x.id===j.id);const o=Object.assign(i>=0?BFP.N[i]:{seg:BFP.seg},r,{id:j.id});if(i>=0)BFP.N[i]=o;else BFP.N.push(o);$('bfMsg').textContent='Necessidade gravada.';bfNecDesenha();bfGerar()};
     e.querySelector('.x').onclick=async()=>{if(!e.dataset.id||!confirm('Apagar esta necessidade?'))return;const j=await authPost({acao:'nc_apagar',t:AUTH.s.t,id:e.dataset.id});if(j&&j.ok){BFP.N=BFP.N.filter(x=>x.id!==e.dataset.id);bfNecDesenha();bfGerar()}}})}
-async function bfGrava(fechar){bfPartGuardaNomes();const notas={};BF_NOTAS.forEach(k=>notas[k]=$('bfN_'+k).value);
+async function bfGrava(fechar){if(nivelModulo('reuniao')!==2)return false;bfPartGuardaNomes();const notas={};BF_NOTAS.forEach(k=>notas[k]=$('bfN_'+k).value);
   const j=await authPost({acao:'bf_gravar',t:AUTH.s.t,seg:BFP.seg,participantes:bfPart(),notas,fechar:!!fechar});
   if(!j||!j.ok){$('bfMsg').textContent='Não gravou: '+((j&&j.erro)||'sem resposta');return false}
   BFP.b=Object.assign(BFP.b||{seg:BFP.seg},{numero:j.numero,notas:JSON.stringify(notas),participantes:bfPart().join('; '),estado:fechar||(BFP.b&&BFP.b.estado==='Fechado')?'Fechado':'Em preparação'});
@@ -4775,7 +4825,7 @@ r.busy=true;r.failure='';msg('');renderLayers();try{let data;if(r.wfsBase){let b
 })();
 
 
-function ccomLimparConsulta(){try{pcLimpar();if(typeof ALERTA!=='undefined'){ALERTA.itens=[];$('alertaItens').replaceChildren();$('alertaOv').classList.remove('on')}if(typeof REL7!=='undefined'){REL7.dados=null;REL7.lido=0;REL7.erro=''}if(typeof IFP7!=='undefined'){IFP7.dados=null;IFP7.lido=0;IFP7.erro=''}catDemoLimpar();if($('catDialog').open)$('catDialog').close()}catch(e){}}
+function ccomLimparConsulta(){try{['bfConsultaDialog','histConsultaDialog'].forEach(k=>{if($(k).open)$(k).close()});pcLimpar();if(typeof ALERTA!=='undefined'){ALERTA.itens=[];$('alertaItens').replaceChildren();$('alertaOv').classList.remove('on')}if(typeof REL7!=='undefined'){REL7.dados=null;REL7.lido=0;REL7.erro=''}if(typeof IFP7!=='undefined'){IFP7.dados=null;IFP7.lido=0;IFP7.erro=''}catDemoLimpar();if($('catDialog').open)$('catDialog').close()}catch(e){}}
 setInterval(()=>{if(!pcPode()&&(PC.mun||PC.reg))pcLimpar();if(!AUTH.s||AUTH.s.exp<=Date.now()||!temAcesso('contratada')){if($('catDialog').open)$('catDialog').close();if($('catDemoTable').childNodes.length)catDemoLimpar()}},1000);
 
 </script>
