@@ -464,6 +464,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 #accPw{display:none;background:#052e16;border:1px solid #16a34a;border-radius:8px;padding:10px;font-size:13px}#accPw code{font-size:17px;letter-spacing:1px;user-select:all;color:#bbf7d0}
 @media(max-width:760px){#accBox .accG{grid-template-columns:1fr}#accBox .accL{border-right:0;border-bottom:1px solid #334155}}
 #usrOv.obriga{z-index:10002}#usrOv.obriga #usrFecha{display:none}
+
+#anBox{width:min(1180px,97vw);height:min(92vh,900px)}#anBox .rg{grid-template-columns:minmax(0,500px) minmax(0,1fr)}#anBox .an2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#anBox fieldset{min-width:0;border:1px solid #334155;border-radius:8px;display:grid;gap:6px;padding:10px}#anBox .rp{overflow:auto}#anBox .anVz{opacity:.7}#anPrev .anQ{border:1px solid #334155;border-radius:8px;padding:8px 10px;display:grid;gap:6px;font-size:12px}#anPrev pre,#faixaAnepc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:4px 0;color:#cbd5e1}#faixaAnepc details{flex-basis:100%;font-size:12px}#faixaAnepc details summary{cursor:pointer;color:#fbbf24}#anBox .anConfirm input{width:auto}#anBox button:disabled{opacity:.5;cursor:default}@media(max-width:800px){#anBox .rg{grid-template-columns:1fr;overflow:auto}#anBox .rc,#anBox .rp{overflow:visible}}
 </style>
 <style>
 #ccCatalogDialog .ccStickyHead{position:sticky;top:-16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0f172a;margin:-16px -16px 12px;padding:12px 16px;border-bottom:1px solid #405475}
@@ -541,7 +543,7 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
         <small>{{SIGLA}} {{MUN}} · previsão multimodelo + satélite EUMETSAT + ocorrências · não substitui os avisos oficiais</small></h1>
     </div>
     <div class="hbtns">
-    <button class="btnRel" id="btnAn" data-mod="briefing" title="Anexar o briefing do CCOSR/ANEPC (PDF ou texto) e mostrar o estado de prontidão determinado" style="background:#b45309;">Briefing ANEPC</button>
+    <button class="btnRel" id="btnAn" data-mod="briefing" title="Gerir briefing técnico-operacional e CTO da ANEPC" style="background:#b45309;">ANEPC · BTO/CTO</button>
     <button class="btnRel" id="btnCt" data-mod="contratada" title="Consultar previsão territorial iClimateAdviser / CAT Weather" style="background:#7c3aed">Previsão contratada</button>
     <button class="btnRel" id="btnRel" data-mod="relatorio" title="Gerar relatório de apoio à decisão (PDF e email)">Relatório</button>
     <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
@@ -743,26 +745,17 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 
 
 <div id="anOv" role="dialog" aria-modal="true" aria-labelledby="anTit"><div id="anBox">
-  <div class="rh"><h3 id="anTit">Briefing do CCOSR / ANEPC e estado de prontidão</h3><button id="anFecha" title="Fechar (Esc)">×</button></div>
+  <div class="rh"><h3 id="anTit">ANEPC: briefing técnico-operacional e comunicados técnico-operacionais</h3><button id="anFecha" title="Fechar (Esc)">×</button></div>
   <div class="rg">
     <div class="rc">
-      <p class="rn">Anexe o PDF do briefing (ou cole o texto). O painel tenta ler o sombreado das células de cada dispositivo; <b>confirme sempre</b> os estados antes de guardar. Fica guardado só neste navegador.</p>
-      <label>Anexar PDF do briefing<input type="file" id="anPdf" accept=".pdf,application/pdf"></label>
-      <p class="rn" style="margin:2px 0">Estado de cada dispositivo no briefing (cor das células: branco = Normal; cinzentos e preto = Nível I a IV; ponteado = não ativado / não aplicável).</p>
-      <label title="Dispositivo Integrado de Operações de Proteção e Socorro">DIOPS<select id="anD0"><option value="">Não indicado</option><option value="N">Prontidão Normal</option><option value="I">Prontidão Nível I</option><option value="II">Prontidão Nível II</option><option value="III">Prontidão Nível III</option><option value="IV">Prontidão Nível IV</option><option value="X">Não ativado / Não aplicável</option></select></label>
-      <label title="Dispositivo Especial de Combate a Incêndios Rurais">DECIR<select id="anD1"><option value="">Não indicado</option><option value="N">Prontidão Normal</option><option value="I">Prontidão Nível I</option><option value="II">Prontidão Nível II</option><option value="III">Prontidão Nível III</option><option value="IV">Prontidão Nível IV</option><option value="X">Não ativado / Não aplicável</option></select></label>
-      <label title="Dispositivo Integrado de Operações Nucleares, Radiológicas, Biológicas e Químicas">DIONRBQ<select id="anD2"><option value="">Não indicado</option><option value="N">Prontidão Normal</option><option value="I">Prontidão Nível I</option><option value="II">Prontidão Nível II</option><option value="III">Prontidão Nível III</option><option value="IV">Prontidão Nível IV</option><option value="X">Não ativado / Não aplicável</option></select></label>
-      <label title="Dispositivo Integrado de Resposta a Acidentes com Aeronaves">DIRACAERO<select id="anD3"><option value="">Não indicado</option><option value="N">Prontidão Normal</option><option value="I">Prontidão Nível I</option><option value="II">Prontidão Nível II</option><option value="III">Prontidão Nível III</option><option value="IV">Prontidão Nível IV</option><option value="X">Não ativado / Não aplicável</option></select></label>
-      <label title="Dispositivo Conjunto de Defesa da Floresta Contra Incêndios no Parque Nacional da Peneda-Gerês">DCDFCI-PNPG<select id="anD4"><option value="">Não indicado</option><option value="N">Prontidão Normal</option><option value="I">Prontidão Nível I</option><option value="II">Prontidão Nível II</option><option value="III">Prontidão Nível III</option><option value="IV">Prontidão Nível IV</option><option value="X">Não ativado / Não aplicável</option></select></label>
-      <label>Origem e emissão<input id="anOrig" placeholder="ex.: CCOSR Cávado, briefing de 19/11 11h"></label>
-      <label>Válido até (opcional; depois disto o painel marca como expirado)<input type="datetime-local" id="anAte"></label>
-      <label>Texto completo do briefing (opcional; para consulta)<textarea id="anTxt" rows="6" spellcheck="false"></textarea></label>
+      <p class="rn">Anexe o PDF do briefing, do CTO ou dos dois, um de cada vez. Confira o tipo, os estados e as datas/hora local de Portugal continental. Os dados detetados são propostas; confirme-os no documento original. O texto e o PDF ficam apenas na sessão de trabalho. Se o briefing antigo estava apenas neste navegador, volte a anexá-lo. O resumo admite 300 caracteres e as determinações 1500 por documento.</p>
+      <label>Tipo de documento<select id="anTipoPdf"><option value="">Detetar automaticamente</option><option value="bto">Briefing técnico-operacional</option><option value="cto">CTO</option></select></label><label>Anexar PDF (briefing ou CTO)<input type="file" id="anPdf" accept=".pdf,application/pdf"></label>
+      <div id="anDocs"></div>
     </div>
     <div class="rp">
-      <div id="anInfo" class="rn"></div>
-      <div id="anPrev"></div>
-      <div class="rb"><button id="anGuarda">Guardar e mostrar</button><button id="anAbrePdf" class="sec" style="display:none">Abrir PDF</button><button id="anRemove" class="sec">Remover</button></div>
-      <div id="anMsg" class="rn" role="status"></div>
+      <div id="anPrev" style="padding:10px 14px;display:grid;gap:8px"></div>
+      <label class="anConfirm" style="display:flex;align-items:center;padding:6px 14px"><input type="checkbox" id="anConfirm"> Confirmei os estados, o período e a correspondência com o documento oficial.</label><div class="rb" style="padding:0 14px"><button id="anGuarda">Guardar e mostrar</button><button id="anRemove" class="sec">Retirar tudo</button></div>
+      <div id="anMsg" class="rn" role="status" style="padding:6px 14px"></div>
     </div>
   </div>
 </div></div>
@@ -2878,7 +2871,7 @@ function relDados(){
     let oc=null;if(S.ifpRes){const m={};(S.ifp||[]).forEach(o=>{const n=o.natureza||'Outras';m[n]=(m[n]||0)+1});oc={total:S.ifpRes.emCurso!=null?S.ifpRes.emCurso:(S.ifp||[]).length,por:Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,6)}}
     return{agora,emitido:`${new Intl.DateTimeFormat('pt-PT',{timeZone:TZ,day:'2-digit',month:'2-digit',year:'numeric'}).format(agora)} às ${fmtHM(agora)}`,
       janela:`${dm(S.blocos[0].ini)} ${hh(S.blocos[0].ini)}h a ${dm(S.blocos[X.length-1].fim)} ${hh(S.blocos[X.length-1].fim)}h`,
-      nivAuto,blocos,periodos,av,freg,fregTodas,oc,anepc:(S.anepc&&(S.anepc.est||S.anepc.disp))?{est:S.anepc.est,disp:S.anepc.disp||null,orig:S.anepc.orig}:null,contr:(S.contr&&S.contr.usar)?{nome:S.contr.nome,emitida:S.contr.emitida,peso:S.contr.peso,div:S.contr.div,texto:S.contr.texto||''}:null,rio:(S.rio&&S.rio.daily&&S.rio.daily.time)?{t:S.rio.daily.time.slice(0,5),q:S.rio.daily.river_discharge.slice(0,5),mx:(S.rio.daily.river_discharge_max||[]).slice(0,5)}:null,total48:C.total48,max24:C.max24,rajMax48:Math.max(...X.slice(0,8).map(x=>x.raj90)),horas:X.length*CFG.BLOCO}
+      nivAuto,blocos,periodos,av,freg,fregTodas,oc,anepc:(anTem(S.anepc)&&anPodeLer())?{est:S.anepc.est,disp:S.anepc.disp||null,orig:S.anepc.orig,prox:anProxTxt(S.anepc),fonteFalha:!!AN.erro}:null,contr:(S.contr&&S.contr.usar)?{nome:S.contr.nome,emitida:S.contr.emitida,peso:S.contr.peso,div:S.contr.div,texto:S.contr.texto||''}:null,rio:(S.rio&&S.rio.daily&&S.rio.daily.time)?{t:S.rio.daily.time.slice(0,5),q:S.rio.daily.river_discharge.slice(0,5),mx:(S.rio.daily.river_discharge_max||[]).slice(0,5)}:null,total48:C.total48,max24:C.max24,rajMax48:Math.max(...X.slice(0,8).map(x=>x.raj90)),horas:X.length*CFG.BLOCO}
   }finally{S.cen=cen0;S.hor=hor0}
 }
 function relResumo(d){
@@ -2960,7 +2953,7 @@ function relEmail(d,o){
   const n=relNivel(d,o),h=+fmtHM(d.agora).slice(0,2),sd=h<13?'Bom dia':h<20?'Boa tarde':'Boa noite',L=[];
   L.push(sd+',','',`Segundo as previsões meteorológicas disponíveis (IPMA e modelos numéricos), com informação no relatório de apoio à decisão do SMPC (em anexo) com a previsão para o concelho ${MUN.de} ${NM} (emitido a ${d.emitido.replace(' às ',', às ')}):`,'');
   if(sx(o,'resumo')){L.push('Em resumo:');ft(o,'resumo',relResumo(d)).forEach(l=>L.push('• '+l));L.push('')}
-  if(d.anepc&&sx(o,'anepc')){L.push(`Estados de prontidão ANEPC/CCOSR: ${anTexto(d.anepc)}${d.anepc.orig?' · '+d.anepc.orig:''}.`,'')}
+  if(d.anepc&&sx(o,'anepc')){L.push(`Estados de prontidão ANEPC/CCOSR: ${anTexto(d.anepc)}${d.anepc.orig?' · '+d.anepc.orig:''}.`);if(d.anepc.prox)L.push('EPE previsto: '+d.anepc.prox+'.');if(d.anepc.fonteFalha)L.push('Última consulta ANEPC falhou: confirmar informação.');L.push('')}
   if(d.contr&&sx(o,'contr')){L.push(`Esta previsão incorpora a previsão dedicada de ${d.contr.nome}${d.contr.emitida?' (emitida em '+d.contr.emitida+')':''}.`,'')}
   const cc=relCcom(d,o);if(cc){L.push('Informação CCOM:');cc.forEach(l=>L.push(l));L.push('')}
   if(sx(o,'sit')&&siAtivas().length){L.push('Situações em acompanhamento:');siAtivas().filter(x=>!(o.si&&o.si[x.id]&&o.si[x.id].off)).forEach(x=>{const a=siAlertas(x);L.push(`• ${x.titulo}${x.freguesia?' ('+x.freguesia+')':''}: risco ${String(x.risco||'-').toLowerCase()}, ${String(x.estado||'').toLowerCase()}${a.pend?`, ${a.pend} ação(ões) pendente(s)`:''}.`)});L.push('')}
@@ -3122,7 +3115,7 @@ function relPdf(d,o){
     if(ds.length){falta(24);doc.autoTable({startY:y,margin:{left:M,right:M},theme:'grid',styles:{font:'helvetica',fontSize:8.5,cellPadding:1.6,halign:'center',textColor:[30,41,59],lineColor:[203,213,225],lineWidth:.2},headStyles:{fillColor:AZ,textColor:255},head:[ds.map(([k])=>k)],body:[ds.map(([k])=>san(AN_CURTO[d.anepc.disp[k]]))],
       didParseCell:h=>{if(h.section==='body'){const v=d.anepc.disp[ds[h.column.index][0]];h.cell.styles.fillColor={N:[255,255,255],I:[192,192,192],II:[128,128,128],III:[64,64,64],IV:[0,0,0],X:[235,235,235]}[v];h.cell.styles.textColor=['II','III','IV'].includes(v)?[255,255,255]:[30,41,59];h.cell.styles.fontStyle='bold'}}});y=doc.lastAutoTable.finalY+2}
     else par(d.anepc.est||'',true);
-    if(d.anepc.orig)par(d.anepc.orig)}
+    if(d.anepc.orig)par(d.anepc.orig);if(d.anepc.prox)par('EPE previsto: '+d.anepc.prox);if(d.anepc.fonteFalha)par('Última consulta ANEPC falhou: confirmar informação.')}
   // o mapa encolhe para caber no resto da página (até 90 mm de altura); só muda de página se nem isso couber
   if(sx(o,'freg')){if(278-y-36<90){doc.addPage();y=16}sec('Freguesias a vigiar (próximas 48 h)');
     const h=relMapa(doc,d,M,y,CW,Math.min(150,278-y-30),falta);y+=h+1;
@@ -3336,23 +3329,54 @@ function blobB64(b){return new Promise((ok,ko)=>{const r=new FileReader();r.onlo
 
 
 
-/* ============ Briefing CCOSR / ANEPC: estados de prontidão por dispositivo (só neste navegador) ============ */
-const AN={pdfUrl:null,pdfNome:''}; // os estados (não o texto) são partilhados pelo Apps Script, ver anCarrega
-try{S.anepc=JSON.parse(localStorage.getItem('smpc_anepc')||'null')}catch(e){S.anepc=null}
+/* ============ ANEPC: briefing técnico-operacional (BTO) e comunicado técnico-operacional (CTO) ============
+   Cada documento tem os seus estados por dispositivo. Em vigor: os do briefing e, por cima, os do CTO durante o período do EPE.
+   Os estados, números, datas, resumo e determinações são partilhados pelo Apps Script (Estados.gs); o texto e o PDF ficam neste navegador. */
+const AN={pdf:{},rev:'',formRev:'',seq:0,formSeq:0,carregado:false,ocupado:false,erro:''};
 const AN_DISP=[['DIOPS','Dispositivo Integrado de Operações de Proteção e Socorro'],['DECIR','Dispositivo Especial de Combate a Incêndios Rurais'],['DIONRBQ','Dispositivo Integrado de Operações Nucleares, Radiológicas, Biológicas e Químicas'],['DIRACAERO','Dispositivo Integrado de Resposta a Acidentes com Aeronaves'],['DCDFCI-PNPG','Dispositivo Conjunto de Defesa da Floresta Contra Incêndios no Parque Nacional da Peneda-Gerês']];
 const AN_CURTO={N:'Normal',I:'Nível I',II:'Nível II',III:'Nível III',IV:'Nível IV',X:'não ativado'};
 const AN_LONGO={N:'Prontidão Normal',I:'Prontidão Nível I',II:'Prontidão Nível II',III:'Prontidão Nível III',IV:'Prontidão Nível IV',X:'Não ativado / Não aplicável'};
+const AN_TIPOS=[['bto','Briefing técnico-operacional','Briefing'],['cto','Comunicado técnico-operacional (CTO)','CTO']];
 function anTexto(a,comp){ // resumo em texto dos estados por dispositivo
   const d=(a&&a.disp)||{},en=AN_DISP.map(([k])=>[k,d[k]]).filter(e=>e[1]);
   if(!en.length)return (a&&a.est)||'';
   if(!comp)return en.map(([k,v])=>`${k}: ${AN_CURTO[v]}`).join(' · ');
   const nor=en.filter(e=>e[1]==='N').map(e=>e[0]),out=en.filter(e=>e[1]!=='N');
-  if(!out.length)return 'todos os dispositivos em Prontidão Normal';
+  if(!out.length)return en.length===AN_DISP.length?'todos os dispositivos em Prontidão Normal':nor.join(', ')+' em Normal';
   return out.map(([k,v])=>`${k} ${AN_CURTO[v]}`).join('; ')+(nor.length?`; ${nor.join(', ')} em Normal`:'')}
-function anChip(k,v){const e={N:'background:#f8fafc;color:#0f172a',I:'background:#c0c0c0;color:#0f172a',II:'background:#808080;color:#fff',III:'background:#404040;color:#fff;border-color:#94a3b8',IV:'background:#000;color:#fff;border-color:#e2e8f0',X:'background:#0b1220;color:#94a3b8;border-style:dashed'}[v]||'';
-  const t=AN_DISP.find(x=>x[0]===k);return `<span title="${esc(t?t[1]:k)} · ${esc(AN_LONGO[v]||'')}" style="${e};border:1px solid #475569;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap;${/border-color/.test(e)?'':''}"><span style="opacity:.85">${esc(k)}</span> ${esc(AN_CURTO[v]||'')}</span>`}
-function anExtrair(t){const res={},o=t.replace(/ /g,' ').match(/(CCOSR[^.\n]{0,40}|Comando Sub-?[Rr]egional[^.\n]{0,40})/i);if(o)res.orig=o[1].trim();return res}
-try{if(S.anepc&&(S.anepc.per||S.anepc.nota)){delete S.anepc.per;delete S.anepc.nota;localStorage.setItem('smpc_anepc',JSON.stringify(S.anepc))}}catch(e){}
+function anChip(k,v,extra){const e={N:'background:#f8fafc;color:#0f172a',I:'background:#c0c0c0;color:#0f172a',II:'background:#808080;color:#fff',III:'background:#404040;color:#fff;border-color:#94a3b8',IV:'background:#000;color:#fff;border-color:#e2e8f0',X:'background:#0b1220;color:#94a3b8;border-style:dashed'}[v]||'';
+  const t=AN_DISP.find(x=>x[0]===k);return `<span title="${esc(t?t[1]:k)} · ${esc(AN_LONGO[v]||'')}${extra?' · '+esc(extra):''}" style="${e};border:1px solid #475569;border-radius:5px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap"><span style="opacity:.85">${esc(k)}</span> ${esc(AN_CURTO[v]||'')}</span>`}
+// ---- leitura do texto dos PDF
+// texto do PDF sem espaços a meio das palavras: só junta espaço quando há intervalo entre os fragmentos
+async function anLerPdf(f){const lib=await ctPdfJs(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;let t='';
+  for(let i=1;i<=doc.numPages;i++){const c=await(await doc.getPage(i)).getTextContent();let ly=null,lx=null,l='';
+    c.items.forEach(it=>{if(!it.transform)return;const x=it.transform[4],y=Math.round(it.transform[5]),h=Math.abs(it.transform[3])||it.height||10;
+      if(ly!==null&&Math.abs(y-ly)>2){t+=l.replace(/\s+/g,' ').trim()+'\n';l='';lx=null}
+      if(lx!==null&&x-lx>h*.18&&!/\s$/.test(l)&&!/^\s/.test(it.str))l+=' ';l+=it.str;lx=x+(it.width||0);ly=y});
+    t+=l.replace(/\s+/g,' ').trim()+'\n'}return t}
+const AN_MES={JAN:1,FEV:2,MAR:3,ABR:4,MAI:5,JUN:6,JUL:7,AGO:8,SET:9,OUT:10,NOV:11,DEZ:12};
+const anP2=n=>String(n).padStart(2,'0');
+function anDTG(x){const m=String(x||'').replace(/\s+/g,'').match(/^(\d{2})(\d{2})(\d{2})([A-Za-z]{3})(\d{2})$/);if(!m||!AN_MES[m[4].toUpperCase()])return'';return `20${m[5]}-${anP2(AN_MES[m[4].toUpperCase()])}-${m[1]}T${m[2]}:${m[3]}`}
+function anTipo(t){if(/COMUNICADO\s+T[ÉE]CNICO[-\s]*OPERACIONAL/i.test(t))return'cto';if(/BRIEFING\s+T[ÉE]CNICO[-\s]*OPERACIONAL/i.test(t))return'bto';return null}
+function anLer(t,tipo){
+  const T=t.replace(/\u00a0/g,' '),U=T.replace(/\s+/g,' '),r={disp:{}};
+  let m=U.match(/N\s*[º°o]\s*\.?\s*(\d{1,4}\s*\/\s*\d{4})/i);if(m)r.num=m[1].replace(/\s/g,'');
+  m=U.match(/Informa[çc][ãa]o\s+v[áa]lid(?:ada|a)\s+em:?\s*(?:(\d{2})\s*([A-Za-z]{3})\s*(\d{2})\s+(\d{2}):(\d{2})|(\d{2})[-\/](\d{2})[-\/](\d{4})\s+(\d{2}):(\d{2}))/i);
+  if(m)r.emit=m[1]?(AN_MES[m[2].toUpperCase()]?`20${m[3]}-${anP2(AN_MES[m[2].toUpperCase()])}-${m[1]}T${m[4]}:${m[5]}`:''):`${m[8]}-${m[7]}-${m[6]}T${m[9]}:${m[10]}`;
+  if(tipo==='cto'){
+    m=U.match(/entre\s+(\d{6}\s*[A-Za-z]{3}\s*\d{2})\s+e\s+(\d{6}\s*[A-Za-z]{3}\s*\d{2})/i);if(m){r.desde=anDTG(m[1]);r.ate=anDTG(m[2])}
+    // CTO: campos temporais e texto podem ser extraídos, mas o anexo pode listar várias sub-regiões.
+    // Nunca assumir DIOPS ou a linha de Cávado de outra tabela. Estados do CTO: seleção manual pelo operador.
+    m=U.match(/Assunto\s+([\s\S]{5,320}?)\s+(?:De acordo com|Informa[çc][ãa]o (?:hidrol|meteor))/i);
+    if(m){const a=m[1].trim(),q=a.match(/^[A-ZÀ-Ý0-9ºª\s\-–]+?\s+([A-ZÀ-Ý][a-zà-ÿ][\s\S]*)$/);r.resumo=(q&&q[1].length>10?q[1]:a).replace(/\s*\.?$/,'.')}
+    const L=T.replace(/COMUNICADO T[ÉE]CNICO-OPERACIONAL SUB-REGIONAL[\s\S]*?car[áa]cter:\s*RESERVADO/gi,'');
+    const L2=(()=>{const q=L.search(/DETERMINA[ÇC][ÕO]ES\s+OPERACIONAIS/i);return q>=0?L.slice(q):L})();
+    m=L2.match(/(?:^|\n)\s*[a-z]\s*[.)]\s*Aos\s+Servi[çc]os\s+Municipais\s+de\s+Prote[çc][ãa]o\s+Civil\s*\n?([\s\S]*?)(?=\n\s*[a-z]\s*[.)]\s+Aos\s|\n\s*[g-z]\.\s|\n\s*Aos\s+oficiais|A Autoridade Nacional de Emerg[êe]ncia e Prote[çc][ãa]o Civil,\s+atrav|Comandante Sub-Regional|$)/i);
+    if(m)r.det=m[1].replace(/\s*\n\s*/g,' ').replace(/\s+(?=\d{1,2}\)\s)/g,'\n').trim().slice(0,1500)}
+  else{
+    m=U.match(/Determina[çc][õo]es\s+Operacionais\s*([\s\S]*?)(?=\s+N\s+Prontid[ãa]o\s+Normal|\s+Perigo de Inc[êe]ndio|$)/i);
+    if(m){const d=m[1].replace(/[•·]\s*/g,'\n').trim();if(d&&!/^nada a referir\.?$/i.test(d))r.det=d.slice(0,1500)}}
+  return r}
 // deteção pelo sombreado: lê as cores das células junto aos nomes dos dispositivos (só PDF com texto selecionável)
 async function anDetect(f){
   const lib=await ctPdfJs(),doc=await lib.getDocument({data:await f.arrayBuffer()}).promise;
@@ -3380,56 +3404,108 @@ function munMarca(){ // escala de quatro níveis: pior proposta (chuva e vento, 
   const por=[nc!=null&&`precipitação, vento e frio: ${NOMEN[nc]}`,ni!=null&&`incêndios rurais: ${NOMEN[ni]}`].filter(Boolean).join(' · ');
   e.style.setProperty('--mc',PN[n][1]);
   e.innerHTML=`<span>Estados de prontidão do Município:</span> ${PN.map(([t,c,tx],i)=>`<span style="${i===n?`background:${c};color:${tx};border:1px solid ${c}`:'background:#0b1220;color:#64748b;border:1px solid #334155'};border-radius:5px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap">${t}</span>`).join(' ')} <span class="ex" style="font-size:12px;opacity:.7">recomendado pelo painel (pior nível nas próximas 48 h${por?': '+por:''}) · a validar pelo CorMPC</span>`}
+const anAgora=()=>localNaive(new Date()).slice(0,16);
+const anDH=x=>x?`${x.slice(8,10)}/${x.slice(5,7)} ${x.slice(11,16)}`:'';
+const anPer=D=>D.desde&&D.ate?`de ${anDH(D.desde)} a ${anDH(D.ate)}`:D.desde?`a partir de ${anDH(D.desde)}`:D.ate?`até ${anDH(D.ate)}`:'';
+const anRef=(k,D)=>`${k==='cto'?'CTO':'Briefing'}${D.num?' n.º '+D.num:''}${D.emit?' de '+anDH(D.emit):''}`;
+const anTem=a=>!!(a&&(a.docs?.bto||a.docs?.cto||Object.keys(a.disp||{}).length||a.est||a.prox));
+const anTemDoc=D=>D&&(Object.keys(D.disp||{}).length||D.num||D.orig||D.emit||D.desde||D.ate||D.resumo||D.det||D.texto||D.pdf);
+function anNorm(a){if(!a)return null;if(a.docs)return a;
+  return {docs:{bto:{num:'',emit:'',desde:'',ate:a.ate||'',disp:a.disp||{},resumo:'',det:'',orig:a.orig||''},cto:null},guardado:a.guardado,por:a.por}}
+function anDataValida(x){if(!x)return false;if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x))return false;const d=new Date(x+'Z');return Number.isFinite(+d)&&d.toISOString().slice(0,16)===x}
+function anVerifica(a){if(!a||!a.docs)throw Error('Selecione pelo menos um documento.');for(const [k,D] of Object.entries(a.docs)){if(!D)continue;
+  if(!Object.keys(D.disp||{}).length)throw Error('Confirme pelo menos um estado no '+k.toUpperCase()+'.');
+  if([D.emit,D.ate,D.desde].some(x=>x&&!anDataValida(x)))throw Error('Data/hora inválida.');if((D.det||'').length>1500||(D.resumo||'').length>300||(D.num||'').length>30)throw Error('Reduza o resumo ou as determinações aos limites indicados.');
+  if(k==='cto'&&(!D.desde||!D.ate||D.desde>=D.ate))throw Error('Confirme o início e o fim do período do CTO.');}}
+function anRecalc(a,ag=anAgora()){if(!a)return null;const B=a.docs.bto,C=a.docs.cto,bVal=!!B&&(!B.ate||(anDataValida(B.ate)&&ag<B.ate));
+  const valido=!!C&&anDataValida(C.desde)&&anDataValida(C.ate)&&C.desde<C.ate, cDisp=valido&&Object.keys(C.disp||{}).length;
+  const cAt=cDisp&&C.desde<=ag&&ag<C.ate,cFut=cDisp&&ag<C.desde,cFim=valido&&ag>=C.ate;
+  const disp=Object.assign({},bVal?B.disp:{},cAt?C.disp:{});a.disp=disp;a.cAt=!!cAt;a.prox=cFut?C:null;a.cFim=!!cFim;a.bFim=!!B&&!bVal;
+  a.est=Object.keys(disp).length?anTexto({disp},true):'Sem estados atualmente válidos';
+  a.orig=[B&&anTemDoc(B)?(B.orig&&!B.num&&!B.emit?B.orig:anRef('bto',B)+(B.orig?' · '+B.orig:''))+(a.bFim?' (validade terminada)':''):'',C&&anTemDoc(C)?anRef('cto',C)+(C.orig?' · '+C.orig:'')+(anPer(C)?` (${anPer(C)})`:'')+(cFim?' terminado':!valido?' (período por confirmar)':''):''].filter(Boolean).join(' · ');
+  a.ate=cAt?C.ate:bVal?B.ate:'';a.det=[C&&C.det&&!cFim?`CTO${C.num?' n.º '+C.num:''}:\n${C.det}`:'',B&&B.det&&bVal?`Briefing${B.num?' n.º '+B.num:''}:\n${B.det}`:''].filter(Boolean).join('\n\n');
+  a.resumo=C&&C.resumo&&!cFim?C.resumo:'';return a}
+const anProxTxt=a=>a&&a.prox?`a partir de ${anDH(a.prox.desde)}, ${anTexto({disp:a.prox.disp})}${a.prox.ate?' até '+anDH(a.prox.ate):''} (CTO${a.prox.num?' n.º '+a.prox.num:''})`:'';
+const anProxHtml=a=>{const P=a.prox;return `<span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap" title="${esc(P.resumo||'')}"><span style="font-size:12px;color:#fbbf24;font-weight:700">A partir de ${esc(anDH(P.desde))}:</span> ${AN_DISP.filter(([k])=>P.disp[k]).map(([k])=>anChip(k,P.disp[k],'CTO')).join(' ')} <span style="font-size:12px;color:#fbbf24">${P.ate?'até '+esc(anDH(P.ate))+' ':''}(CTO${P.num?' n.º '+esc(P.num):''}${P.resumo?': '+esc(P.resumo.replace(/\.$/,'')):''})</span></span>`};
+S.anepc=null;try{localStorage.removeItem('smpc_anepc')}catch(e){};
+function anGerir(){return !!AUTH.s&&MUN.modulos.anepc!==false&&podeEditar('briefing')}
+function anPodeLer(){return !!AUTH.s&&AUTH.s.id!=='COLABORADOR'&&MUN.modulos.anepc!==false&&temAcesso('prontidao')&&!EQ_TERRENO0}
+function anSoltarPdf(){Object.values(AN.pdf).forEach(p=>{try{URL.revokeObjectURL(p.url)}catch(e){}});AN.pdf={}}
+function anLimpar(){AN.seq++;AN.formSeq++;anSoltarPdf();AN.rev='';AN.formRev='';AN.carregado=false;AN.ocupado=false;AN.erro='';S.anepc=null;try{$('anOv').classList.remove('on');$('anDocs').replaceChildren();$('anPrev').replaceChildren();$('anMsg').textContent='';$('anConfirm').checked=false;anMarca()}catch(e){}}
 function anMarca(){
-  const e=$('faixaAnepc');if(!e)return;const a=S.anepc;
-  if(!a||(!a.est&&!a.disp)){e.style.setProperty('--anc','#64748b');e.className='on';e.innerHTML=`<span>Estados de prontidão ANEPC/CCOSR:</span> <span class="anE" style="color:#94a3b8">sem briefing carregado neste navegador</span>${podeEditar('briefing')?' <span class="ex" style="font-size:12px">(botão Briefing ANEPC)</span>':''}`;return}
-  const exp=a.ate&&localNaive(new Date())>a.ate.slice(0,16),d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);
+  const e=$('faixaAnepc');if(!e)return;const a=anPodeLer()?S.anepc:null;
+  if(!anTem(a)){e.style.setProperty('--anc','#64748b');e.className='on';e.innerHTML=`<span>Estados de prontidão ANEPC:</span> <span class="anE" style="color:#94a3b8">${AN.erro?'fonte ANEPC indisponível':AN.carregado?'sem briefing nem CTO carregado':'a consultar documentos ANEPC…'}</span>${podeEditar('briefing')?' <span class="ex" style="font-size:12px">(botão ANEPC · BTO/CTO)</span>':''}`;return}
+  const exp=a.ate&&anAgora()>a.ate.slice(0,16),d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);
   e.style.setProperty('--anc',AN_COR_BORDA(a));e.className='on';
-  e.innerHTML=`<span>Estados de prontidão ANEPC/CCOSR:</span> ${en.length?en.map(([k])=>anChip(k,d[k])).join(' '):`<span class="anE">${esc(a.est)}</span>`}${exp?' <span class="ex">(expirado)</span>':''}${a.orig?` <span class="ex" style="font-size:12px">${esc(a.orig)}</span>`:''}`}
-function anLerSel(){const d={};AN_DISP.forEach(([k],i)=>{const v=$('anD'+i).value;if(v)d[k]=v});return d}
-function anPoeSel(d){AN_DISP.forEach(([k],i)=>$('anD'+i).value=(d&&d[k])||'')}
-function anPreencher(r){if(r.orig&&!$('anOrig').value)$('anOrig').value=r.orig}
-function anAbrir(){const a=S.anepc;$('anOv').classList.add('on');
-  if(a&&!$('anOrig').dataset.on){$('anOrig').dataset.on=1;anPoeSel(a.disp);$('anOrig').value=a.orig||'';$('anTxt').value=a.texto||'';$('anAte').value=a.ate||''}}
-$('btnAn').onclick=anAbrir;$('anFecha').onclick=()=>$('anOv').classList.remove('on');
-$('anPdf').onchange=async e=>{const f=e.target.files[0];if(!f)return;const m=$('anMsg');m.style.color='';m.textContent='A ler o PDF…';
-  try{if(AN.pdfUrl)URL.revokeObjectURL(AN.pdfUrl);AN.pdfUrl=URL.createObjectURL(f);AN.pdfNome=f.name;$('anAbrePdf').style.display='';
-    let t='';try{t=await ctLerPdf(f)}catch(x){}$('anTxt').value=t;anPreencher(anExtrair(t));
-    let det=null;try{det=await anDetect(f)}catch(x){}
-    if(det){anPoeSel(det);m.style.color='#6ee7b7';m.textContent='Li os estados pelo sombreado das células: '+anTexto({disp:det})+'. Compare com o PDF e corrija se for preciso; depois carregue em Guardar.'}
-    else{m.style.color='#fbbf24';m.textContent='Não consegui ler o sombreado deste PDF (pode ser uma imagem). Escolha o estado de cada dispositivo nas listas, conforme o briefing, e carregue em Guardar.'}}
-  catch(err){m.style.color='#fca5a5';m.textContent='Não consegui ler o PDF: '+err.message+'. Escolha os estados nas listas.'}e.target.value=''};
-$('anTxt').oninput=()=>{};
-$('anAbrePdf').onclick=()=>{if(AN.pdfUrl)window.open(AN.pdfUrl,'_blank','noopener')};
-$('anGuarda').onclick=()=>{
-  const disp=anLerSel(),tem=Object.keys(disp).length>0;
-  S.anepc=tem?{disp,est:anTexto({disp},true),orig:$('anOrig').value.trim(),ate:$('anAte').value,texto:$('anTxt').value,pdf:AN.pdfNome,guardado:new Date().toISOString()}:null;
-  try{if(S.anepc)localStorage.setItem('smpc_anepc',JSON.stringify(S.anepc));else localStorage.removeItem('smpc_anepc')}catch(e){}
-  anPartilha(S.anepc);
-  anMarca();$('anMsg').style.color='#6ee7b7';$('anMsg').textContent=tem?'Estados guardados e mostrados no painel. Passam também para o relatório e para as mensagens.':'Sem estados: a faixa foi retirada.'};
-$('anRemove').onclick=()=>{S.anepc=null;anPartilha(null);try{localStorage.removeItem('smpc_anepc')}catch(e){}['anOrig','anAte','anTxt'].forEach(i=>$(i).value='');anPoeSel(null);$('anOrig').dataset.on='';anMarca();$('anMsg').style.color='#6ee7b7';$('anMsg').textContent='Removido.'};
-
-
-/* Estados partilhados com todos os perfis através do Apps Script (Estados.gs): só os níveis, origem e validade;
-   o texto e o PDF do briefing ficam neste navegador. */
-async function anPartilha(a){
-  if(!AUTH.s||!podeEditar('briefing'))return;
-  try{const j=await authPost(a?{acao:'an_set',t:AUTH.s.t,estados:{disp:a.disp,est:a.est,orig:a.orig,ate:a.ate}}:{acao:'an_del',t:AUTH.s.t});
-    $('anMsg').textContent+=j.ok?' Partilhados com todos os perfis do painel.':' Não foi possível partilhar: '+(j.erro||'erro')+'.';
-    if(j.ok&&j.estados){S.anepc.guardado=j.estados.guardado;try{localStorage.setItem('smpc_anepc',JSON.stringify(S.anepc))}catch(e){}}
-  }catch(e){$('anMsg').textContent+=' Sem ligação ao servidor: os estados ficaram só neste navegador.'}
-}
-async function anCarrega(){
-  if(AUTH.s?.id==='COLABORADOR')return;
-  if(!AUTH.s||!temAcesso('prontidao')||EQ_TERRENO0)return;
-  try{const j=await authPost({acao:'an_get',t:AUTH.s.t});if(!j||!j.ok)return;
-    const g=j.estados,l=S.anepc;
-    if(!g){if(l&&l.guardado&&!podeEditar('briefing')){S.anepc=null}}
-    else if(!l||String(g.guardado)>String(l.guardado||'')||l.guardado===g.guardado)
-      S.anepc=Object.assign({},g,l&&l.guardado===g.guardado?{texto:l.texto,pdf:l.pdf}:{});
-    anMarca();try{desenharTudo()}catch(e){}
-  }catch(e){}
-}
+  e.innerHTML=`<span>Estados de prontidão ANEPC${a.prox?' · <b>agora</b>':''}:</span> ${en.length?en.map(([k])=>anChip(k,d[k],a.cAt&&a.docs.cto.disp[k]?'CTO':'')).join(' '):`<span class="anE">${esc(a.est||'sem estados')}</span>`}${exp?' <span class="ex">(validade terminada: confirmar)</span>':''}`+
+    (a.prox?`<div style="flex-basis:100%">${anProxHtml(a)}</div>`:'')+
+    (a.resumo&&a.cAt?` <span class="ex" style="font-size:12px;opacity:.85">${esc(a.resumo)}${a.docs.cto.ate?' (até '+esc(anDH(a.docs.cto.ate))+')':''}</span>`:'')+
+    (a.orig?` <span class="ex" style="font-size:12px">${esc(a.orig)}</span>`:'')+
+    (AN.erro?` <span class="ex">Última consulta falhou; confirme a informação.</span>`:'')+
+    (anGerir()&&a.det?`<details><summary>Determinações</summary><pre>${esc(a.det)}</pre></details>`:'')}
+setInterval(()=>{if(S.anepc&&anPodeLer()){const p=JSON.stringify([S.anepc.disp,!!S.anepc.prox,S.anepc.cFim,S.anepc.bFim]);anRecalc(S.anepc);if(p!==JSON.stringify([S.anepc.disp,!!S.anepc.prox,S.anepc.cFim,S.anepc.bFim])){anMarca();try{desenharTudo()}catch(e){}}}},60000);
+// ---- janela
+const anSel=(k,i)=>`<label title="${esc(AN_DISP[i][1])}">${AN_DISP[i][0]}<select id="an_${k}_d${i}"><option value="">Não indicado</option>${['N','I','II','III','IV','X'].map(v=>`<option value="${v}">${AN_LONGO[v]}</option>`).join('')}</select></label>`;
+function anForm(){$('anDocs').innerHTML=AN_TIPOS.map(([k,nome])=>`<fieldset id="an_${k}"><legend>${nome}</legend>
+  <div class="an2"><label>N.º<input id="an_${k}_num" placeholder="n.º / ano" maxlength="30"></label><label>Emitido em (hora local)<input type="datetime-local" id="an_${k}_emit"></label></div>
+  ${k==='cto'?`<div class="an2"><label>Período do CTO de (hora local)<input type="datetime-local" id="an_${k}_desde"></label><label>até (hora local)<input type="datetime-local" id="an_${k}_ate"></label></div>`
+    :`<label>Válido até (opcional; hora local)<input type="datetime-local" id="an_${k}_ate"></label>`}
+  <p class="rn">${k==='cto'?'Selecione manualmente os estados aplicáveis à sub-região, após confirmar o Anexo I. Durante a validade substituem apenas os dispositivos indicados no briefing.':'Estado de cada dispositivo (cor das células: branco = Normal; cinzentos e preto = Nível I a IV; ponteado = não ativado / não aplicável).'}</p>
+  <div class="an2">${AN_DISP.map((_,i)=>anSel(k,i)).join('')}</div>
+  <label>Origem (opcional)<input id="an_${k}_orig" maxlength="160" placeholder="Ex.: CSREPC Cávado"></label>
+  <label>${k==='cto'?'Assunto':'Resumo (opcional)'}<input id="an_${k}_resumo" maxlength="300"></label>
+  <label>Determinações${k==='cto'?' para o SMPC':' operacionais'}<textarea id="an_${k}_det" maxlength="1500" rows="${k==='cto'?5:2}" spellcheck="false"></textarea></label>
+  <details><summary>Texto completo (apenas nesta sessão de trabalho)</summary><textarea id="an_${k}_texto" rows="6" spellcheck="false"></textarea></details>
+  <div class="rb"><button type="button" class="sec" id="an_${k}_pdf" style="display:none">Abrir PDF</button><button type="button" class="sec" id="an_${k}_tira">Retirar este documento</button></div></fieldset>`).join('');
+  AN_TIPOS.forEach(([k])=>{$(`an_${k}_pdf`).onclick=()=>{if(AN.pdf[k])window.open(AN.pdf[k].url,'_blank','noopener')};
+    $(`an_${k}_tira`).onclick=()=>{anPoe(k,null);if(AN.pdf[k]){URL.revokeObjectURL(AN.pdf[k].url);delete AN.pdf[k]}$(`an_${k}_pdf`).style.display='none';$('anConfirm').checked=false;anPrev()}});
+  $('anDocs').oninput=$('anDocs').onchange=()=>{$('anConfirm').checked=false;anPrev()}}
+function anPoe(k,D){D=D||{};['num','emit','desde','ate','orig','resumo','det','texto'].forEach(f=>{const el=$(`an_${k}_${f}`);if(el)el.value=D[f]||''});
+  AN_DISP.forEach(([d],i)=>$(`an_${k}_d${i}`).value=(D.disp&&D.disp[d])||'');$(`an_${k}`).dataset.orig=D.orig||'';$(`an_${k}`).dataset.pdf=D.pdf||''}
+function anTira(k){const D={disp:{}};['num','emit','desde','ate','orig','resumo','det','texto'].forEach(f=>{const el=$(`an_${k}_${f}`);D[f]=el?el.value.trim():''});
+  AN_DISP.forEach(([d],i)=>{const v=$(`an_${k}_d${i}`).value;if(v)D.disp[d]=v});D.pdf=(AN.pdf[k]&&AN.pdf[k].nome)||$(`an_${k}`).dataset.pdf||'';
+  return anTemDoc(D)?D:null}
+function anDoForm(){const docs={bto:anTira('bto'),cto:anTira('cto')};return docs.bto||docs.cto?anRecalc({docs}):null}
+function anPrev(){const a=anDoForm(),el=$('anPrev');AN_TIPOS.forEach(([k])=>$(`an_${k}`).classList.toggle('anVz',!(a&&a.docs[k])));
+  if(!a){el.innerHTML='<p class="rn">Sem documentos. Anexe o briefing, o CTO ou os dois.</p>';return}
+  const d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);
+  el.innerHTML=`<div class="anQ"><b>Em vigor agora</b><div style="display:flex;gap:6px;flex-wrap:wrap">${en.length?en.map(([k])=>anChip(k,d[k],a.cAt&&a.docs.cto.disp[k]?'CTO':'')).join(''):'<span class="rn">sem estados indicados</span>'}</div>
+    ${a.prox?`<div>${anProxHtml(a)}</div>`:''}${a.cFim?'<div class="rn">O período do CTO já terminou: só se mostram os estados do briefing que ainda sejam válidos.</div>':''}
+    ${a.orig?`<div class="rn">${esc(a.orig)}</div>`:''}</div>
+    ${a.resumo?`<div class="anQ"><b>Assunto do CTO</b><div>${esc(a.resumo)}</div></div>`:''}
+    ${a.det?`<div class="anQ"><b>Determinações</b><pre>${esc(a.det)}</pre></div>`:''}`}
+async function anAbrir(){if(!anGerir()||AN.ocupado)return;await anCarrega();if(!anGerir())return;
+  if(!AN.carregado||AN.erro){alert('Não foi possível consultar os documentos ANEPC. Tente novamente.');return}
+  AN.formSeq++;anSoltarPdf();anForm();$('anTipoPdf').value='';$('anPdf').value='';AN.formRev=AN.rev;$('anConfirm').checked=false;$('anMsg').textContent='';$('anOv').classList.add('on');
+  AN_TIPOS.forEach(([k])=>anPoe(k,S.anepc&&S.anepc.docs[k]));anPrev()}
+$('btnAn').onclick=anAbrir;$('anFecha').onclick=()=>{if(!AN.ocupado){AN.formSeq++;$('anOv').classList.remove('on');anSoltarPdf();$('anDocs').replaceChildren();$('anPrev').replaceChildren();$('anConfirm').checked=false}};
+$('anPdf').onchange=async e=>{const f=e.target.files[0];if(!f||!anGerir()||AN.ocupado)return;const t0=AUTH.s.t,seq0=++AN.formSeq,tipo=$('anTipoPdf').value;const m=$('anMsg');m.style.color='';m.textContent='A ler o PDF…';if(!$('an_bto'))anForm();
+  try{let t='';try{t=await anLerPdf(f)}catch(x){}
+    if(AUTH.s?.t!==t0||AN.formSeq!==seq0||!$('anOv').classList.contains('on'))return;let detTipo=anTipo(t),k=tipo||detTipo;if(!k||(tipo&&detTipo&&tipo!==detTipo)){m.textContent='Tipo de documento não confirmado. Escolha o tipo correto e volte a anexar o PDF.';return}const qual='';
+    const r=anLer(t,k);if(k==='bto'&&!Object.keys(r.disp).length){let det=null;try{det=await anDetect(f)}catch(x){}if(det)r.disp=det}
+    if(AUTH.s?.t!==t0||AN.formSeq!==seq0||!$('anOv').classList.contains('on'))return; $('anConfirm').checked=false;r.texto=t;anPoe(k,Object.assign({},r,{pdf:f.name}));
+    if(AN.pdf[k])URL.revokeObjectURL(AN.pdf[k].url);AN.pdf[k]={url:URL.createObjectURL(f),nome:f.name};$(`an_${k}_pdf`).style.display='';
+    const nome=k==='cto'?'CTO':'briefing',n=Object.keys(r.disp).length;
+    m.style.color=n?'#6ee7b7':'#fbbf24';
+    m.textContent=`Li o ${nome}${r.num?' n.º '+r.num:''}${r.emit?' de '+anDH(r.emit):''}. `+(n?`Estados: ${anTexto({disp:r.disp})}${k==='cto'&&(r.desde||r.ate)?', '+anPer(r):''}. Compare com o PDF e corrija se for preciso; depois carregue em Guardar.`
+      :`${k==='cto'?'CTO: selecione manualmente os estados aplicáveis ao Cávado e confirme o período.':'Não consegui ler os estados pelo sombreado. Escolha-os nas listas, conforme o documento.'}`)+qual;
+    $(`an_${k}`).scrollIntoView({block:'start',behavior:'smooth'});anPrev()}
+  catch(err){if(AUTH.s?.t===t0&&AN.formSeq===seq0){m.style.color='#fca5a5';m.textContent='Não consegui ler o PDF: '+err.message+'. Preencha os campos à mão.'}}finally{if(AN.formSeq===seq0)e.target.value=''}};
+// Só o servidor confirma a publicação. Dados reservados não ficam em localStorage.
+const anLeve=D=>D?{num:D.num||'',emit:D.emit||'',desde:D.desde||'',ate:D.ate||'',disp:D.disp||{},orig:D.orig||'',resumo:D.resumo||'',det:D.det||''}:null;
+async function anPartilha(a){if(!anGerir()||AN.ocupado)return;const t=AUTH.s.t,msg=$('anMsg');AN.ocupado=true;AN.seq++;AN.formSeq++;$('anPdf').value='';$('anGuarda').disabled=$('anRemove').disabled=true;
+ try{const j=await authPost(a?{acao:'an_set',t,rev:AN.formRev,estados:{docs:{bto:anLeve(a.docs.bto),cto:anLeve(a.docs.cto)}}}:{acao:'an_del',t,rev:AN.formRev});
+  if(AUTH.s?.t!==t)return;if(!j.ok)throw Error(j.erro||'Falha no servidor.');AN.rev=AN.formRev=j.estados?.guardado||'';AN.carregado=true;AN.erro='';S.anepc=anRecalc(anNorm(j.estados));
+  $('anConfirm').checked=false;msg.style.color='#6ee7b7';msg.textContent=a?'Guardado no servidor. Estados e referências partilhados com os perfis autorizados.':'Documentos retirados do servidor.';
+  if(!a){anSoltarPdf();AN_TIPOS.forEach(([k])=>anPoe(k,null));anPrev()}anMarca();try{desenharTudo()}catch(e){}
+ }catch(e){if(AUTH.s?.t===t){msg.style.color='#fca5a5';msg.textContent='Não confirmado pelo servidor: '+e.message;}}
+ finally{if(AUTH.s?.t===t){AN.ocupado=false;$('anGuarda').disabled=$('anRemove').disabled=false;}}}
+$('anGuarda').onclick=()=>{if(!anGerir()||AN.ocupado)return;try{const a=anDoForm();anVerifica(a);if(!$('anConfirm').checked)throw Error('Confirme os estados e o período no documento original.');anPartilha(a)}catch(e){$('anMsg').style.color='#fca5a5';$('anMsg').textContent=e.message}};
+$('anRemove').onclick=async()=>{if(!anGerir()||AN.ocupado)return;if(confirm('Retirar o briefing e o CTO do painel?'))anPartilha(null)};
+async function anCarrega(){if(!anPodeLer()||AN.ocupado)return;const t=AUTH.s.t,seq=++AN.seq;
+ try{const j=await authPost({acao:'an_get',t});if(AUTH.s?.t!==t||seq!==AN.seq)return;if(!j.ok)throw Error(j.erro||'Erro');
+  AN.carregado=true;AN.erro='';AN.rev=j.estados?.guardado||'';S.anepc=anRecalc(anNorm(j.estados));anMarca();try{desenharTudo()}catch(e){}
+ }catch(e){if(AUTH.s?.t===t&&seq===AN.seq){AN.erro=e.message;anMarca()}}}
 setInterval(anCarrega,300000);
 
 /* ============ Previsão meteorológica contratada (texto/PDF, só neste navegador) ============ */
@@ -3587,7 +3663,7 @@ function msgEnt(d,o,tipo){
     f.ipma.forEach(x=>L.push('⚠️ '+x));
   }
   {const b=msgBlocos(d,tipo==='ccom'?8:4);if(b.length)L.push('',`*Previsão por blocos de 6 h (próximas ${b.length*6} h):*`,...b)}
-  if(d.anepc)L.push(`🛡️ *ANEPC/CCOSR:* ${anTexto(d.anepc,true)}`);
+  if(d.anepc){L.push(`🛡️ *ANEPC/CCOSR:* ${anTexto(d.anepc,true)}`);if(d.anepc.prox)L.push('   EPE previsto: '+d.anepc.prox);if(d.anepc.fonteFalha)L.push('   Última consulta falhou: confirmar.');}
   if(d.contr)L.push('',`📑 Inclui a previsão dedicada de ${d.contr.nome}${d.contr.emitida?' ('+d.contr.emitida+')':''}.`);
   if(cc){L.push('',`🏛️ *CCOM:* ${cc[0]}`)}
   if(f.n>=1&&f.p){L.push('','*Medidas:*');
@@ -4008,9 +4084,7 @@ const rpDiaNome=(D,curto)=>{const n=DIAS_EXT[rpDow(D.dia)];const t=(curto?n.repl
 /* ---- textos propostos ---- */
 function rpAvisos(ini,fim){const N={yellow:'Amarelo',orange:'Laranja',red:'Vermelho'};
   return avisosOrd().filter(w=>sobrepoe(w,{ini,fim})).map(w=>`${N[w.nivel]||w.nivel} · ${w.tipo} · ${avVigor(w)?'em vigor':'previsto'} · ${rpDM(w.inicio)} ${w.inicio.slice(11,16)} a ${rpDM(w.fim)} ${w.fim.slice(11,16)}`)}
-function rpPront(){const a=S.anepc;if(!a||(!a.est&&!a.disp))return'';
-  const exp=a.ate&&localNaive(new Date())>a.ate.slice(0,16);
-  return(anTexto(a)||a.est)+(a.orig?' · '+a.orig:'')+(exp?' (briefing expirado: confirmar)':'')}
+function rpPront(){const a=S.anepc;if(!anTem(a)||!anPodeLer())return'';return [anTexto(a)||a.est,a.orig,a.prox?'EPE previsto: '+anProxTxt(a):'',AN.erro?'Última consulta falhou: confirmar.':''].filter(Boolean).join(' · ')}
 function rpTextos(de,ate,extra){
   const L=RP.L,H=RP.H,T={},sg=rpSignif(L),av=[];
   const fregs=rpConta(L,rpFreg),tips=rpConta(L,o=>(o.natureza||'Outras').trim()||'Outras');
@@ -4143,9 +4217,9 @@ function rpPdf(o){
     if(on('sig')&&tx('sig')){sec(`Ocorrências significativas (${RP.crit||'mais de '+CFG.SIG.meios+' meios'})`);lin('sig').forEach(l=>par(l,lin('sig').length>1||/ · /.test(l)))}
     if(on('freg')&&tx('freg')){sec('Freguesias afetadas');const{P,R}=pares('freg');R.forEach(l=>par(l));
       if(P.length){falta(12);const h=Math.ceil(P.length/2),y0=y,a=tab(['Freguesia','N.º'],P.slice(0,h),M,CW/2-2,{columnStyles:{1:{halign:'right',cellWidth:12}}});y=y0;const b=P.length>h?tab(['Freguesia','N.º'],P.slice(h),M+CW/2+2,CW/2-2,{columnStyles:{1:{halign:'right',cellWidth:12}}}):a;y=Math.max(a,b)}}
-    if(on('pront')&&tx('pront')){sec('Estados de prontidão em vigor (briefing CCOS Cávado)');const a=S.anepc,ds=(a&&a.disp&&tx('pront')===(o.ger.pront||'').trim())?AN_DISP.filter(([k])=>a.disp[k]):[];
+    if(on('pront')&&tx('pront')){sec('Estados de prontidão ANEPC / CCOSR');const a=S.anepc,ds=(a&&a.disp&&tx('pront')===(o.ger.pront||'').trim())?AN_DISP.filter(([k])=>a.disp[k]):[];
       if(ds.length){falta(16);y=tab(ds.map(([k])=>k),[ds.map(([k])=>AN_CURTO[a.disp[k]])],M,CW,{styles:{font:'helvetica',fontSize:8.5,cellPadding:1.6,halign:'center',textColor:INK,lineColor:[203,213,225],lineWidth:.2},
-        didParseCell:h=>{if(h.section==='body'){const v=a.disp[ds[h.column.index][0]];h.cell.styles.fillColor={N:[255,255,255],I:[192,192,192],II:[128,128,128],III:[64,64,64],IV:[0,0,0],X:[235,235,235]}[v];h.cell.styles.textColor=['II','III','IV'].includes(v)?[255,255,255]:INK;h.cell.styles.fontStyle='bold'}}});if(a.orig)par(a.orig)}
+        didParseCell:h=>{if(h.section==='body'){const v=a.disp[ds[h.column.index][0]];h.cell.styles.fillColor={N:[255,255,255],I:[192,192,192],II:[128,128,128],III:[64,64,64],IV:[0,0,0],X:[235,235,235]}[v];h.cell.styles.textColor=['II','III','IV'].includes(v)?[255,255,255]:INK;h.cell.styles.fontStyle='bold'}}});if(a.orig)par(a.orig);if(a.prox)par('EPE previsto: '+anProxTxt(a));if(AN.erro)par('Última consulta ANEPC falhou: confirmar.')}
       else lin('pront').forEach(l=>par(l))}
     const P=(o.prevD||[]);
     if((on('prevTab')&&P.length)||(on('prev')&&tx('prev'))||(on('avisos')&&tx('avisos'))){if(y>200){doc.addPage();y=16}sec(`Previsão meteorológica até ${rpDiaNome({dia:$('rpPrevAte').value}).toLowerCase()} (concelho ${MUN.de} ${NM})`)}
@@ -4323,8 +4397,8 @@ function bfTMun(){if(!(S.calc&&S.calc[PP]))return null;const g=(f,w)=>{try{const
   const mx=Math.max(0,...L.flatMap(r=>[r[1],r[2]]).filter(v=>v!=null));
   return{h:['Risco','Hoje','Amanhã'],num:[1,2],R:L.map(r=>[r[0],c(r[1]),c(r[2])]),foot:['Estado recomendado (48 h)',c(mx),''],nota:'Proposta do painel; a validar pelo CorMPC.'}}
 const AN_COR={N:['#f8fafc','#0f172a'],I:['#c0c0c0','#0f172a'],II:['#808080','#fff'],III:['#404040','#fff'],IV:['#000000','#fff'],X:['#e2e8f0','#475569']};
-function bfTAn(){const a=S.anepc;if(!a||(!a.est&&!a.disp))return null;const d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);const exp=a.ate&&localNaive(new Date())>a.ate.slice(0,16);
-  const nota=[a.orig,a.ate?`válido até ${rpDM(a.ate)} ${a.ate.slice(11,16)}`:'',exp?'expirado: confirmar':''].filter(Boolean).join(' · ');
+function bfTAn(){const a=S.anepc;if(!anTem(a)||!anPodeLer())return null;const d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);const exp=a.ate&&localNaive(new Date())>a.ate.slice(0,16);
+  const nota=[a.orig,a.ate?`válido até ${rpDM(a.ate)} ${a.ate.slice(11,16)}`:'',exp?'expirado: confirmar':'',a.prox?'EPE previsto: '+anProxTxt(a):'',AN.erro?'Última consulta falhou: confirmar.':''].filter(Boolean).join(' · ');
   return{h:['Dispositivo','Estado'],num:[1],R:en.length?en.map(([k])=>{const c=AN_COR[d[k]]||['#fff','#0f172a'];return[k,bfCel(AN_LONGO[d[k]]||d[k],c[0],c[1])]}):[['Estado',a.est]],nota}}
 // HTML (formulário e apresentação)
 const bfTd=(c,i,num)=>{const al=num&&num.includes(i)?'text-align:center;':'';return c&&typeof c==='object'?`<td style="${al}background:${c.bg};color:${c.fg};font-weight:700">${esc(String(c.t))}</td>`:`<td style="${al}">${esc(String(c==null?'':c))}</td>`};
@@ -4645,7 +4719,7 @@ $('rpOutlook').onclick=async()=>{if(!RP.pdf){$('rpMsg').textContent='Gere primei
   if(url.length>1900){completo=false;try{await navigator.clipboard.writeText(corpo)}catch(e){}url='mailto:?subject='+encodeURIComponent(ass)+'&body='+encodeURIComponent('Cole aqui o texto do email (Ctrl+V).')}
   $('rpMsg').textContent=completo?'Email aberto. Junte o PDF descarregado como anexo.':'Email aberto. O texto está copiado: cole-o no corpo (Ctrl+V). Junte o PDF descarregado como anexo.';location.href=url};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('rpOv').classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('anOv').classList.remove('on');$('ctOv').classList.remove('on');$('relOv').classList.remove('on');$('msgOv').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('anOv').classList.contains('on'))$('anFecha').click();$('ctOv').classList.remove('on');$('relOv').classList.remove('on');$('msgOv').classList.remove('on')}});
 
 /* Integrações no painel principal — sem novos deployments */
 function catDemoLimpar(){document.getElementById('btnCt').textContent='Previsão contratada';document.getElementById('catDemoFile').value='';document.getElementById('catDemoInfo').textContent='Sem previsão local carregada. A API ainda não está integrada.';document.getElementById('catDemoTable').replaceChildren();}
@@ -4825,7 +4899,7 @@ r.busy=true;r.failure='';msg('');renderLayers();try{let data;if(r.wfsBase){let b
 })();
 
 
-function ccomLimparConsulta(){try{['bfConsultaDialog','histConsultaDialog'].forEach(k=>{if($(k).open)$(k).close()});pcLimpar();if(typeof ALERTA!=='undefined'){ALERTA.itens=[];$('alertaItens').replaceChildren();$('alertaOv').classList.remove('on')}if(typeof REL7!=='undefined'){REL7.dados=null;REL7.lido=0;REL7.erro=''}if(typeof IFP7!=='undefined'){IFP7.dados=null;IFP7.lido=0;IFP7.erro=''}catDemoLimpar();if($('catDialog').open)$('catDialog').close()}catch(e){}}
+function ccomLimparConsulta(){try{anLimpar()}catch(e){};try{['bfConsultaDialog','histConsultaDialog'].forEach(k=>{if($(k).open)$(k).close()});pcLimpar();if(typeof ALERTA!=='undefined'){ALERTA.itens=[];$('alertaItens').replaceChildren();$('alertaOv').classList.remove('on')}if(typeof REL7!=='undefined'){REL7.dados=null;REL7.lido=0;REL7.erro=''}if(typeof IFP7!=='undefined'){IFP7.dados=null;IFP7.lido=0;IFP7.erro=''}catDemoLimpar();if($('catDialog').open)$('catDialog').close()}catch(e){}}
 setInterval(()=>{if(!pcPode()&&(PC.mun||PC.reg))pcLimpar();if(!AUTH.s||AUTH.s.exp<=Date.now()||!temAcesso('contratada')){if($('catDialog').open)$('catDialog').close();if($('catDemoTable').childNodes.length)catDemoLimpar()}},1000);
 
 </script>
