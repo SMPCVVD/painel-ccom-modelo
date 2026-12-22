@@ -466,6 +466,18 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 #usrOv.obriga{z-index:10002}#usrOv.obriga #usrFecha{display:none}
 
 #anBox{width:min(1180px,97vw);height:min(92vh,900px)}#anBox .rg{grid-template-columns:minmax(0,500px) minmax(0,1fr)}#anBox .an2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#anBox fieldset{min-width:0;border:1px solid #334155;border-radius:8px;display:grid;gap:6px;padding:10px}#anBox .rp{overflow:auto}#anBox .anVz{opacity:.7}#anPrev .anQ{border:1px solid #334155;border-radius:8px;padding:8px 10px;display:grid;gap:6px;font-size:12px}#anPrev pre,#faixaAnepc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:4px 0;color:#cbd5e1}#faixaAnepc details{flex-basis:100%;font-size:12px}#faixaAnepc details summary{cursor:pointer;color:#fbbf24}#anBox .anConfirm input{width:auto}#anBox button:disabled{opacity:.5;cursor:default}@media(max-width:800px){#anBox .rg{grid-template-columns:1fr;overflow:auto}#anBox .rc,#anBox .rp{overflow:visible}}
+
+/* Barra principal CCOM: agrupamento de gestão; as cores e permissões dos botões originais mantêm-se. */
+#gestaoNav{position:relative;flex:1 1 0;min-width:max-content;display:flex;align-items:stretch}
+#gestaoNav[hidden],#gestaoPainel[hidden],#gestaoSiBdg[hidden]{display:none!important}
+#btnGestao{width:100%;background:#334155;display:flex;align-items:center;justify-content:center;gap:6px}
+#btnGestao[aria-expanded="true"]{outline:1px solid #60a5fa;outline-offset:-1px}
+#btnGestao[aria-expanded="true"] .gestaoSeta{transform:rotate(180deg)}
+#gestaoNav .btnRel:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+#gestaoPainel{position:absolute;z-index:1400;top:calc(100% + 6px);right:0;width:min(280px,calc(100vw - 28px));max-height:50vh;overflow:auto;display:flex;flex-direction:column;gap:5px;padding:8px;background:#111b2d;border:1px solid #405475;border-radius:9px;box-shadow:0 10px 24px #0009}
+.hbtns #gestaoPainel .btnRel{flex:0 0 auto;min-width:0;width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere;padding:10px 12px}
+@media(max-width:900px){.hbtns{position:relative}#gestaoNav{position:static}#gestaoPainel{left:0;right:0;width:auto}}
+@media(max-width:720px){#gestaoNav{flex:1 1 calc(50% - 5px);min-width:0}#btnGestao{min-height:32px}}
 </style>
 <style>
 #ccCatalogDialog .ccStickyHead{position:sticky;top:-16px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0f172a;margin:-16px -16px 12px;padding:12px 16px;border-bottom:1px solid #405475}
@@ -543,20 +555,25 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
         <small>{{SIGLA}} {{MUN}} · previsão multimodelo + satélite EUMETSAT + ocorrências · não substitui os avisos oficiais</small></h1>
     </div>
     <div class="hbtns">
-    <button class="btnRel" id="btnAn" data-mod="briefing" title="Gerir briefing técnico-operacional e CTO da ANEPC" style="background:#b45309;">ANEPC · BTO/CTO</button>
-    <button class="btnRel" id="btnCt" data-mod="contratada" title="Consultar previsão territorial iClimateAdviser / CAT Weather" style="background:#7c3aed">Previsão contratada</button>
     <button class="btnRel" id="btnRel" data-mod="relatorio" title="Gerar relatório de apoio à decisão (PDF e email)">Relatório</button>
-    <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
-    <button class="btnRel semAcesso" id="btnVp" data-mod="relatorio" title="Relatório semanal de atividade do SMPC para o executivo municipal, com fotos (só CorMPC e SMPC)" style="background:#7c2d12">Relatório executivo</button>
-    <button class="btnRel semAcesso" id="btnHistConsulta" style="background:#334155">Histórico</button>
-    <button class="btnRel semAcesso" id="btnProg" title="Planeamento das atividades do SMPC (CorMPC, SMPC e dirigentes)" style="background:#065f46">Planeamento</button>
-    <button class="btnRel semAcesso" id="btnSi" title="Situações em acompanhamento pelo SMPC (movimentos de massa, estruturas em risco…): ficha, mapa, ações, diário e anexos" style="background:#9a3412">Situações</button>
-    <button class="btnRel semAcesso" id="btnBf" title="Briefing semanal SMPC: reunião de segunda-feira com os dirigentes (CorMPC e dirigentes)" style="background:#4c1d95">Briefing semanal</button>
-    <button class="btnRel" id="btnMsg" data-mod="mensagens" title="Criar mensagens para a população (SMS/WhatsApp) e para as entidades (WhatsApp)" style="background:#15803d">Mensagens</button>
-    <button class="btnRel semAcesso" id="btnCon" type="button" title="Contactos por grupo: Comissão Municipal, CCOM, ULPC, SMPC, ANEPC, entidades e outros. No telemóvel, toque no número para ligar" style="background:#0f766e">Contactos</button>
     <button class="btnRel" id="btnPos" data-mod="ifprotec" title="Ponto de situação: ocorrências por tipologia e freguesia num período à escolha, e previsão das próximas 12 h" style="background:#0f766e">POSIT</button>
+    <button class="btnRel semAcesso" id="btnBf" title="Briefing semanal SMPC: reunião de segunda-feira com os dirigentes (CorMPC e dirigentes)" style="background:#4c1d95">Briefing semanal</button>
+    <button class="btnRel semAcesso" id="btnProg" title="Planeamento das atividades do SMPC (CorMPC, SMPC e dirigentes)" style="background:#065f46">Planeamento</button>
+    <button class="btnRel semAcesso" id="btnPer" data-mod="relatorio" title="Relatório de período (6, 12 ou 24 h), uma página: previsão, ocorrências significativas, por freguesia e por tipologia (só CorMPC e SMPC)" style="background:#1e40af">Período</button>
+    <button class="btnRel semAcesso" id="btnHistConsulta" style="background:#334155">Histórico</button>
+    <button class="btnRel semAcesso" id="btnVp" data-mod="relatorio" title="Relatório semanal de atividade do SMPC para o executivo municipal, com fotos (só CorMPC e SMPC)" style="background:#7c2d12">Relatório executivo</button>
     <button class="btnRel semAcesso" id="btnEq" title="Equipas do SMPC no terreno: ocorrências registadas no telemóvel, com localização, hora e km de fecho" style="background:#c2410c">Equipas</button>
     <button class="btnRel semAcesso" id="btnBR" title="Publicar avisos municipais na aplicação {{APP}} (só administrador)" style="background:#0b5cab">{{APP}}</button>
+    <div id="gestaoNav" hidden>
+      <button class="btnRel" id="btnGestao" type="button" aria-expanded="false" aria-controls="gestaoPainel" title="Abrir ou fechar opções de gestão">Gestão <span id="gestaoSiBdg" class="siBdg" hidden></span><span class="gestaoSeta" aria-hidden="true">▾</span></button>
+      <div id="gestaoPainel" role="group" aria-label="Opções de gestão" hidden>
+        <button class="btnRel" id="btnAn" data-mod="briefing" title="Gerir briefing técnico-operacional e CTO da ANEPC" style="background:#b45309;">ANEPC · BTO/CTO</button>
+        <button class="btnRel" id="btnCt" data-mod="contratada" title="Consultar previsão territorial iClimateAdviser / CAT Weather" style="background:#7c3aed">Previsão contratada</button>
+        <button class="btnRel semAcesso" id="btnSi" title="Situações em acompanhamento pelo SMPC (movimentos de massa, estruturas em risco…): ficha, mapa, ações, diário e anexos" style="background:#9a3412">Situações</button>
+        <button class="btnRel" id="btnMsg" data-mod="mensagens" title="Criar mensagens para a população (SMS/WhatsApp) e para as entidades (WhatsApp)" style="background:#15803d">Mensagens</button>
+        <button class="btnRel semAcesso" id="btnCon" type="button" title="Contactos por grupo: Comissão Municipal, CCOM, ULPC, SMPC, ANEPC, entidades e outros. No telemóvel, toque no número para ligar" style="background:#0f766e">Contactos</button>
+      </div>
+    </div>
     </div>
   </div>
   <div id="relPainel">
@@ -1199,6 +1216,7 @@ function aplicarPerfil(){
   try{const consulta=perfilConsulta(),gelo=nivelModulo('gelo')>=1;$('chkGelo').closest('label').classList.toggle('semAcesso',!gelo);$('cardGelo').classList.toggle('semAcesso',!gelo);if(!gelo){$('chkGelo').checked=false;if($('chkGelo').onchange)$('chkGelo').onchange();}if(consulta){$('btnPos').classList.add('semAcesso');$('faixaAnepc').classList.toggle('semAcesso',AUTH.s.id==='COLABORADOR');}}catch(e){}
   try{rpMarcaBotoes()}catch(e){}
   try{eqAplicar()}catch(e){}
+  gestaoPerfil();
   setTimeout(()=>{try{temaMarca()}catch(e){}},0);
   setTimeout(()=>{try{pmReservado()}catch(e){}},0);
   setTimeout(()=>{try{anCarrega()}catch(e){}},0);
@@ -1206,13 +1224,42 @@ function aplicarPerfil(){
   $('pilUserV').textContent=AUTH.s?AUTH.s.nome:'–';
   try{setTimeout(()=>{try{mapa.invalidateSize()}catch(e){}},50)}catch(e){}
 }
+/* ============ Gestão: agrupamento exclusivamente visual ============ */
+let gestaoToken='';
+function gestaoFecha(foco=false){
+  const b=$('btnGestao');$('gestaoPainel').hidden=true;b.setAttribute('aria-expanded','false');
+  if(foco&&!$('gestaoNav').hidden)b.focus();
+}
+function gestaoVisivel(b){return !b.hidden&&!b.classList.contains('semAcesso')&&getComputedStyle(b).display!=='none';}
+function gestaoAtualiza(){
+  const s=AUTH.s,nav=$('gestaoNav'),painel=$('gestaoPainel'),badge=$('gestaoSiBdg');
+  const sessao=!!(s&&s.t&&s.t===gestaoToken&&s.exp>Date.now()&&!s.mudar);
+  const visiveis=sessao?Array.from(painel.querySelectorAll('button')).filter(gestaoVisivel):[];
+  nav.hidden=!visiveis.length;if(nav.hidden)gestaoFecha();
+  // Não revelar a contagem de situações a quem não tem este módulo.
+  const situacoes=$('btnSi'),origem=visiveis.includes(situacoes)?situacoes.querySelector('.siBdg'):null;
+  badge.hidden=!origem;badge.textContent=origem?origem.textContent:'';badge.classList.toggle('al',!!origem&&origem.classList.contains('al'));
+}
+function gestaoPerfil(){const t=AUTH.s?.t||'';if(gestaoToken!==t)gestaoFecha();gestaoToken=t;gestaoAtualiza();}
+(function(){
+  const nav=$('gestaoNav'),botao=$('btnGestao'),painel=$('gestaoPainel');
+  botao.addEventListener('click',()=>{gestaoAtualiza();if(nav.hidden)return;if(!painel.hidden){gestaoFecha();return}painel.hidden=false;botao.setAttribute('aria-expanded','true')});
+  painel.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&painel.contains(b))gestaoFecha()});
+  document.addEventListener('click',e=>{if(!nav.contains(e.target))gestaoFecha()});
+  nav.addEventListener('focusout',e=>{if(e.relatedTarget&&!nav.contains(e.relatedTarget))gestaoFecha()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!painel.hidden){gestaoFecha(true);e.preventDefault()}});
+  // Contactos e Situações podem mudar depois da aplicação inicial do perfil.
+  const obs=new MutationObserver(gestaoAtualiza);
+  for(const b of painel.querySelectorAll('button'))obs.observe(b,{attributes:true,attributeFilter:['class','style','hidden'],childList:true,subtree:true,characterData:true});
+  gestaoAtualiza();
+})();
 async function authPost(o){
   if(!CFG.IFPROTEC)throw new Error('Ligação ao servidor por configurar.');
   const r=await fetch(CFG.IFPROTEC,{method:'POST',body:JSON.stringify(o),redirect:'follow'});
   if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j?.erro==='sessao'&&o.t&&AUTH.s?.t===o.t)sessaoExpirada();return j;
 }
 function loginMostra(msg){$('loginOv').classList.add('on');$('lgMsg').textContent=msg||'';setTimeout(()=>{try{if(!PWM&&$('loginOv').classList.contains('on'))$('lgU').focus()}catch(e){}},50)}
-function sessaoExpirada(){const recarregar=!!AUTH.s;AUTH.s=null;PWM=null;try{usrLimpa();accFecha();$('usrOv').classList.remove('on','obriga')}catch(e){};try{ccomLimparConsulta()}catch(e){};try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.');if(recarregar)location.reload()}
+function sessaoExpirada(){const recarregar=!!AUTH.s;AUTH.s=null;gestaoPerfil();PWM=null;try{usrLimpa();accFecha();$('usrOv').classList.remove('on','obriga')}catch(e){};try{ccomLimparConsulta()}catch(e){};try{localStorage.removeItem('smpc_sessao');localStorage.removeItem('smpc_contactos')}catch(e){}document.querySelectorAll('[data-mod]').forEach(el=>el.classList.add('semAcesso'));loginMostra('A sessão terminou. Entre de novo.');if(recarregar)location.reload()}
 $('loginBox').onsubmit=async ev=>{
   ev.preventDefault();const b=$('lgOk');b.disabled=true;b.textContent='A entrar…';$('lgMsg').textContent='';
   try{
@@ -3434,7 +3481,7 @@ function anSoltarPdf(){Object.values(AN.pdf).forEach(p=>{try{URL.revokeObjectURL
 function anLimpar(){AN.seq++;AN.formSeq++;anSoltarPdf();AN.rev='';AN.formRev='';AN.carregado=false;AN.ocupado=false;AN.erro='';S.anepc=null;try{$('anOv').classList.remove('on');$('anDocs').replaceChildren();$('anPrev').replaceChildren();$('anMsg').textContent='';$('anConfirm').checked=false;anMarca()}catch(e){}}
 function anMarca(){
   const e=$('faixaAnepc');if(!e)return;const a=anPodeLer()?S.anepc:null;
-  if(!anTem(a)){e.style.setProperty('--anc','#64748b');e.className='on';e.innerHTML=`<span>Estados de prontidão ANEPC:</span> <span class="anE" style="color:#94a3b8">${AN.erro?'fonte ANEPC indisponível':AN.carregado?'sem briefing nem CTO carregado':'a consultar documentos ANEPC…'}</span>${podeEditar('briefing')?' <span class="ex" style="font-size:12px">(botão ANEPC · BTO/CTO)</span>':''}`;return}
+  if(!anTem(a)){e.style.setProperty('--anc','#64748b');e.className='on';e.innerHTML=`<span>Estados de prontidão ANEPC:</span> <span class="anE" style="color:#94a3b8">${AN.erro?'fonte ANEPC indisponível':AN.carregado?'sem briefing nem CTO carregado':'a consultar documentos ANEPC…'}</span>${podeEditar('briefing')?' <span class="ex" style="font-size:12px">(Gestão · ANEPC · BTO/CTO)</span>':''}`;return}
   const exp=a.ate&&anAgora()>a.ate.slice(0,16),d=a.disp||{},en=AN_DISP.filter(([k])=>d[k]);
   e.style.setProperty('--anc',AN_COR_BORDA(a));e.className='on';
   e.innerHTML=`<span>Estados de prontidão ANEPC${a.prox?' · <b>agora</b>':''}:</span> ${en.length?en.map(([k])=>anChip(k,d[k],a.cAt&&a.docs.cto.disp[k]?'CTO':'')).join(' '):`<span class="anE">${esc(a.est||'sem estados')}</span>`}${exp?' <span class="ex">(validade terminada: confirmar)</span>':''}`+
