@@ -497,6 +497,8 @@ body.terreno #eqOv{background:#0f172a}body.terreno #eqBox{width:100vw;height:100
 .trField{display:grid;gap:4px;min-width:0}
 .trField input,.trField select,.trField textarea,#trSearch,.trElements+input{max-width:100%;min-width:0;box-sizing:border-box;background:#101b2c;color:#e2e8f0;border:1px solid #405475;border-radius:5px;padding:6px;font:inherit}
 .trField input[type=color]{height:34px;width:80px;padding:2px}.trField textarea{resize:vertical}
+.trMedicoes{margin:8px 0 12px;padding:8px;border:1px solid #405475;border-radius:6px}.trMedicoes>strong{color:#75d8ef}.trMedicoes .trAttrs{margin:6px 0}.trMedicoes small{display:block;color:#9eb2c7;font-size:11px;line-height:1.35}
+.trCoordSummary{margin:5px 0}.trVertexItem{padding:5px 0;border-bottom:1px solid #405475}.trVertexItem>strong{font-size:12px}.trCoordText{white-space:pre-line;overflow-wrap:anywhere;line-height:1.45;font-variant-numeric:tabular-nums}.trVertices{margin:7px 0}.trVertices>.trBtn{max-width:100%;white-space:normal}.trVertexList{max-height:220px;overflow:auto;overscroll-behavior:contain;margin:5px 0;padding:0 6px;border:1px solid #405475;border-radius:4px}.trVertexList[hidden]{display:none}
 .trAttrs{display:grid;grid-template-columns:42% 58%;overflow-wrap:anywhere}.trAttrs dt,.trAttrs dd{margin:0;padding:4px;border-bottom:1px solid #405475;white-space:pre-wrap}
 .trElements{display:grid;gap:4px;max-height:42vh;overflow:auto}
 #trCatalogMsg,#trEditMsg,#trMapMsg{color:#f7d988;font-size:12px;overflow-wrap:anywhere;margin:4px 0}#trEditMsg{padding:0 10px}
@@ -4851,13 +4853,120 @@ const CCTrabalho=(()=>{
   function activate(id){if(!edita()||busy||!abandon())return;run(async()=>{on.add(id);let c;try{c=await load(id)}catch(e){on.delete(id);throw e}active=id;selected=null;dlg().close();camAbre(false);renderMap();showTools(c)})}
   function shell(title){editor.replaceChildren();editor.hidden=false;const head=el('div',null,'trEditHead');head.append(el('strong',title),btn('Fechar',()=>{if(busy||!abandon())return;editor.hidden=true;editor.replaceChildren();active=null;selected=null;renderMap()}));editor.append(head);const body=el('div',null,'trEditBody'),m=el('p');m.id='trEditMsg';m.setAttribute('role','status');editor.append(body,m);return body}
   function showTools(c){const b=shell(c.nome);b.append(el('p','Camada ativa para edição'));const a=el('div',null,'trActions');for(const t of ['Point','LineString','Polygon'])if(c.tipo==='Mixed'||c.tipo===t)a.append(btn('+ '+labels[t],()=>startDraw(c.id,t,null)));a.append(btn('Atualizar camada',()=>run(async()=>{const n=await load(c.id);showTools(n);renderMap()})));b.append(a,el('small','Selecione um elemento visível no mapa para consultar ou editar.'))}
-  function showFeature(id,fid,fit=false){if(!sync()||busy&&!fit||!abandon())return;const c=cache.get(id),f=c?.data.features.find(x=>x.id===fid);if(!f)return;selected={id,fid};if(fit){const b=L.geoJSON(f).getBounds();if(b.isValid())map.fitBounds(b,{maxZoom:17,padding:[30,30]})}const b=shell(c.nome);b.append(el('h3',f.properties.nome||'Sem designação'));const dl=el('dl',null,'trAttrs');for(const [k,v] of Object.entries(f.properties)){dl.append(el('dt',k),el('dd',v==null?'—':String(v)))}if(f.alterado)dl.append(el('dt','Última alteração'),el('dd',String(f.alterado.nome||'')+' · '+new Date(f.alterado.data).toLocaleString('pt-PT')));b.append(dl);if(edita()&&active===id){b.append(btn('Editar atributos',()=>{draft={id,rev:c.rev,fid,geometry:f.geometry,properties:{...f.properties},drawing:false};attrs()}),btn('Redesenhar',()=>startDraw(id,f.geometry.type,f)),btn('Arquivar elemento',()=>{if(!confirm('Arquivar este elemento?'))return;run(async()=>{const r=await req('tr_arquivar_elemento',{id,rev:c.rev,elemento:fid});remember(r.camada);selected=null;showTools(r.camada);renderMap();if(isCatalog())renderRows()})}));}if(active&&edita()&&cache.has(active))b.append(btn('Voltar à camada ativa',()=>showTools(cache.get(active))))}
+  /* Medições locais, de leitura: projeção Transversa de Mercator GRS80 / PT-TM06.
+     WGS84 geográfico aproximado a ETRS89 para cartografia operacional, sem transformação de época.
+     Sem alterar a geometria, propriedades, pedidos ao servidor ou formato de exportação. */
+  function trCoordenadaValida(p){return Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90}
+  function trTM06(p,limitar=true){
+    // Envelope da área de utilização continental de EPSG:3763.
+    if(!trCoordenadaValida(p)||(limitar&&(p[0]<-9.56||p[0]>-6.19||p[1]<36.95||p[1]>42.16)))return null;
+    const rad=Math.PI/180,phi=p[1]*rad,lam=p[0]*rad,phi0=39.66825833333333*rad,lam0=-8.133108333333333*rad;
+    const a=6378137,invf=298.257222101,f=1/invf,e2=f*(2-f),e4=e2*e2,e6=e4*e2,ep2=e2/(1-e2);
+    // Meridional arc through eccentricity to sixth order (sufficient in the TM06 envelope).
+    const M=t=>a*((1-e2/4-3*e4/64-5*e6/256)*t-(3*e2/8+3*e4/32+45*e6/1024)*Math.sin(2*t)+(15*e4/256+45*e6/1024)*Math.sin(4*t)-(35*e6/3072)*Math.sin(6*t));
+    const s=Math.sin(phi),c=Math.cos(phi),T=Math.tan(phi)**2,C=ep2*c*c,A=(lam-lam0)*c,N=a/Math.sqrt(1-e2*s*s);
+    const x=N*(A+(1-T+C)*A**3/6+(5-18*T+T*T+72*C-58*ep2)*A**5/120);
+    const y=M(phi)-M(phi0)+N*Math.tan(phi)*(A*A/2+(5-T+9*C+4*C*C)*A**4/24+(61-58*T+T*T+600*C-330*ep2)*A**6/720);
+    return Number.isFinite(x)&&Number.isFinite(y)?[x,y]:null;
+  }
+  // Inversa da mesma projeção, para apresentar o centroide também em WGS84.
+  function trWGS84(xy,origem){
+    let p=origem.slice();const h=1e-5;
+    for(let i=0;i<8;i++){
+      const q=trTM06(p,false);if(!q)return null;
+      const ex=xy[0]-q[0],ey=xy[1]-q[1];
+      if(Math.hypot(ex,ey)<1e-5)return trTM06(p)?p:null;
+      const a=trTM06([p[0]+h,p[1]],false),b=trTM06([p[0],p[1]+h],false);if(!a||!b)return null;
+      const A=(a[0]-q[0])/h,B=(b[0]-q[0])/h,C=(a[1]-q[1])/h,D=(b[1]-q[1])/h,det=A*D-B*C;
+      if(!Number.isFinite(det)||Math.abs(det)<1)return null;
+      p=[p[0]+(D*ex-B*ey)/det,p[1]+(A*ey-C*ex)/det];
+    }
+    return null;
+  }
+  function trValoresGeometria(g){
+    if(!g||!['Point','LineString','Polygon'].includes(g.type))return null;
+    const tipo=g.type,coords=g.coordinates;
+    if(tipo==='Polygon'&&(!Array.isArray(coords)||coords.length!==1))return null;
+    const pts=tipo==='Point'?[coords]:tipo==='Polygon'?coords[0]:coords;
+    if(!Array.isArray(pts)||pts.length<(tipo==='Point'?1:tipo==='LineString'?2:4)||!pts.every(trCoordenadaValida))return null;
+    if(tipo==='Polygon'&&(pts[0][0]!==pts.at(-1)[0]||pts[0][1]!==pts.at(-1)[1]))return null;
+    const xy=pts.map(p=>trTM06(p)),out={tipo,fora:xy.some(p=>!p),pts,xy};
+    if(tipo==='Point'){out.lon=pts[0][0];out.lat=pts[0][1];if(!out.fora)[out.e,out.n]=xy[0];return out}
+    if(out.fora)return out;
+    let length=0,area2=0,cx=0,cy=0;const [x0,y0]=xy[0];
+    for(let i=1;i<xy.length;i++){
+      const [x,y]=xy[i],[u,v]=xy[i-1];
+      length+=Math.hypot(x-u,y-v);
+      if(tipo==='Polygon'){const cross=(u-x0)*(y-y0)-(v-y0)*(x-x0);area2+=cross;cx+=((u-x0)+(x-x0))*cross;cy+=((v-y0)+(y-y0))*cross;}
+    }
+    out.comprimento=length;
+    if(tipo==='Polygon'){
+      out.area=Math.abs(area2)/2;
+      if(Math.abs(area2)>1e-8){
+        const centro=[x0+cx/(3*area2),y0+cy/(3*area2)];
+        const wgs=trWGS84(centro,pts[0]);
+        if(wgs)out.centroide={p:wgs,xy:centro};
+      }
+    }
+    return out;
+  }
+  function trCoordTexto(p,xy,fmt){
+    return 'Lat '+fmt(p[1],7)+'° / Lon '+fmt(p[0],7)+'°'+
+      (xy?'\nE '+fmt(xy[0],1)+' m / N '+fmt(xy[1],1)+' m':'\nPT-TM06 indisponível');
+  }
+  function trListaVertices(val,fmt){
+    const wrapper=el('div',null,'trVertices'),lista=el('div',null,'trVertexList');
+    lista.hidden=true;
+    const n=val.pts.length-(val.tipo==='Polygon'?1:0);
+    const toggle=btn('Ver coordenadas dos vértices ('+n+')',()=>{
+      if(lista.hidden){
+        if(!lista.childElementCount){
+          for(let i=0;i<n;i++){
+            const item=el('div',null,'trVertexItem');
+            const nome='Vértice '+(i+1)+(i===0?' · inicial':i===n-1&&val.tipo==='LineString'?' · final':'');
+            item.append(el('strong',nome),el('div',trCoordTexto(val.pts[i],val.xy[i],fmt),'trCoordText'));lista.append(item);
+          }
+          if(val.tipo==='Polygon')lista.append(el('small','O anel fecha no vértice 1 (não repetido na lista).'));
+        }
+        lista.hidden=false;toggle.textContent='Ocultar coordenadas dos vértices';toggle.setAttribute('aria-expanded','true');
+      }else{lista.hidden=true;toggle.textContent='Ver coordenadas dos vértices ('+n+')';toggle.setAttribute('aria-expanded','false')}
+    });
+    toggle.setAttribute('aria-expanded','false');wrapper.append(toggle,lista);return wrapper;
+  }
+  function trMedicoes(g){
+    const val=trValoresGeometria(g),box=el('section',null,'trMedicoes');
+    box.append(el('strong','Medições automáticas'));
+    const dl=el('dl',null,'trAttrs'),row=(k,v)=>dl.append(el('dt',k),el('dd',v));
+    const fmt=(n,d=1)=>new Intl.NumberFormat('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+    if(!val){box.append(el('p','Medição indisponível para esta geometria.'));return box}
+    if(val.tipo==='Point'){
+      row('Latitude (WGS84)',fmt(val.lat,7)+'°');row('Longitude (WGS84)',fmt(val.lon,7)+'°');
+      if(!val.fora){row('Este (PT-TM06)',fmt(val.e,1)+' m');row('Norte (PT-TM06)',fmt(val.n,1)+' m')}
+    }else if(!val.fora){
+      if(val.tipo==='Polygon'){row('Área',fmt(val.area,1)+' m²');row('Área (ha)',fmt(val.area/10000,4)+' ha')}
+      const label=val.tipo==='Polygon'?'Perímetro':'Comprimento';
+      row(label,fmt(val.comprimento,1)+' m');row(label+' (km)',fmt(val.comprimento/1000,3)+' km');
+    }
+    if(dl.childElementCount)box.append(dl);
+    if(val.tipo!=='Point'){
+      box.append(el('strong','Coordenadas'),el('small','WGS84 (Lat/Lon) · PT-TM06 (E/N)'));
+      const coords=el('div',null,'trCoordSummary');
+      const bloco=(nome,p,xy)=>{const item=el('div',null,'trVertexItem');item.append(el('strong',nome),el('div',p?trCoordTexto(p,xy,fmt):'Indisponível','trCoordText'));coords.append(item)};
+      bloco(val.tipo==='Polygon'?'Vértice inicial':'Ponto inicial',val.pts[0],val.xy[0]);
+      if(val.tipo==='LineString')bloco('Ponto final',val.pts.at(-1),val.xy.at(-1));
+      else {bloco('Centroide',val.centroide?.p,val.centroide?.xy);if(val.centroide)coords.append(el('small','Centroide geométrico: pode ficar fora de um polígono côncavo.'))}
+      box.append(coords,trListaVertices(val,fmt));
+    }
+    box.append(el('small',val.fora?'Fora do envelope continental PT-TM06; medições métricas não calculadas.':'Cálculo planimétrico PT-TM06 (EPSG:3763), indicativo; não substitui levantamento topográfico.'));
+    return box;
+  }
+  function showFeature(id,fid,fit=false){if(!sync()||busy&&!fit||!abandon())return;const c=cache.get(id),f=c?.data.features.find(x=>x.id===fid);if(!f)return;selected={id,fid};if(fit){const b=L.geoJSON(f).getBounds();if(b.isValid())map.fitBounds(b,{maxZoom:17,padding:[30,30]})}const b=shell(c.nome);b.append(el('h3',f.properties.nome||'Sem designação'));const dl=el('dl',null,'trAttrs');for(const [k,v] of Object.entries(f.properties)){dl.append(el('dt',k),el('dd',v==null?'—':String(v)))}if(f.alterado)dl.append(el('dt','Última alteração'),el('dd',String(f.alterado.nome||'')+' · '+new Date(f.alterado.data).toLocaleString('pt-PT')));b.append(dl,trMedicoes(f.geometry));if(edita()&&active===id){b.append(btn('Editar atributos',()=>{draft={id,rev:c.rev,fid,geometry:f.geometry,properties:{...f.properties},drawing:false};attrs()}),btn('Redesenhar',()=>startDraw(id,f.geometry.type,f)),btn('Arquivar elemento',()=>{if(!confirm('Arquivar este elemento?'))return;run(async()=>{const r=await req('tr_arquivar_elemento',{id,rev:c.rev,elemento:fid});remember(r.camada);selected=null;showTools(r.camada);renderMap();if(isCatalog())renderRows()})}));}if(active&&edita()&&cache.has(active))b.append(btn('Voltar à camada ativa',()=>showTools(cache.get(active))))}
   function startDraw(id,t,f){if(!edita()||busy||!abandon()||active!==id)return;const c=cache.get(id);if(!c)return;draft={id,rev:c.rev,fid:f?.id??null,t,properties:{...(f?.properties||{})},pts:[],drawing:true};zoomWas=map.doubleClickZoom.enabled();map.doubleClickZoom.disable();map.on('click',drawClick);by('mapa').classList.add('trDrawing');drawPanel()}
   function drawClick(e){if(!sync()||!draft?.drawing||busy)return;const p=[Number(e.latlng.lng.toFixed(7)),Number(e.latlng.lat.toFixed(7))];const last=draft.pts.at(-1);if(last&&last[0]===p[0]&&last[1]===p[1])return;if(draft.t==='Point')draft.pts=[p];else if(draft.pts.length<(draft.t==='Polygon'?999:1000))draft.pts.push(p);drawPreview();drawPanel()}
   function drawPreview(){noPreview();if(!draft?.pts?.length)return;const pts=draft.pts.map(p=>[p[1],p[0]]),s={color:'#ffd34e',weight:4,fillColor:'#ffd34e',fillOpacity:.2,interactive:false};if(pts.length===1)preview=L.circleMarker(pts[0],{...s,radius:8}).addTo(map);else preview=(draft.t==='Polygon'&&pts.length>=3?L.polygon(pts,s):L.polyline(pts,s)).addTo(map)}
   function drawPanel(){const c=cache.get(draft.id)||meta(draft.id),b=shell(c.nome+' · '+labels[draft.t]);const n=draft.pts.length,min=draft.t==='Point'?1:draft.t==='LineString'?2:3;b.append(el('p',draft.t==='Point'?'Clique no mapa para escolher a posição.':'Clique nos vértices no mapa. Termine com o botão Concluir desenho.'),el('strong',n+' '+(n===1?'vértice':'vértices')),btn('Desfazer último',()=>{draft.pts.pop();drawPreview();drawPanel()},!n),btn('Concluir desenho',finish,n<min),btn('Cancelar desenho',()=>{if(abandon())showTools(cache.get(active)||meta(active))}))}
   function finish(){if(!draft?.drawing||busy)return;const k=draft.t,p=draft.pts.slice();if(p.length<(k==='Point'?1:k==='LineString'?2:3))return;if(k==='Polygon'){const a=p[0],z=p.at(-1);if(a[0]!==z[0]||a[1]!==z[1])p.push([...a])}draft.geometry={type:k,coordinates:k==='Point'?p[0]:k==='Polygon'?[p]:p};map.off('click',drawClick);if(zoomWas)map.doubleClickZoom.enable();by('mapa').classList.remove('trDrawing');draft.drawing=false;attrs()}
-  function attrs(){const d=draft,c=cache.get(d.id)||meta(d.id),b=shell(c.nome+' · ficha do elemento');const f=el('form',null,'trForm');const name=field('input','Nome',d.properties.nome||'',{max:160}),state=field('select','Estado',d.properties.estado||states[0],{options:states.map(x=>[x,x])}),notes=field('textarea','Observações',d.properties.observacoes||'',{max:1500});notes.x.rows=4;const save=el('button','Guardar elemento','trBtn');save.type='submit';f.append(name.box,state.box,notes.box,save,btn('Cancelar',()=>{if(!busy&&abandon())showTools(cache.get(active)||meta(active))}));f.onsubmit=e=>{e.preventDefault();if(!edita()||busy||draft!==d)return;d.properties={...d.properties,nome:name.x.value,estado:state.x.value,observacoes:notes.x.value};run(async()=>{const r=await req('tr_elemento',{id:d.id,rev:d.rev,elemento:d.fid,geometry:d.geometry,properties:d.properties});stopDraw();remember(r.camada);selected=null;showTools(r.camada);renderMap();if(isCatalog())renderRows()})};b.append(f)}
+  function attrs(){const d=draft,c=cache.get(d.id)||meta(d.id),b=shell(c.nome+' · ficha do elemento');const f=el('form',null,'trForm');const name=field('input','Nome',d.properties.nome||'',{max:160}),state=field('select','Estado',d.properties.estado||states[0],{options:states.map(x=>[x,x])}),notes=field('textarea','Observações',d.properties.observacoes||'',{max:1500});notes.x.rows=4;const save=el('button','Guardar elemento','trBtn');save.type='submit';f.append(name.box,state.box,notes.box,save,btn('Cancelar',()=>{if(!busy&&abandon())showTools(cache.get(active)||meta(active))}));f.onsubmit=e=>{e.preventDefault();if(!edita()||busy||draft!==d)return;d.properties={...d.properties,nome:name.x.value,estado:state.x.value,observacoes:notes.x.value};run(async()=>{const r=await req('tr_elemento',{id:d.id,rev:d.rev,elemento:d.fid,geometry:d.geometry,properties:d.properties});stopDraw();remember(r.camada);selected=null;showTools(r.camada);renderMap();if(isCatalog())renderRows()})};b.append(trMedicoes(d.geometry),f)}
   by('trMapRefresh').onclick=()=>run(refresh);
   by('trMapCatalog').onclick=()=>{if(official)abrirCatalogo(official);else{by('ccCatalogOpen').click();if(official)abrirCatalogo(official)}};
   setInterval(sync,1000);window.addEventListener('pagehide',limpar);
